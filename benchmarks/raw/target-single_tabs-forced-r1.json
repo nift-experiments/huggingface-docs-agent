@@ -1,0 +1,50 @@
+{
+  "label": "target-single_tabs-forced-r1",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build",
+    "docs/transformers/main/en/model_doc/olmoe"
+  ],
+  "cwd": "/root/projects/agent",
+  "env": [
+    "NIFT_SKIP_PREPARE=1"
+  ],
+  "rc": 0,
+  "wall_s": 0.0507,
+  "log": "/root/projects/agent/benchmarks/raw/target-single_tabs-forced-r1.log",
+  "meminfo_before": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32012536,
+    "Cached": 8269552,
+    "Dirty": 5048,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32012540,
+    "Cached": 8269556,
+    "Dirty": 5056,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-target-single_tabs-force-6a99cbbf",
+  "user_s": 0.02,
+  "system_s": 0.0,
+  "max_rss_kib": 13312,
+  "minor_faults": 1703,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 336,
+  "voluntary_ctx": 10,
+  "involuntary_ctx": 0,
+  "swaps": 0,
+  "cg_peak_current_mib": 1.18,
+  "cg_peak_anon_mib": 0.1,
+  "cg_peak_file_mib": 0.17,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 2,
+  "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.034976 seconds\n"
+}

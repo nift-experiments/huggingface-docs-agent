@@ -1,0 +1,64 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]$[site := inject("generated/site/site.json")]$[assets := inject("generated/site/assets.json")]$[nav := inject(d.nav_file)]$[ui := d.ui]<!doctype html>
+<html lang="$[d.lang]" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$[html_escape(d.title)] · $[html_escape(d.collection_title)] · $[html_escape(site.title)]</title>
+<meta name="description" content="$[attr_escape(d.description)]">
+<link rel="canonical" href="$[attr_escape(d.canonical)]">
+<meta name="generator" content="Nift">
+<link rel="icon" href="$[site.base]/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="$[assets.css_url]">
+@if(d.has_math){<link rel="stylesheet" href="$[assets.katex_css_url]">}
+</head>
+<body class="variant-agent collection-$[d.collection]">
+<a class="skip" href="#main">$[html_escape(ui.skip)]</a>
+<header class="top">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false">$[html_escape(ui.menu)]</button>
+  <a class="brand" href="$[site.base]$[d.home_href]"><span>🤗</span><strong>$[html_escape(site.title)]</strong><small>$[html_escape(d.collection_title)]</small></a>
+  <nav class="top-actions" aria-label="Site">
+    <details><summary>$[html_escape(ui.collection)]</summary><div class="menu"><a href="$[site.base]/docs/$[d.site_package]/$[d.version]/$[d.lang]/">$[html_escape(d.collection_title)]</a>@for(c : d.other_collections){<a href="$[attr_escape(c.href)]">$[html_escape(c.title)]</a>}</div></details>
+    @if(d.languages.size() > 1){<details><summary>$[html_escape(d.lang)]</summary><div class="menu">@for(x : d.languages){<a href="$[attr_escape(x.href)]" hreflang="$[x.lang]" lang="$[x.lang]"@if(x.current){ aria-current="true"}>$[html_escape(x.label)]</a>}</div></details>}
+    <button class="search-open" type="button" aria-haspopup="dialog">$[html_escape(ui.search)]</button>
+    <button class="theme-toggle" type="button">$[html_escape(ui.theme)]</button>
+  </nav>
+</header>
+<div class="shell">
+  <nav class="side" id="sidebar" aria-label="$[attr_escape(d.collection_title)]">
+@for(item : nav.items){@if(item.kind == "group"){<div class="grp" style="--d:$[item.depth]">$[html_escape(item.title)]</div>} else {@if(item.href == d.href){<a class="lnk on" aria-current="page" style="--d:$[item.depth]" href="$[attr_escape(item.href)]">$[html_escape(item.title)]</a>} else {<a class="lnk" style="--d:$[item.depth]" href="$[attr_escape(item.href)]">$[html_escape(item.title)]</a>}}}
+  </nav>
+  <main id="main" class="main">
+    <article class="prose layout-$[d.layout]">
+$[d.body]
+    </article>
+@if(d.toc.size() > 0){<details class="toc" open><summary>$[html_escape(ui.on_this_page)]</summary>@for(h : d.toc){<a style="--d:$[h.depth]" href="#$[attr_escape(h.id)]">$[html_escape(h.text)]</a>}</details>}
+    <nav class="pager" aria-label="Page navigation">
+      @if(d.prev){<a href="$[attr_escape(d.prev.href)]"><span>$[html_escape(ui.previous)]</span><strong>$[html_escape(d.prev.title)]</strong></a>} else {<span></span>}
+      @if(d.next){<a href="$[attr_escape(d.next.href)]"><span>$[html_escape(ui.next)]</span><strong>$[html_escape(d.next.title)]</strong></a>}
+    </nav>
+    <footer class="foot">
+      <p>$[html_escape(ui.disclaimer)]</p>
+      <p>Source: <a href="$[attr_escape(d.repo_url)]">$[html_escape(d.repo)]</a> @ <code>$[html_escape(d.version)]</code> · $[html_escape(d.license)] · <a href="$[attr_escape(d.source_url)]">$[html_escape(ui.source)]</a> · <a href="$[site.base]/api/index.json">API JSON</a> · Built with Nift v$[html_escape(site.nift_version)]</p>
+      <p><a href="$[site.base]/docs/$[d.site_package]/$[d.version]/$[d.lang]/llms.txt">llms.txt</a> · <a href="$[site.base]/docs/$[d.site_package]/$[d.version]/$[d.lang]/llms-full.txt">llms-full.txt</a></p>
+    </footer>
+  </main>
+</div>
+<div class="search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden data-base="$[attr_escape(site.base)]" data-locale="$[d.lang]" data-empty="$[attr_escape(ui.search_empty)]" data-manifest="$[site.base]/search/manifest.json">
+  <div class="search-panel">
+    <div class="search-head"><h2 id="search-title">$[html_escape(ui.search)]</h2><button class="search-close" type="button" aria-label="Close search">×</button></div>
+    <div class="search-filters">
+      <label>$[html_escape(ui.collection)] <select id="search-collection"><option value="">$[html_escape(ui.all_collections)]</option></select></label>
+      <label>$[html_escape(ui.language)] <select id="search-language"><option value="">$[html_escape(ui.all_languages)]</option></select></label>
+      <label><input id="search-scope-current" type="checkbox" checked> Current collection</label>
+    </div>
+    <input class="search-input" id="search-input" type="search" autocomplete="off" placeholder="$[attr_escape(ui.search_placeholder)]" aria-label="$[attr_escape(ui.search_placeholder)]">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+</div>
+<script>window.HF_DOCS_CURRENT={collection:"$[d.collection]",language:"$[d.lang]",route:"$[attr_escape(d.route)]"};</script>
+@if(d.has_math){<script src="$[assets.katex_js_url]" defer></script>}
+@if(d.has_mermaid){<script src="$[assets.mermaid_js_url]" defer></script>}
+<script src="$[assets.js_url]" defer></script>
+<div hidden aria-hidden="true">@content</div>
+</body>
+</html>

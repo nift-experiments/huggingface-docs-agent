@@ -1,0 +1,49 @@
+{
+  "label": "mode-modified-touched",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build"
+  ],
+  "cwd": "/root/projects/agent",
+  "env": [
+    "NIFT_SKIP_PREPARE=1"
+  ],
+  "rc": 0,
+  "wall_s": 0.0508,
+  "log": "/root/projects/agent/benchmarks/raw/mode-modified-touched.log",
+  "meminfo_before": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32009308,
+    "Cached": 8262516,
+    "Dirty": 3160,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32008324,
+    "Cached": 8262516,
+    "Dirty": 3168,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-mode-modified-touched-f925b58e",
+  "user_s": 0.02,
+  "system_s": 0.02,
+  "max_rss_kib": 14336,
+  "minor_faults": 2024,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 8,
+  "voluntary_ctx": 464,
+  "involuntary_ctx": 0,
+  "swaps": 0,
+  "cg_peak_current_mib": 1.13,
+  "cg_peak_anon_mib": 0.1,
+  "cg_peak_file_mib": 0.01,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 2,
+  "stdout_tail": "Documentation preparation already completed.\n\u2713 1751 tracked files are up to date\ntime taken: 0.032592 seconds\n"
+}

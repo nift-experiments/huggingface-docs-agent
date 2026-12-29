@@ -1,0 +1,13 @@
+{
+  "instance_id": 115114395,
+  "label": "nift-hug-v424-hug8-12282113",
+  "type": "g8-dedicated-32-8",
+  "region": "us-sea",
+  "hourly_usd": 0.42,
+  "created_epoch": 1798492391.427317,
+  "deleted_epoch": 1798524411.8527672,
+  "created_utc": "2026-12-28T21:13:11Z",
+  "deleted_utc": "2026-12-29T06:06:51Z",
+  "elapsed_hours": 8.895,
+  "estimated_cost_usd": 3.74
+}

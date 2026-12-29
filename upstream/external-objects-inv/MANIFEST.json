@@ -1,0 +1,43 @@
+{
+  "captured_utc": "2026-12-29",
+  "source": "https://huggingface.co/docs/<package>/main/en/objects.inv",
+  "note": "Frozen upstream cross-project object inventories used for reproducible external cross-references.",
+  "packages": {
+    "accelerate.json": {
+      "bytes": 37404,
+      "sha256": "d989a4590dc6c9d60c7e2cd204c4ffb7a315a3ec845c4ac69929a8b8ae8f1404"
+    },
+    "datasets.json": {
+      "bytes": 75079,
+      "sha256": "5b649121ff057551807ed29afa0d78a09be546c122654df37b156c2fbe658518"
+    },
+    "evaluate.json": {
+      "bytes": 10057,
+      "sha256": "672293879c519e85c33a8cf922dc5b1cedf933d8cd3967491c4632dc23ce5c79"
+    },
+    "huggingface_hub.json": {
+      "bytes": 113772,
+      "sha256": "87c44b01cef041b63fecd155867e7516437ae5f09a6d000a3f7f60bb6af50029"
+    },
+    "optimum.json": {
+      "bytes": 8695,
+      "sha256": "9f224163dbfbb72a0bb0fbd0e477d8b473ba2f775b09f60b727dce506499fece"
+    },
+    "peft.json": {
+      "bytes": 39161,
+      "sha256": "066e0ac08b0caf9b56b1b6766dea4fd16a8bc0b4f38a1b043777af41f5b10a4a"
+    },
+    "tokenizers.json": {
+      "bytes": 10882,
+      "sha256": "1c64d67644a2c54d227e480edf6e4519d79935a0699314ae804f5c34070503bc"
+    },
+    "transformers.json": {
+      "bytes": 1220118,
+      "sha256": "13941dc5231cd40c3fd9268023fcd31a577782065d8f319e3b6bf4a5e348fd87"
+    },
+    "trl.json": {
+      "bytes": 15401,
+      "sha256": "be0637631c9d7e80a4765f2f935e47528481191f57834c3e9089715a4a291c7a"
+    }
+  }
+}

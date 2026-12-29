@@ -1,0 +1,382 @@
+{
+  "source_root": "/root/projects/agent",
+  "moved_root": "/root/hf-portability",
+  "scenarios": {
+    "moved_noop": {
+      "label": "port-moved-noop",
+      "cmd": [
+        "/root/bin/nift-4.24.0",
+        "build"
+      ],
+      "cwd": "/root/hf-portability",
+      "env": [
+        "NIFT_SKIP_PREPARE=1"
+      ],
+      "rc": 0,
+      "wall_s": 0.1515,
+      "log": "/root/hf-portability/benchmarks/raw/port-moved-noop.log",
+      "meminfo_before": {
+        "MemTotal": 32865076,
+        "MemAvailable": 32002044,
+        "Cached": 9129200,
+        "Dirty": 851164,
+        "Writeback": 0,
+        "SwapTotal": 507900,
+        "SwapFree": 507900
+      },
+      "meminfo_after": {
+        "MemTotal": 32865076,
+        "MemAvailable": 32027712,
+        "Cached": 9129196,
+        "Dirty": 859028,
+        "Writeback": 0,
+        "SwapTotal": 507900,
+        "SwapFree": 507900
+      },
+      "cgroup": "/sys/fs/cgroup/nhm-v424-port-moved-noop-b3bed7f7",
+      "user_s": 0.48,
+      "system_s": 0.06,
+      "max_rss_kib": 14848,
+      "minor_faults": 2507,
+      "major_faults": 0,
+      "fs_inputs": 0,
+      "fs_outputs": 408,
+      "voluntary_ctx": 89,
+      "involuntary_ctx": 7,
+      "swaps": 0,
+      "cg_peak_current_mib": 7.64,
+      "cg_peak_anon_mib": 6.65,
+      "cg_peak_file_mib": 0.2,
+      "cg_peak_swap_mib": 0.0,
+      "cg_samples": 4,
+      "stdout_tail": "Documentation preparation already completed.\n\u2713 1751 tracked files are up to date\ntime taken: 0.126171 seconds\n",
+      "log_tail": "Documentation preparation already completed.\n\u2713 1751 tracked files are up to date\ntime taken: 0.126171 seconds\n",
+      "rebuilt": null
+    },
+    "touched_hybrid": {
+      "label": "port-touched-hybrid",
+      "cmd": [
+        "/root/bin/nift-4.24.0",
+        "build"
+      ],
+      "cwd": "/root/hf-portability",
+      "env": [
+        "NIFT_SKIP_PREPARE=1"
+      ],
+      "rc": 0,
+      "wall_s": 0.1516,
+      "log": "/root/hf-portability/benchmarks/raw/port-touched-hybrid.log",
+      "meminfo_before": {
+        "MemTotal": 32865076,
+        "MemAvailable": 32023916,
+        "Cached": 9129404,
+        "Dirty": 859356,
+        "Writeback": 0,
+        "SwapTotal": 507900,
+        "SwapFree": 507900
+      },
+      "meminfo_after": {
+        "MemTotal": 32865076,
+        "MemAvailable": 32024108,
+        "Cached": 9129608,
+        "Dirty": 859560,
+        "Writeback": 0,
+        "SwapTotal": 507900,
+        "SwapFree": 507900
+      },
+      "cgroup": "/sys/fs/cgroup/nhm-v424-port-touched-hybrid-b76a4cae",
+      "user_s": 0.48,
+      "system_s": 0.06,
+      "max_rss_kib": 15616,
+      "minor_faults": 2605,
+      "major_faults": 0,
+      "fs_inputs": 0,
+      "fs_outputs": 408,
+      "voluntary_ctx": 98,
+      "involuntary_ctx": 8,
+      "swaps": 0,
+      "cg_peak_current_mib": 8.93,
+      "cg_peak_anon_mib": 7.61,
+      "cg_peak_file_mib": 0.2,
+      "cg_peak_swap_mib": 0.0,
+      "cg_samples": 4,
+      "stdout_tail": "Documentation preparation already completed.\n\u2713 1751 tracked files are up to date\ntime taken: 0.115518 seconds\n",
+      "log_tail": "Documentation preparation already completed.\n\u2713 1751 tracked files are up to date\ntime taken: 0.115518 seconds\n",
+      "rebuilt": null
+    },
+    "touched_modified": {
+      "label": "port-touched-modified",
+      "cmd": [
+        "/root/bin/nift-4.24.0",
+        "build"
+      ],
+      "cwd": "/root/hf-portability-modified",
+      "env": [
+        "NIFT_SKIP_PREPARE=1"
+      ],
+      "rc": 0,
+      "wall_s": 4.8474,
+      "log": "/root/hf-portability-modified/benchmarks/raw/port-touched-modified.log",
+      "meminfo_before": {
+        "MemTotal": 32865076,
+        "MemAvailable": 32057044,
+        "Cached": 9975420,
+        "Dirty": 549844,
+        "Writeback": 2192,
+        "SwapTotal": 507900,
+        "SwapFree": 507900
+      },
+      "meminfo_after": {
+        "MemTotal": 32865076,
+        "MemAvailable": 32053104,
+        "Cached": 9975420,
+        "Dirty": 165952,
+        "Writeback": 0,
+        "SwapTotal": 507900,
+        "SwapFree": 507900
+      },
+      "cgroup": "/sys/fs/cgroup/nhm-v424-port-touched-modified-07f9ec60",
+      "user_s": 37.44,
+      "system_s": 0.45,
+      "max_rss_kib": 59872,
+      "minor_faults": 22643,
+      "major_faults": 0,
+      "fs_inputs": 0,
+      "fs_outputs": 410464,
+      "voluntary_ctx": 597,
+      "involuntary_ctx": 3386,
+      "swaps": 0,
+      "cg_peak_current_mib": 257.36,
+      "cg_peak_anon_mib": 50.36,
+      "cg_peak_file_mib": 200.43,
+      "cg_peak_swap_mib": 0.0,
+      "cg_samples": 97,
+      "stdout_tail": " \u21b3 dependency changed: generated/data/routes/docs/transformers/main/en/trainer.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/docs/transformers/main/en/trainer_callbacks.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/docs/transformers/main/en/trainer_customize.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/docs/transformers/main/en/trainer_recipes.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/docs/transformers/main/en/training.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/docs/transformers/main/en/troubleshooting.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/docs/transformers/main/en/video_processors.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/docs/transformers/main/en/weightconverter.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/index.json \u2192 1 file\n  \u21b3 dependency changed: generated/nav/datasets-en.json \u2192 63 files\n  \u21b3 dependency changed: generated/nav/diffusers-en.json \u2192 411 files\n  \u21b3 dependency changed: generated/nav/diffusers-ja.json \u2192 6 files\n  \u21b3 dependency changed: generated/nav/diffusers-ko.json \u2192 52 files\n  \u21b3 dependency changed: generated/nav/diffusers-pt.json \u2192 4 files\n  \u21b3 dependency changed: generated/nav/diffusers-zh.json \u2192 55 files\n  \u21b3 dependency changed: generated/nav/hub-en.json \u2192 286 files\n  \u21b3 dependency changed: generated/nav/huggingface_hub-en.json \u2192 53 files\n  \u21b3 dependency changed: generated/nav/transformers-en.json \u2192 820 files\n  \u21b3 dependency changed: generated/site/assets.json \u2192 1751 files\n  \u21b3 dependency changed: generated/site/site.json \u2192 1751 files\n  \u21b3 dependency changed: templates/home.html \u2192 1 file\n  \u21b3 dependency changed: templates/page.html \u2192 1750 files\naffected files: docs/datasets/main/en/about_arrow, docs/datasets/main/en/about_cache, docs/datasets/main/en/about_dataset_features, docs/datasets/main/en/about_dataset_load, docs/datasets/main/en/about_map_batch  +1746 more\n\ud83d\udce6 1751 files rebuilt successfully\ntime taken: 4.825645 seconds\n",
+      "log_tail": "\u21b3 dependency changed: generated/data/routes/docs/transformers/main/en/troubleshooting.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/docs/transformers/main/en/video_processors.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/docs/transformers/main/en/weightconverter.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/index.json \u2192 1 file\n  \u21b3 dependency changed: generated/nav/datasets-en.json \u2192 63 files\n  \u21b3 dependency changed: generated/nav/diffusers-en.json \u2192 411 files\n  \u21b3 dependency changed: generated/nav/diffusers-ja.json \u2192 6 files\n  \u21b3 dependency changed: generated/nav/diffusers-ko.json \u2192 52 files\n  \u21b3 dependency changed: generated/nav/diffusers-pt.json \u2192 4 files\n  \u21b3 dependency changed: generated/nav/diffusers-zh.json \u2192 55 files\n  \u21b3 dependency changed: generated/nav/hub-en.json \u2192 286 files\n  \u21b3 dependency changed: generated/nav/huggingface_hub-en.json \u2192 53 files\n  \u21b3 dependency changed: generated/nav/transformers-en.json \u2192 820 files\n  \u21b3 dependency changed: generated/site/assets.json \u2192 1751 files\n  \u21b3 dependency changed: generated/site/site.json \u2192 1751 files\n  \u21b3 dependency changed: templates/home.html \u2192 1 file\n  \u21b3 dependency changed: templates/page.html \u2192 1750 files\naffected files: docs/datasets/main/en/about_arrow, docs/datasets/main/en/about_cache, docs/datasets/main/en/about_dataset_features, docs/datasets/main/en/about_dataset_load, docs/datasets/main/en/about_map_batch  +1746 more\n\ud83d\udce6 1751 files rebuilt successfully\ntime taken: 4.825645 seconds\n",
+      "rebuilt": 1751
+    },
+    "interrupted": {
+      "rc": 130,
+      "elapsed_s": 0.189,
+      "html_present_after_interrupt": 111,
+      "log_tail": "Documentation preparation already completed.\nwarning: Cancelling build safely...\n\n111 pages completed.\n1640 pages remaining.\n\nBuild state saved successfully.\nRun nift build to continue.\ntime taken: 0.182748 seconds\n"
+    },
+    "resumed": {
+      "label": "port-resumed",
+      "cmd": [
+        "/root/bin/nift-4.24.0",
+        "build"
+      ],
+      "cwd": "/root/hf-portability",
+      "env": [
+        "NIFT_SKIP_PREPARE=1"
+      ],
+      "rc": 0,
+      "wall_s": 4.795,
+      "log": "/root/hf-portability/benchmarks/raw/port-resumed.log",
+      "meminfo_before": {
+        "MemTotal": 32865076,
+        "MemAvailable": 32063248,
+        "Cached": 8918460,
+        "Dirty": 10188,
+        "Writeback": 0,
+        "SwapTotal": 507900,
+        "SwapFree": 507900
+      },
+      "meminfo_after": {
+        "MemTotal": 32865076,
+        "MemAvailable": 31990172,
+        "Cached": 9129216,
+        "Dirty": 221084,
+        "Writeback": 0,
+        "SwapTotal": 507900,
+        "SwapFree": 507900
+      },
+      "cgroup": "/sys/fs/cgroup/nhm-v424-port-resumed-f223a53c",
+      "user_s": 36.95,
+      "system_s": 0.48,
+      "max_rss_kib": 60548,
+      "minor_faults": 22922,
+      "major_faults": 0,
+      "fs_inputs": 0,
+      "fs_outputs": 421720,
+      "voluntary_ctx": 402,
+      "involuntary_ctx": 1499,
+      "swaps": 0,
+      "cg_peak_current_mib": 271.4,
+      "cg_peak_anon_mib": 51.14,
+      "cg_peak_file_mib": 205.92,
+      "cg_peak_swap_mib": 0.0,
+      "cg_samples": 96,
+      "stdout_tail": "Documentation preparation already completed.\nrebuild causes:\n  \u21b3 generated output is missing \u2192 1640 files\n  \u21b3 page build metadata is missing \u2192 1640 files\n  \u21b3 previous build was interrupted before this page completed \u2192 1640 files\naffected files: docs/diffusers/main/en/api/models/autoencoderkl_qwenimage, docs/diffusers/main/en/api/models/autoencoderkl_qwenimage21, docs/diffusers/main/en/api/models/bria_transformer, docs/diffusers/main/en/api/models/chroma_transformer, docs/diffusers/main/en/api/models/chronoedit_transformer_3d  +1635 more\n\ud83d\udce6 1640 files rebuilt successfully\ntime taken: 4.750559 seconds\n",
+      "log_tail": "Documentation preparation already completed.\nrebuild causes:\n  \u21b3 generated output is missing \u2192 1640 files\n  \u21b3 page build metadata is missing \u2192 1640 files\n  \u21b3 previous build was interrupted before this page completed \u2192 1640 files\naffected files: docs/diffusers/main/en/api/models/autoencoderkl_qwenimage, docs/diffusers/main/en/api/models/autoencoderkl_qwenimage21, docs/diffusers/main/en/api/models/bria_transformer, docs/diffusers/main/en/api/models/chroma_transformer, docs/diffusers/main/en/api/models/chronoedit_transformer_3d  +1635 more\n\ud83d\udce6 1640 files rebuilt successfully\ntime taken: 4.750559 seconds\n",
+      "rebuilt": 1640
+    },
+    "repeated_sessions": [
+      {
+        "label": "port-session-noop-1",
+        "cmd": [
+          "/root/bin/nift-4.24.0",
+          "build"
+        ],
+        "cwd": "/root/hf-portability",
+        "env": [
+          "NIFT_SKIP_PREPARE=1"
+        ],
+        "rc": 0,
+        "wall_s": 0.051,
+        "log": "/root/hf-portability/benchmarks/raw/port-session-noop-1.log",
+        "meminfo_before": {
+          "MemTotal": 32865076,
+          "MemAvailable": 31988412,
+          "Cached": 9129220,
+          "Dirty": 221088,
+          "Writeback": 0,
+          "SwapTotal": 507900,
+          "SwapFree": 507900
+        },
+        "meminfo_after": {
+          "MemTotal": 32865076,
+          "MemAvailable": 31988456,
+          "Cached": 9129220,
+          "Dirty": 222900,
+          "Writeback": 0,
+          "SwapTotal": 507900,
+          "SwapFree": 507900
+        },
+        "cgroup": "/sys/fs/cgroup/nhm-v424-port-session-noop-1-510cff2c",
+        "user_s": 0.04,
+        "system_s": 0.02,
+        "max_rss_kib": 13440,
+        "minor_faults": 1941,
+        "major_faults": 0,
+        "fs_inputs": 0,
+        "fs_outputs": 8,
+        "voluntary_ctx": 60,
+        "involuntary_ctx": 1,
+        "swaps": 0,
+        "cg_peak_current_mib": 1.43,
+        "cg_peak_anon_mib": 0.1,
+        "cg_peak_file_mib": 0.01,
+        "cg_peak_swap_mib": 0.0,
+        "cg_samples": 2,
+        "stdout_tail": "Documentation preparation already completed.\n\u2713 1751 tracked files are up to date\ntime taken: 0.03571 seconds\n",
+        "log_tail": "Documentation preparation already completed.\n\u2713 1751 tracked files are up to date\ntime taken: 0.03571 seconds\n",
+        "rebuilt": null
+      },
+      {
+        "label": "port-session-noop-2",
+        "cmd": [
+          "/root/bin/nift-4.24.0",
+          "build"
+        ],
+        "cwd": "/root/hf-portability",
+        "env": [
+          "NIFT_SKIP_PREPARE=1"
+        ],
+        "rc": 0,
+        "wall_s": 0.1012,
+        "log": "/root/hf-portability/benchmarks/raw/port-session-noop-2.log",
+        "meminfo_before": {
+          "MemTotal": 32865076,
+          "MemAvailable": 31988456,
+          "Cached": 9129220,
+          "Dirty": 222900,
+          "Writeback": 0,
+          "SwapTotal": 507900,
+          "SwapFree": 507900
+        },
+        "meminfo_after": {
+          "MemTotal": 32865076,
+          "MemAvailable": 31998688,
+          "Cached": 9129232,
+          "Dirty": 12268,
+          "Writeback": 12,
+          "SwapTotal": 507900,
+          "SwapFree": 507900
+        },
+        "cgroup": "/sys/fs/cgroup/nhm-v424-port-session-noop-2-87626b30",
+        "user_s": 0.05,
+        "system_s": 0.02,
+        "max_rss_kib": 13824,
+        "minor_faults": 1942,
+        "major_faults": 0,
+        "fs_inputs": 0,
+        "fs_outputs": 8,
+        "voluntary_ctx": 48,
+        "involuntary_ctx": 7,
+        "swaps": 0,
+        "cg_peak_current_mib": 4.53,
+        "cg_peak_anon_mib": 2.9,
+        "cg_peak_file_mib": 0.01,
+        "cg_peak_swap_mib": 0.0,
+        "cg_samples": 3,
+        "stdout_tail": "Documentation preparation already completed.\n\u2713 1751 tracked files are up to date\ntime taken: 0.045795 seconds\n",
+        "log_tail": "Documentation preparation already completed.\n\u2713 1751 tracked files are up to date\ntime taken: 0.045795 seconds\n",
+        "rebuilt": null
+      },
+      {
+        "label": "port-session-noop-3",
+        "cmd": [
+          "/root/bin/nift-4.24.0",
+          "build"
+        ],
+        "cwd": "/root/hf-portability",
+        "env": [
+          "NIFT_SKIP_PREPARE=1"
+        ],
+        "rc": 0,
+        "wall_s": 0.0508,
+        "log": "/root/hf-portability/benchmarks/raw/port-session-noop-3.log",
+        "meminfo_before": {
+          "MemTotal": 32865076,
+          "MemAvailable": 31998464,
+          "Cached": 9129232,
+          "Dirty": 12064,
+          "Writeback": 0,
+          "SwapTotal": 507900,
+          "SwapFree": 507900
+        },
+        "meminfo_after": {
+          "MemTotal": 32865076,
+          "MemAvailable": 31998352,
+          "Cached": 9129236,
+          "Dirty": 12076,
+          "Writeback": 0,
+          "SwapTotal": 507900,
+          "SwapFree": 507900
+        },
+        "cgroup": "/sys/fs/cgroup/nhm-v424-port-session-noop-3-4a6ca54c",
+        "user_s": 0.04,
+        "system_s": 0.01,
+        "max_rss_kib": 13568,
+        "minor_faults": 1938,
+        "major_faults": 0,
+        "fs_inputs": 0,
+        "fs_outputs": 8,
+        "voluntary_ctx": 57,
+        "involuntary_ctx": 3,
+        "swaps": 0,
+        "cg_peak_current_mib": 1.2,
+        "cg_peak_anon_mib": 0.1,
+        "cg_peak_file_mib": 0.01,
+        "cg_peak_swap_mib": 0.0,
+        "cg_samples": 2,
+        "stdout_tail": "Documentation preparation already completed.\n\u2713 1751 tracked files are up to date\ntime taken: 0.033547 seconds\n",
+        "log_tail": "Documentation preparation already completed.\n\u2713 1751 tracked files are up to date\ntime taken: 0.033547 seconds\n",
+        "rebuilt": null
+      }
+    ]
+  },
+  "baseline_html_files": 1751,
+  "touch_files": 7279,
+  "touch_seconds": 0.051,
+  "resume_check": {
+    "tracked": 1751,
+    "missing_after_resume": [],
+    "missing_count": 0,
+    "hash_diff_count": 0,
+    "hash_diff_samples": [],
+    "equivalent_to_baseline": true
+  }
+}

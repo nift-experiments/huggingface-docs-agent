@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+"""Machine-checkable verification for the Hugging Face Nift migrations."""
+from __future__ import annotations
+import argparse, json, re, sys, time
+from collections import Counter
+from pathlib import Path
+from urllib.parse import urlsplit, unquote
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import siteconfig as cfg
+
+def norm_route(p: Path, base: Path = None) -> str:
+    rel = p.relative_to(base or cfg.PUBLIC).as_posix()
+    url = "/" + rel[:-5]
+    if url == "/index":
+        return "/"
+    if url.endswith("/index"):
+        url = url[:-6]
+    return url
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--upstream-root", default="")
+    ap.add_argument("--out", default=str(ROOT / "verification" / "report.json"))
+    ap.add_argument("--strict", action="store_true")
+    args = ap.parse_args()
+    t0 = time.perf_counter()
+    manifest = json.loads((cfg.GENERATED / "state" / "manifest.json").read_text(encoding="utf-8"))
+    pages = manifest.get("pages") or {}
+    pub = cfg.PUBLIC
+    html_pages = sorted(p for p in pub.rglob("*.html"))
+    built_routes = {norm_route(p): p for p in html_pages}
+    report = {"variant": cfg.VARIANT, "project": cfg.PROJECT, "nift": cfg.NIFT_VERSION, "checks": {}}
+    issues = []
+
+    # 1. route inventory and HTML presence
+    def name_route(name: str) -> str:
+        if name == "index":
+            return "/"
+        if name.endswith("/index"):
+            return "/" + name[:-6]
+        return "/" + name
+    missing_html = []
+    for name, pm in pages.items():
+        if name_route(name) not in built_routes:
+            missing_html.append(name)
+    tracked = json.loads((ROOT / ".nift" / "tracked.json").read_text(encoding="utf-8")).get("tracked", [])
+    expected_routes = {name_route(e["name"]) for e in tracked}
+    extra = sorted(set(built_routes) - expected_routes)
+    report["checks"]["routes"] = {
+        "manifest_pages": len(pages), "tracked_items": len(tracked),
+        "built_html": len(html_pages), "missing_html": len(missing_html),
+        "untracked_html": len(extra),
+    }
+    if missing_html:
+        issues.append(f"missing html: {len(missing_html)}")
+    if extra:
+        issues.append(f"untracked html: {len(extra)}")
+
+    # 2. API JSON and search counts
+    api_dir = pub / "api"
+    api_counts = {}
+    for coll in cfg.COLLECTIONS:
+        for lang in coll["languages"]:
+            p = api_dir / f"{coll['key']}-{lang}.json"
+            if p.exists():
+                d = json.loads(p.read_text(encoding="utf-8"))
+                api_counts[f"{coll['key']}-{lang}"] = {"pages": d.get("page_count"), "symbols": d.get("symbol_count")}
+    manifest_syms = Counter()
+    for name, pm in pages.items():
+        meta_p = cfg.GENERATED / "meta" / (name + ".json")
+        if meta_p.exists():
+            try:
+                meta = json.loads(meta_p.read_text(encoding="utf-8"))
+            except Exception:
+                meta = {}
+            manifest_syms[f"{pm.get('collection')}-{pm.get('lang')}"] += len(meta.get("symbols") or [])
+    api_mismatch = []
+    for k, v in manifest_syms.items():
+        if api_counts.get(k, {}).get("symbols") != v:
+            api_mismatch.append((k, v, api_counts.get(k)))
+    report["checks"]["api"] = {"indexes": api_counts, "manifest_symbols": dict(manifest_syms), "mismatches": api_mismatch}
+    if api_mismatch:
+        issues.append(f"api symbol mismatch: {api_mismatch}")
+
+    search_counts = {}
+    sm = pub / "search" / "manifest.json"
+    if sm.exists():
+        sd = json.loads(sm.read_text(encoding="utf-8"))
+        for c in sd.get("collections", []):
+            for l in c.get("languages", []):
+                search_counts[f"{c['key']}-{l['lang']}"] = l.get("count")
+    manifest_counts = Counter()
+    for name, pm in pages.items():
+        manifest_counts[f"{pm.get('collection')}-{pm.get('lang')}"] += 1
+    search_mismatch = [(k, v, search_counts.get(k)) for k, v in manifest_counts.items() if search_counts.get(k) != v]
+    report["checks"]["search"] = {"counts": search_counts, "mismatches": search_mismatch}
+    if search_mismatch:
+        issues.append(f"search count mismatch: {search_mismatch}")
+
+    # 3. HTML sanity, page-level anchors and MDX docstring coverage
+    token_leaks = Counter(); token_samples = {}
+    doc_missing = []; no_h1 = []
+    all_ids = {}
+    all_links = 0
+    for url, p in built_routes.items():
+        txt = p.read_text(encoding="utf-8", errors="replace")
+        for pat in ("NIFTCMP", "NIFTPROT", "NIFTMATH", "NIFTANCHOR", "<Docstring", "<hfoptions", "<hfoption", "<frameworkcontent", "<ExampleCodeBlock", "<Tip", "<InferenceSnippet", "<PipelineTag", "<CopyLLMTxtMenu"):
+            if pat in txt:
+                token_leaks[pat] += 1; token_samples.setdefault(pat, url)
+        soup = BeautifulSoup(txt, "html.parser")
+        all_ids[url] = {t.get("id") for t in soup.find_all(id=True)} | {t.get("name") for t in soup.find_all(attrs={"name": True})}
+        if not soup.find("title"):
+            no_h1.append(url)
+        elif not soup.find("h1"):
+            no_h1.append(url)
+        all_links += sum(1 for a in soup.find_all("a", href=True))
+    report["checks"]["html"] = {
+        "token_leaks": dict(token_leaks), "leak_samples": token_samples,
+        "pages_without_h1": len([u for u in no_h1 if u not in set()]),
+        "h1_absent_pages": len(no_h1), "h1_absent_samples": no_h1[:20],
+        "total_anchor_links": all_links,
+    }
+    if token_leaks:
+        issues.append(f"token/component leaks: {dict(token_leaks)}")
+
+
+    # 4. MDX docstring symbol coverage vs generated metadata/HTML ids
+    cache = cfg.GENERATED / "cache" / "mdx"
+    mdx_mismatch = []
+    hidden_comment_pages = []
+    for name, pm in pages.items():
+        rel = pm.get("rel")
+        key = pm.get("collection"); lang = pm.get("lang")
+        mdx_p = cache / key / lang / (rel + ".mdx")
+        if not mdx_p.exists():
+            continue
+        raw = mdx_p.read_text(encoding="utf-8", errors="replace")
+        stripped = re.sub(r"<!--[\s\S]*?-->", "", raw)
+        exp = len(re.findall(r"<Docstring\b", stripped))
+        expected_names = re.findall(r'<Docstring\s+name=\{"?(?:class )?([^"}]+)"?\}', stripped)
+        mp = cfg.GENERATED / "meta" / (name + ".json")
+        meta = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
+        syms = meta.get("symbols") or []
+        if exp != len(syms):
+            mdx_mismatch.append({"page": name, "mdx": exp, "parsed": len(syms)})
+        ids = all_ids.get("/" + name) or set()
+        missing_ids = [s.get("anchor") for s in syms if s.get("anchor") and s.get("anchor") not in ids]
+        if missing_ids:
+            doc_missing.append({"page": name, "missing": missing_ids[:5], "count": len(missing_ids)})
+    report["checks"]["docstrings"] = {
+        "mdx_count_mismatches": mdx_mismatch[:50], "mdx_mismatch_count": len(mdx_mismatch),
+        "doc_anchor_missing": doc_missing[:20], "doc_anchor_missing_count": len(doc_missing),
+    }
+    if mdx_mismatch:
+        issues.append(f"mdx/docstring count mismatches: {len(mdx_mismatch)}")
+    if doc_missing:
+        issues.append(f"missing docstring anchors: {len(doc_missing)}")
+
+    # 5. internal link + fragment integrity
+    def target_for(path):
+        q = unquote(path); clean = q.lstrip("/")
+        if not clean:
+            return pub / "index.html", "/"
+        cands = [pub / clean / "index.html"] if q.endswith("/") else [pub / (clean + ".html"), pub / clean / "index.html", pub / clean]
+        for c in cands:
+            if c.exists():
+                rel = c.relative_to(pub).as_posix()
+                u = "/" + rel[:-5]
+                if u == "/index": u = "/"
+                elif u.endswith("/index"): u = u[:-6]
+                return c, u
+        return None, None
+    broken = Counter(); frag_bad = Counter(); samples_b = {}; samples_f = {}
+    internal = 0
+    for url, p in built_routes.items():
+        soup = BeautifulSoup(p.read_text(encoding="utf-8", errors="replace"), "html.parser")
+        for a in soup.find_all("a", href=True):
+            href = a["href"]
+            if href.startswith(("http://", "https://", "//", "mailto:", "tel:", "javascript:", "data:")):
+                continue
+            sp = urlsplit(href); path = sp.path
+            if not path:
+                if sp.fragment and unquote(sp.fragment) not in all_ids.get(url, set()):
+                    frag_bad[sp.fragment] += 1; samples_f.setdefault(sp.fragment, (url, href))
+                continue
+            if not path.startswith("/"):
+                base = url.rsplit("/", 1)[0]; parts = []
+                for seg in (base + "/" + path).split("/"):
+                    if seg == "..":
+                        if parts: parts.pop()
+                    elif seg and seg != ".": parts.append(seg)
+                path = "/" + "/".join(parts)
+            internal += 1
+            t, turl = target_for(path)
+            if t is None:
+                broken[path] += 1; samples_b.setdefault(path, (url, href))
+            elif sp.fragment and unquote(sp.fragment) not in all_ids.get(turl, set()):
+                if turl not in all_ids:
+                    soup2 = BeautifulSoup(t.read_text(encoding="utf-8", errors="replace"), "html.parser")
+                    all_ids[turl] = {x.get("id") for x in soup2.find_all(id=True)} | {x.get("name") for x in soup2.find_all(attrs={"name": True})}
+                if unquote(sp.fragment) not in all_ids.get(turl, set()):
+                    frag_bad[(path, sp.fragment)] += 1; samples_f.setdefault((path, sp.fragment), (url, href))
+    report["checks"]["links"] = {
+        "internal_links": internal, "broken_path_occurrences": sum(broken.values()), "broken_unique_targets": len(broken),
+        "broken_top": [{"target": k, "count": v, "sample_from": samples_b[k][0]} for k, v in broken.most_common(30)],
+        "missing_fragment_occurrences": sum(frag_bad.values()), "missing_fragment_unique_targets": len(frag_bad),
+        "missing_fragment_top": [{"target": k[0] + "#" + k[1], "count": v, "sample_from": samples_f[k][0]} for k, v in frag_bad.most_common(30)],
+    }
+    if sum(broken.values()):
+        issues.append(f"broken internal links: {sum(broken.values())}")
+    if sum(frag_bad.values()):
+        issues.append(f"missing fragments: {sum(frag_bad.values())}")
+
+    # 6. optional upstream HTML reference comparison
+    if args.upstream_root:
+        root = Path(args.upstream_root)
+        ref = {"collections": {}, "routes_upstream": 0, "routes_missing_in_nift": 0, "routes_extra_in_nift": 0,
+               "ids_upstream_total": 0, "ids_matched": 0}
+        for coll in cfg.COLLECTIONS:
+            key = coll["key"]; pkg = coll["site_package"]
+            cand_dirs = list(root.glob(f"*/{coll['package']}/{coll['version']}/en")) + [root / key / pkg / coll["version"] / "en", root / pkg / coll["version"] / "en"]
+            updir = next((d for d in cand_dirs if d.is_dir()), None)
+            if not updir:
+                continue
+            up_pages = {norm_route(p, updir): p for p in updir.rglob("*.html") if "_app" not in p.parts}
+            our_pages = {cfg.route_for_page(coll, "en", rel).rstrip("/") or "/": rel for rel in manifest.get("collection_pages", {}).get(f"{key}-en", {})}
+            up_norm = {k.rstrip("/") or "/": v for k, v in up_pages.items()}
+            # upstream route paths already include /docs/<pkg>/... ?
+            up_routes = set()
+            for p in up_pages.values():
+                rel = p.relative_to(updir).as_posix()[:-5]
+                if rel == "index":
+                    route = f"/docs/{pkg}/{coll['version']}/en/"
+                elif rel.endswith("/index"):
+                    route = f"/docs/{pkg}/{coll['version']}/en/{rel[:-6]}/"
+                else:
+                    route = f"/docs/{pkg}/{coll['version']}/en/{rel}"
+                up_routes.add(route)
+            our_routes = {cfg.route_for_page(coll, "en", rel) for rel in manifest.get("collection_pages", {}).get(f"{key}-en", {})}
+            missing = sorted(up_routes - our_routes)
+            extra = sorted(our_routes - up_routes)
+            id_total = 0; id_match = 0; id_samples = []
+            for p in up_pages.values():
+                rel = p.relative_to(updir).as_posix()[:-5]
+                route = f"/docs/{pkg}/{coll['version']}/en/" + ("" if rel == "index" else rel)
+                if rel.endswith("/index"): route = f"/docs/{pkg}/{coll['version']}/en/{rel[:-6]}/"
+                nift_route = route[:-1] if route.endswith("/") and route != f"/docs/{pkg}/{coll['version']}/en/" else route
+                # find our built page by URL normalized
+                our_id_set = None
+                if nift_route in all_ids: our_id_set = all_ids[nift_route]
+                elif route in all_ids: our_id_set = all_ids[route]
+                elif nift_route.rstrip("/") in all_ids: our_id_set = all_ids[nift_route.rstrip("/")]
+                if our_id_set is None: continue
+                utxt = p.read_text(encoding="utf-8", errors="replace")
+                up_ids = set(re.findall(r'\bid="([^"]+)"', utxt))
+                # only compare substantive ids (docstring/anchor/heading style); ignore generated app ids
+                substantive = {i for i in up_ids if ("." in i or len(i) > 3) and not i.startswith(("svelte-", "headlessui", "radix"))}
+                id_total += len(substantive)
+                # normalize some upstream prefix variations
+                matched = sum(1 for i in substantive if unquote(i) in our_id_set or i in our_id_set)
+                id_match += matched
+                if matched < len(substantive) and len(id_samples) < 8:
+                    miss = sorted(substantive - our_id_set)[:5]
+                    id_samples.append({"page": route, "missing": miss})
+            ref["collections"][key] = {"upstream_pages": len(up_routes), "nift_pages": len(our_routes),
+                                       "route_coverage_pct": round(100.0 * len(up_routes & our_routes) / max(1, len(up_routes)), 2),
+                                       "missing": missing[:10], "missing_count": len(missing), "extra": extra[:10], "extra_count": len(extra),
+                                       "ids_total": id_total, "ids_matched": id_match,
+                                       "id_coverage_pct": round(100.0 * id_match / max(1, id_total), 2), "id_missing_samples": id_samples}
+            ref["routes_upstream"] += len(up_routes); ref["routes_missing_in_nift"] += len(missing); ref["routes_extra_in_nift"] += len(extra)
+            ref["ids_upstream_total"] += id_total; ref["ids_matched"] += id_match
+        report["checks"]["upstream_reference"] = ref
+
+    report["issues"] = issues
+    report["seconds"] = round(time.perf_counter() - t0, 3)
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps({k: report["checks"][k] for k in ("routes", "html", "docstrings", "links")}, indent=2)[:4000])
+    print("issues:", len(issues), issues[:10])
+    if args.strict and issues:
+        raise SystemExit(1)
+
+if __name__ == "__main__":
+    main()

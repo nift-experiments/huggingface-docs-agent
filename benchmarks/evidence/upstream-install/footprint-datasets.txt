@@ -1,0 +1,2 @@
+416M	/root/env/datasets
+227M	/root/.cache/uv

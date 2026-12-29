@@ -1,0 +1,52 @@
+{
+  "label": "hf-edit-prep_before_delete_page",
+  "cmd": [
+    "/root/projects/agent/.venv/bin/python",
+    "/root/projects/agent/scripts/build.py",
+    "--profile"
+  ],
+  "cwd": "/root/projects/agent",
+  "env": [
+    "HF_SRC_ROOT=/root/src",
+    "HF_ENV_ROOT=/root/env",
+    "NIFT_BIN=/root/bin/nift-4.24.0"
+  ],
+  "rc": 0,
+  "wall_s": 9.7437,
+  "log": "/root/projects/agent/benchmarks/raw/edit-prep_before_delete_page.log",
+  "meminfo_before": {
+    "MemTotal": 32865076,
+    "MemAvailable": 31005348,
+    "Cached": 8283164,
+    "Dirty": 1412,
+    "Writeback": 52,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865076,
+    "MemAvailable": 30969264,
+    "Cached": 8283356,
+    "Dirty": 1520,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-hf-edit-prep_before_dele-dfe08dd2",
+  "user_s": 33.53,
+  "system_s": 1.43,
+  "max_rss_kib": 464060,
+  "minor_faults": 503688,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 408776,
+  "voluntary_ctx": 221,
+  "involuntary_ctx": 3433,
+  "swaps": 0,
+  "cg_peak_current_mib": 498.73,
+  "cg_peak_anon_mib": 424.53,
+  "cg_peak_file_mib": 197.8,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 194,
+  "stdout_tail": "emoved\": 0\n    },\n    \"llms\": {\n      \"seconds\": 0.299,\n      \"changed\": 3,\n      \"bytes\": 45877171\n    },\n    \"sitemap\": {\n      \"seconds\": 0.016,\n      \"urls\": 1752,\n      \"changed\": true\n    },\n    \"api\": {\n      \"seconds\": 0.629,\n      \"changed\": 0,\n      \"indexes\": [\n        {\n          \"collection\": \"transformers\",\n          \"language\": \"en\",\n          \"url\": \"/api/transformers-en.json\",\n          \"pages\": 616,\n          \"symbols\": 7886\n        },\n        {\n          \"collection\": \"hub\",\n          \"language\": \"en\",\n          \"url\": \"/api/hub-en.json\",\n          \"pages\": 0,\n          \"symbols\": 0\n        },\n        {\n          \"collection\": \"huggingface_hub\",\n          \"language\": \"en\",\n          \"url\": \"/api/huggingface_hub-en.json\",\n          \"pages\": 23,\n          \"symbols\": 684\n        },\n        {\n          \"collection\": \"diffusers\",\n          \"language\": \"en\",\n          \"url\": \"/api/diffusers-en.json\",\n          \"pages\": 303,\n          \"symbols\": 2448\n        },\n        {\n          \"collection\": \"diffusers\",\n          \"language\": \"ja\",\n          \"url\": \"/api/diffusers-ja.json\",\n          \"pages\": 0,\n          \"symbols\": 0\n        },\n        {\n          \"collection\": \"diffusers\",\n          \"language\": \"ko\",\n          \"url\": \"/api/diffusers-ko.json\",\n          \"pages\": 1,\n          \"symbols\": 12\n        },\n        {\n          \"collection\": \"diffusers\",\n          \"language\": \"pt\",\n          \"url\": \"/api/diffusers-pt.json\",\n          \"pages\": 0,\n          \"symbols\": 0\n        },\n        {\n          \"collection\": \"diffusers\",\n          \"language\": \"zh\",\n          \"url\": \"/api/diffusers-zh.json\",\n          \"pages\": 1,\n          \"symbols\": 2\n        },\n        {\n          \"collection\": \"datasets\",\n          \"language\": \"en\",\n          \"url\": \"/api/datasets-en.json\",\n          \"pages\": 5,\n          \"symbols\": 478\n        }\n      ]\n    },\n    \"seconds\": 1.01\n  },\n  \"total_seconds\": 9.569,\n  \"output_files\": 3614,\n  \"output_bytes\": 372093748,\n  \"html_pages\": 1752\n}\n"
+}

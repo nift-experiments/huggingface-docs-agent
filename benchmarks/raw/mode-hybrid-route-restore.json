@@ -1,0 +1,49 @@
+{
+  "label": "mode-hybrid-route-restore",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build"
+  ],
+  "cwd": "/root/projects/agent",
+  "env": [
+    "NIFT_SKIP_PREPARE=1"
+  ],
+  "rc": 0,
+  "wall_s": 0.1013,
+  "log": "/root/projects/agent/benchmarks/raw/mode-hybrid-route-restore.log",
+  "meminfo_before": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32062900,
+    "Cached": 8269436,
+    "Dirty": 2576,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32060176,
+    "Cached": 8269440,
+    "Dirty": 2600,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-mode-hybrid-route-restor-d23caa4f",
+  "user_s": 0.07,
+  "system_s": 0.01,
+  "max_rss_kib": 14196,
+  "minor_faults": 2934,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 296,
+  "voluntary_ctx": 68,
+  "involuntary_ctx": 3,
+  "swaps": 0,
+  "cg_peak_current_mib": 7.07,
+  "cg_peak_anon_mib": 5.63,
+  "cg_peak_file_mib": 0.15,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 3,
+  "stdout_tail": "Documentation preparation already completed.\nbuilt docs/transformers/main/en/quicktour\n    \u21b3 dependency changed: generated/data/routes/docs/transformers/main/en/quicktour.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.058542 seconds\n"
+}

@@ -1,0 +1,2 @@
+287M	/root/env/diffusers
+345M	/root/.cache/uv

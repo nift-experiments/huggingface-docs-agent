@@ -1,0 +1,49 @@
+{
+  "label": "mode-hash-route-edit",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build"
+  ],
+  "cwd": "/root/projects/agent",
+  "env": [
+    "NIFT_SKIP_PREPARE=1"
+  ],
+  "rc": 0,
+  "wall_s": 0.302,
+  "log": "/root/projects/agent/benchmarks/raw/mode-hash-route-edit.log",
+  "meminfo_before": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32028328,
+    "Cached": 8269492,
+    "Dirty": 2600,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32028340,
+    "Cached": 8269496,
+    "Dirty": 2608,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-mode-hash-route-edit-456399c8",
+  "user_s": 0.26,
+  "system_s": 0.07,
+  "max_rss_kib": 14944,
+  "minor_faults": 3129,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 296,
+  "voluntary_ctx": 2717,
+  "involuntary_ctx": 0,
+  "swaps": 0,
+  "cg_peak_current_mib": 7.68,
+  "cg_peak_anon_mib": 6.57,
+  "cg_peak_file_mib": 0.15,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 7,
+  "stdout_tail": "Documentation preparation already completed.\nbuilt docs/transformers/main/en/quicktour\n    \u21b3 dependency changed: generated/data/routes/docs/transformers/main/en/quicktour.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.248083 seconds\n"
+}

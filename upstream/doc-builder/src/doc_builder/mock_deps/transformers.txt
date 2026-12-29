@@ -1,0 +1,33 @@
+# Heavy dependencies mocked when building transformers docs (see mock_imports.py).
+# Packages that are actually installed are never mocked.
+torch
+tensorflow
+flax
+jax
+torchvision
+torchaudio
+timm
+deepspeed
+# Optional backends gated by `@requires(...)` in transformers: when absent *and*
+# unmocked, autodoc documents a dummy placeholder instead of the real class.
+librosa
+scipy
+essentia
+pretty_midi
+mistral_common
+# pulled in unconditionally by the `is_librosa_available()` branch of audio_utils
+soxr
+real:filelock
+real:huggingface_hub
+real:numpy
+real:packaging
+real:pyyaml
+real:regex
+real:requests
+real:tokenizers
+real:safetensors
+real:tqdm
+real:sentencepiece
+real:protobuf
+real:pillow
+real:rich

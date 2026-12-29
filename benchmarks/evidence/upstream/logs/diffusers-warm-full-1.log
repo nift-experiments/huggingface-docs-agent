@@ -1,0 +1,221 @@
+[mock-deps] mocking imports for: bitsandbytes, gguf, optimum, torch, torchao
+Building docs for diffusers docs/source/en /root/bench/build-diffusers-warm/diffusers/main/en
+Building the MDX files:   0%|          | 0/431 [00:00<?, ?it/s]Building the MDX files:  16%|█▋        | 71/431 [00:00<00:00, 702.80it/s][transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+Building the MDX files:  33%|███▎      | 142/431 [00:01<00:02, 100.74it/s]Building the MDX files:  42%|████▏     | 180/431 [00:01<00:01, 130.15it/s]Building the MDX files:  50%|████▉     | 215/431 [00:01<00:01, 158.99it/s]Building the MDX files:  58%|█████▊    | 252/431 [00:01<00:00, 191.70it/s]Building the MDX files:  67%|██████▋   | 288/431 [00:01<00:00, 208.95it/s][transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+[transformers] `Siglip2ImageProcessor` requires torchvision (not installed); falling back to `Siglip2ImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `Siglip2ImageProcessorPil` directly to silence this warning.
+Building the MDX files:  74%|███████▍  | 321/431 [00:02<00:00, 128.63it/s]Building the MDX files:  80%|████████  | 345/431 [00:02<00:00, 104.46it/s]Building the MDX files:  84%|████████▍ | 364/431 [00:02<00:00, 106.20it/s]Building the MDX files:  88%|████████▊ | 381/431 [00:02<00:00, 105.63it/s]Building the MDX files:  92%|█████████▏| 396/431 [00:03<00:00, 101.14it/s]Building the MDX files:  95%|█████████▍| 409/431 [00:03<00:00, 99.27it/s] Building the MDX files:  98%|█████████▊| 421/431 [00:03<00:00, 89.61it/s][transformers] `DPTImageProcessor` requires torchvision (not installed); falling back to `DPTImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `DPTImageProcessorPil` directly to silence this warning.
+Building the MDX files: 100%|██████████| 431/431 [00:03<00:00, 124.59it/s]
+Resolving internal links:   0%|          | 0/411 [00:00<?, ?it/s]Resolving internal links:   1%|          | 4/411 [00:00<00:25, 15.96it/s]Resolving internal links:   1%|▏         | 6/411 [00:00<00:43,  9.37it/s]Resolving internal links:   3%|▎         | 12/411 [00:00<00:20, 19.51it/s]Resolving internal links:   6%|▌         | 24/411 [00:00<00:09, 42.55it/s]Resolving internal links:  13%|█▎        | 55/411 [00:00<00:03, 104.97it/s]Resolving internal links:  17%|█▋        | 69/411 [00:01<00:03, 110.90it/s]Resolving internal links:  82%|████████▏ | 339/411 [00:01<00:00, 786.15it/s]Resolving internal links: 100%|██████████| 411/411 [00:01<00:00, 351.38it/s]
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+▲ [WARNING] Cannot find base config file "./.svelte-kit/tsconfig.json" [tsconfig.json]
+
+    tsconfig.json:2:12:
+      2 │   "extends": "./.svelte-kit/tsconfig.json",
+        ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+9:52:01 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:291:9 This element is implicitly closed by the following `<tr>`, which can cause an unexpected DOM structure. Add an explicit `</tr>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+289: <Heading title="Kandinsky 5.0 Pro Side-by-Side evaluation" local="kandinsky-50-pro-side-by-side-evaluation" headingTag="h2"/>
+290: <table border="0" style="width: 200; text-align: left; margin-top: 20px;">
+291:   <tbody><tr>
+                  ^
+292:       <td>
+293:           <img width="200" alt="image" src="https://github.com/user-attachments/assets/73e5ff00-2735-40fd-8f01-767de9181918" />
+9:52:01 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:298:2 This element is implicitly closed by the following `<tr>`, which can cause an unexpected DOM structure. Add an explicit `</tr>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+296:          <img width="200" alt="image" src="https://github.com/user-attachments/assets/f449a9e7-74b7-481d-82da-02723e396acd" />
+297:       </td>
+298:   <tr>
+           ^
+299:       <td>
+300:           Comparison with Veo 3 
+9:52:01 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:305:2 This element is implicitly closed by the following `<tr>`, which can cause an unexpected DOM structure. Add an explicit `</tr>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+303:           Comparison with Veo 3 fast
+304:       </td>
+305:   <tr>
+           ^
+306:       <td>
+307:           <img width="200" alt="image" src="https://github.com/user-attachments/assets/a6902fb6-b5e8-4093-adad-aa4caab79c6d" />
+9:52:01 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:312:2 This element is implicitly closed by the following `</table>`, which can cause an unexpected DOM structure. Add an explicit `</tr>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+310:           <img width="200" alt="image" src="https://github.com/user-attachments/assets/09986015-3d07-4de8-b942-c145039b9b2d" />
+311:       </td>
+312:   <tr>
+           ^
+313:       <td>
+314:           Comparison with Wan 2.2 A14B Text-to-Video mode
+9:52:01 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:291:2 This element is implicitly closed by the following `</table>`, which can cause an unexpected DOM structure. Add an explicit `</tbody>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+289: <Heading title="Kandinsky 5.0 Pro Side-by-Side evaluation" local="kandinsky-50-pro-side-by-side-evaluation" headingTag="h2"/>
+290: <table border="0" style="width: 200; text-align: left; margin-top: 20px;">
+291:   <tbody><tr>
+              ^
+292:       <td>
+293:           <img width="200" alt="image" src="https://github.com/user-attachments/assets/73e5ff00-2735-40fd-8f01-767de9181918" />
+9:52:01 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:326:9 This element is implicitly closed by the following `<tr>`, which can cause an unexpected DOM structure. Add an explicit `</tr>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+324: >Movie Gen benchmark</a>, which are available in the expanded_prompt column of the benchmark/moviegen_bench.csv file.</p>
+325: <table border="0" style="width: 400; text-align: left; margin-top: 20px;">
+326:   <tbody><tr>
+                  ^
+327:       <td>
+328:           <img src="https://github.com/kandinskylab/kandinsky-5/raw/main/assets/sbs/kandinsky_5_video_lite_vs_sora.jpg" width=400 >
+9:52:01 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:333:2 This element is implicitly closed by the following `<tr>`, which can cause an unexpected DOM structure. Add an explicit `</tr>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+331:           <img src="https://github.com/kandinskylab/kandinsky-5/raw/main/assets/sbs/kandinsky_5_video_lite_vs_wan_2.1_14B.jpg" width=400 >
+332:       </td>
+333:   <tr>
+           ^
+334:       <td>
+335:           <img src="https://github.com/kandinskylab/kandinsky-5/raw/main/assets/sbs/kandinsky_5_video_lite_vs_wan_2.2_5B.jpg" width=400 >
+9:52:01 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:340:2 This element is implicitly closed by the following `</table>`, which can cause an unexpected DOM structure. Add an explicit `</tr>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+338:           <img src="https://github.com/kandinskylab/kandinsky-5/raw/main/assets/sbs/kandinsky_5_video_lite_vs_wan_2.2_A14B.jpg" width=400 >
+339:       </td>
+340:   <tr>
+           ^
+341:       <td>
+342:           <img src="https://github.com/kandinskylab/kandinsky-5/raw/main/assets/sbs/kandinsky_5_video_lite_vs_wan_2.1_1.3B.jpg" width=400 >
+9:52:01 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:326:2 This element is implicitly closed by the following `</table>`, which can cause an unexpected DOM structure. Add an explicit `</tbody>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+324: >Movie Gen benchmark</a>, which are available in the expanded_prompt column of the benchmark/moviegen_bench.csv file.</p>
+325: <table border="0" style="width: 400; text-align: left; margin-top: 20px;">
+326:   <tbody><tr>
+              ^
+327:       <td>
+328:           <img src="https://github.com/kandinskylab/kandinsky-5/raw/main/assets/sbs/kandinsky_5_video_lite_vs_sora.jpg" width=400 >
+9:52:01 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:347:9 This element is implicitly closed by the following `</table>`, which can cause an unexpected DOM structure. Add an explicit `</tr>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+345: <Heading title="Kandinsky 5.0 Lite Distill Side-by-Side evaluation" local="kandinsky-50-lite-distill-side-by-side-evaluation" headingTag="h2"/>
+346: <table border="0" style="width: 400; text-align: left; margin-top: 20px;">
+347:   <tbody><tr>
+                  ^
+348:       <td>
+349:           <img src="https://github.com/kandinskylab/kandinsky-5/raw/main/assets/sbs/kandinsky_5_video_lite_5s_vs_kandinsky_5_video_lite_distill_5s.jpg" width=400 >
+9:52:01 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:347:2 This element is implicitly closed by the following `</table>`, which can cause an unexpected DOM structure. Add an explicit `</tbody>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+345: <Heading title="Kandinsky 5.0 Lite Distill Side-by-Side evaluation" local="kandinsky-50-lite-distill-side-by-side-evaluation" headingTag="h2"/>
+346: <table border="0" style="width: 400; text-align: left; margin-top: 20px;">
+347:   <tbody><tr>
+              ^
+348:       <td>
+349:           <img src="https://github.com/kandinskylab/kandinsky-5/raw/main/assets/sbs/kandinsky_5_video_lite_5s_vs_kandinsky_5_video_lite_distill_5s.jpg" width=400 >
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Found 2 warnings while optimizing generated CSS:
+
+Issue #1:
+[2m│   .container {[22m
+[2m│     width: 100%;[22m
+[2m│[22m     @media (width >= (hover: hover)) {
+[2m┆[22m                     [33m[2m^--[22m Unexpected token ParenthesisBlock[39m
+[2m┆[22m
+[2m│       max-width: (hover: hover);[22m
+[2m│     }[22m
+
+Issue #2:
+[2m│       max-width: (hover: hover);[22m
+[2m│     }[22m
+[2m│[22m     @media (width >= (hover: none)) {
+[2m┆[22m                     [33m[2m^--[22m Unexpected token ParenthesisBlock[39m
+[2m┆[22m
+[2m│       max-width: (hover: none);[22m
+[2m│     }[22m
+
+9:52:31 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:291:9 This element is implicitly closed by the following `<tr>`, which can cause an unexpected DOM structure. Add an explicit `</tr>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+289: <Heading title="Kandinsky 5.0 Pro Side-by-Side evaluation" local="kandinsky-50-pro-side-by-side-evaluation" headingTag="h2"/>
+290: <table border="0" style="width: 200; text-align: left; margin-top: 20px;">
+291:   <tbody><tr>
+                  ^
+292:       <td>
+293:           <img width="200" alt="image" src="https://github.com/user-attachments/assets/73e5ff00-2735-40fd-8f01-767de9181918" />
+9:52:31 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:298:2 This element is implicitly closed by the following `<tr>`, which can cause an unexpected DOM structure. Add an explicit `</tr>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+296:          <img width="200" alt="image" src="https://github.com/user-attachments/assets/f449a9e7-74b7-481d-82da-02723e396acd" />
+297:       </td>
+298:   <tr>
+           ^
+299:       <td>
+300:           Comparison with Veo 3 
+9:52:31 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:305:2 This element is implicitly closed by the following `<tr>`, which can cause an unexpected DOM structure. Add an explicit `</tr>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+303:           Comparison with Veo 3 fast
+304:       </td>
+305:   <tr>
+           ^
+306:       <td>
+307:           <img width="200" alt="image" src="https://github.com/user-attachments/assets/a6902fb6-b5e8-4093-adad-aa4caab79c6d" />
+9:52:31 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:312:2 This element is implicitly closed by the following `</table>`, which can cause an unexpected DOM structure. Add an explicit `</tr>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+310:           <img width="200" alt="image" src="https://github.com/user-attachments/assets/09986015-3d07-4de8-b942-c145039b9b2d" />
+311:       </td>
+312:   <tr>
+           ^
+313:       <td>
+314:           Comparison with Wan 2.2 A14B Text-to-Video mode
+9:52:31 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:291:2 This element is implicitly closed by the following `</table>`, which can cause an unexpected DOM structure. Add an explicit `</tbody>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+289: <Heading title="Kandinsky 5.0 Pro Side-by-Side evaluation" local="kandinsky-50-pro-side-by-side-evaluation" headingTag="h2"/>
+290: <table border="0" style="width: 200; text-align: left; margin-top: 20px;">
+291:   <tbody><tr>
+              ^
+292:       <td>
+293:           <img width="200" alt="image" src="https://github.com/user-attachments/assets/73e5ff00-2735-40fd-8f01-767de9181918" />
+9:52:31 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:326:9 This element is implicitly closed by the following `<tr>`, which can cause an unexpected DOM structure. Add an explicit `</tr>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+324: >Movie Gen benchmark</a>, which are available in the expanded_prompt column of the benchmark/moviegen_bench.csv file.</p>
+325: <table border="0" style="width: 400; text-align: left; margin-top: 20px;">
+326:   <tbody><tr>
+                  ^
+327:       <td>
+328:           <img src="https://github.com/kandinskylab/kandinsky-5/raw/main/assets/sbs/kandinsky_5_video_lite_vs_sora.jpg" width=400 >
+9:52:31 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:333:2 This element is implicitly closed by the following `<tr>`, which can cause an unexpected DOM structure. Add an explicit `</tr>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+331:           <img src="https://github.com/kandinskylab/kandinsky-5/raw/main/assets/sbs/kandinsky_5_video_lite_vs_wan_2.1_14B.jpg" width=400 >
+332:       </td>
+333:   <tr>
+           ^
+334:       <td>
+335:           <img src="https://github.com/kandinskylab/kandinsky-5/raw/main/assets/sbs/kandinsky_5_video_lite_vs_wan_2.2_5B.jpg" width=400 >
+9:52:31 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:340:2 This element is implicitly closed by the following `</table>`, which can cause an unexpected DOM structure. Add an explicit `</tr>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+338:           <img src="https://github.com/kandinskylab/kandinsky-5/raw/main/assets/sbs/kandinsky_5_video_lite_vs_wan_2.2_A14B.jpg" width=400 >
+339:       </td>
+340:   <tr>
+           ^
+341:       <td>
+342:           <img src="https://github.com/kandinskylab/kandinsky-5/raw/main/assets/sbs/kandinsky_5_video_lite_vs_wan_2.1_1.3B.jpg" width=400 >
+9:52:31 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:326:2 This element is implicitly closed by the following `</table>`, which can cause an unexpected DOM structure. Add an explicit `</tbody>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+324: >Movie Gen benchmark</a>, which are available in the expanded_prompt column of the benchmark/moviegen_bench.csv file.</p>
+325: <table border="0" style="width: 400; text-align: left; margin-top: 20px;">
+326:   <tbody><tr>
+              ^
+327:       <td>
+328:           <img src="https://github.com/kandinskylab/kandinsky-5/raw/main/assets/sbs/kandinsky_5_video_lite_vs_sora.jpg" width=400 >
+9:52:31 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:347:9 This element is implicitly closed by the following `</table>`, which can cause an unexpected DOM structure. Add an explicit `</tr>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+345: <Heading title="Kandinsky 5.0 Lite Distill Side-by-Side evaluation" local="kandinsky-50-lite-distill-side-by-side-evaluation" headingTag="h2"/>
+346: <table border="0" style="width: 400; text-align: left; margin-top: 20px;">
+347:   <tbody><tr>
+                  ^
+348:       <td>
+349:           <img src="https://github.com/kandinskylab/kandinsky-5/raw/main/assets/sbs/kandinsky_5_video_lite_5s_vs_kandinsky_5_video_lite_distill_5s.jpg" width=400 >
+9:52:31 PM [vite-plugin-svelte] /tmp/tmp3rgqmpiy/kit/src/routes/api/pipelines/kandinsky5_video/+page.svelte:347:2 This element is implicitly closed by the following `</table>`, which can cause an unexpected DOM structure. Add an explicit `</tbody>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+345: <Heading title="Kandinsky 5.0 Lite Distill Side-by-Side evaluation" local="kandinsky-50-lite-distill-side-by-side-evaluation" headingTag="h2"/>
+346: <table border="0" style="width: 400; text-align: left; margin-top: 20px;">
+347:   <tbody><tr>
+              ^
+348:       <td>
+349:           <img src="https://github.com/kandinskylab/kandinsky-5/raw/main/assets/sbs/kandinsky_5_video_lite_5s_vs_kandinsky_5_video_lite_distill_5s.jpg" width=400 >
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+Installing node dependencies
+Building HTML files. This will take a while :-)

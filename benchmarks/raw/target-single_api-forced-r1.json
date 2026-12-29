@@ -1,0 +1,50 @@
+{
+  "label": "target-single_api-forced-r1",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build",
+    "docs/huggingface_hub/main/en/package_reference/cache"
+  ],
+  "cwd": "/root/projects/agent",
+  "env": [
+    "NIFT_SKIP_PREPARE=1"
+  ],
+  "rc": 0,
+  "wall_s": 0.0507,
+  "log": "/root/projects/agent/benchmarks/raw/target-single_api-forced-r1.log",
+  "meminfo_before": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32040368,
+    "Cached": 8269564,
+    "Dirty": 2928,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32045192,
+    "Cached": 8269640,
+    "Dirty": 3008,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-target-single_api-forced-f6b74cfa",
+  "user_s": 0.0,
+  "system_s": 0.0,
+  "max_rss_kib": 10496,
+  "minor_faults": 929,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 192,
+  "voluntary_ctx": 10,
+  "involuntary_ctx": 0,
+  "swaps": 0,
+  "cg_peak_current_mib": 0.71,
+  "cg_peak_anon_mib": 0.09,
+  "cg_peak_file_mib": 0.1,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 2,
+  "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.014274 seconds\n"
+}

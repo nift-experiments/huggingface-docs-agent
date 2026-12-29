@@ -1,0 +1,42 @@
+[mock-deps] mocking imports for: bitsandbytes, gguf, optimum, torch, torchao
+Building docs for diffusers docs/source/en /root/bench/build-diffusers-cached/diffusers/main/en
+Building the MDX files:   0%|          | 0/431 [00:00<?, ?it/s]Building the MDX files:  16%|█▌        | 70/431 [00:00<00:00, 699.16it/s][transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+Building the MDX files:  32%|███▏      | 140/431 [00:01<00:02, 98.74it/s]Building the MDX files:  41%|████▏     | 178/431 [00:01<00:01, 128.42it/s]Building the MDX files:  49%|████▉     | 213/431 [00:01<00:01, 156.67it/s]Building the MDX files:  58%|█████▊    | 249/431 [00:01<00:00, 188.50it/s]Building the MDX files:  66%|██████▌   | 284/431 [00:01<00:00, 206.96it/s][transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+[transformers] `Siglip2ImageProcessor` requires torchvision (not installed); falling back to `Siglip2ImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `Siglip2ImageProcessorPil` directly to silence this warning.
+Building the MDX files:  74%|███████▎  | 317/431 [00:02<00:00, 130.10it/s]Building the MDX files:  79%|███████▉  | 341/431 [00:02<00:00, 104.88it/s]Building the MDX files:  84%|████████▎ | 360/431 [00:02<00:00, 105.32it/s]Building the MDX files:  87%|████████▋ | 376/431 [00:02<00:00, 107.61it/s]Building the MDX files:  91%|█████████ | 391/431 [00:03<00:00, 99.58it/s] Building the MDX files:  94%|█████████▎| 404/431 [00:03<00:00, 96.45it/s]Building the MDX files:  97%|█████████▋| 416/431 [00:03<00:00, 85.49it/s][transformers] `DPTImageProcessor` requires torchvision (not installed); falling back to `DPTImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `DPTImageProcessorPil` directly to silence this warning.
+Building the MDX files: 100%|█████████▉| 430/431 [00:03<00:00, 94.42it/s]Building the MDX files: 100%|██████████| 431/431 [00:03<00:00, 122.93it/s]
+Resolving internal links:   0%|          | 0/411 [00:00<?, ?it/s]Resolving internal links:   1%|          | 4/411 [00:00<00:14, 27.85it/s]Resolving internal links:   2%|▏         | 7/411 [00:00<00:21, 18.60it/s]Resolving internal links:   3%|▎         | 12/411 [00:00<00:15, 25.89it/s]Resolving internal links:   4%|▍         | 17/411 [00:00<00:12, 32.32it/s]Resolving internal links:  13%|█▎        | 55/411 [00:00<00:02, 126.38it/s]Resolving internal links:  17%|█▋        | 69/411 [00:00<00:02, 126.42it/s]Resolving internal links:  85%|████████▍ | 349/411 [00:00<00:00, 876.31it/s]Resolving internal links: 100%|██████████| 411/411 [00:00<00:00, 431.76it/s]
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+▲ [WARNING] Cannot find base config file "./.svelte-kit/tsconfig.json" [tsconfig.json]
+
+    tsconfig.json:2:12:
+      2 │   "extends": "./.svelte-kit/tsconfig.json",
+        ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Found 2 warnings while optimizing generated CSS:
+
+Issue #1:
+[2m│   .container {[22m
+[2m│     width: 100%;[22m
+[2m│[22m     @media (width >= (hover: hover)) {
+[2m┆[22m                     [33m[2m^--[22m Unexpected token ParenthesisBlock[39m
+[2m┆[22m
+[2m│       max-width: (hover: hover);[22m
+[2m│     }[22m
+
+Issue #2:
+[2m│       max-width: (hover: hover);[22m
+[2m│     }[22m
+[2m│[22m     @media (width >= (hover: none)) {
+[2m┆[22m                     [33m[2m^--[22m Unexpected token ParenthesisBlock[39m
+[2m┆[22m
+[2m│       max-width: (hover: none);[22m
+[2m│     }[22m
+
+[page-cache] reusing 411/411 cached page(s)
+Installing node dependencies
+Building HTML files. This will take a while :-)
+[page-cache] stored 0 built page(s) and the updated manifest

@@ -1,0 +1,17 @@
+# Heavy dependencies mocked when building diffusers docs (see mock_imports.py).
+# Packages that are actually installed are never mocked.
+torch
+real:importlib_metadata
+real:filelock
+real:huggingface_hub
+real:numpy
+real:regex
+real:requests
+real:safetensors
+real:pillow
+real:transformers
+bitsandbytes
+real:sentencepiece  # kolors tokenizer imports it at module level
+optimum  # optimum-quanto backend for quantization docs (also avoids diffusers' optimum_quanto/quanto BACKENDS_MAPPING KeyError in the dummy path)
+torchao
+gguf

@@ -1,0 +1,74 @@
+{
+  "base": "http://127.0.0.1:18091",
+  "checks": {
+    "home": {
+      "title": "Hugging Face documentation · Agent migration",
+      "h1": "Hugging Face documentation.\nCompact, indexed, agent-maintained.",
+      "cards": 5,
+      "background": "rgb(255, 255, 255)",
+      "beforeTheme": "auto",
+      "afterTheme": "dark",
+      "pass": true
+    },
+    "guide": {
+      "h1": "Quickstart",
+      "textLen": 8976,
+      "navLinks": 820,
+      "codeBlocks": 22,
+      "hasSearch": 1,
+      "background": "rgb(12, 17, 27)",
+      "pass": true
+    },
+    "api": {
+      "docstrings": 19,
+      "params": 45,
+      "sigLinks": 45,
+      "firstAnchor": "huggingface_hub.try_to_load_from_cache",
+      "pass": true
+    },
+    "search": {
+      "currentCount": 1,
+      "allCount": 6,
+      "firstHref": "/docs/transformers/main/en/notebooks",
+      "hasHfHub": true,
+      "pass": true
+    },
+    "tabs": {
+      "tabCount": 2,
+      "selected": "true",
+      "firstHidden": true,
+      "secondVisible": true,
+      "pass": true
+    },
+    "math": {
+      "mathEls": 6,
+      "katex": 6,
+      "pass": true
+    },
+    "exports": {
+      "mdHref": "/docs/transformers/main/en/quicktour.md",
+      "mdStatus": 200,
+      "mdHasHeading": true,
+      "llmsStatus": 200,
+      "llmsHasEntries": true,
+      "apiStatus": 200,
+      "pass": true
+    },
+    "mobile": {
+      "toggleVisible": true,
+      "sidebarOpen": true,
+      "pass": true
+    }
+  },
+  "errors": [],
+  "failed_requests": [],
+  "screenshots": [
+    "/home/nick/Repositories/nift/huggingface-campaign/evidence/browser/agent/home.png",
+    "/home/nick/Repositories/nift/huggingface-campaign/evidence/browser/agent/guide.png",
+    "/home/nick/Repositories/nift/huggingface-campaign/evidence/browser/agent/api.png"
+  ],
+  "started": "2026-12-29T05:48:58.893Z",
+  "pageErrors": [],
+  "finished": "2026-12-29T05:49:02.973Z",
+  "pass": true
+}

@@ -1,0 +1,619 @@
+- local: index
+  title: 🤗 Hugging Face Hub
+
+- local: enterprise
+  title: Team & Enterprise Plans
+  isExpanded: true
+  sections:
+  - local: enterprise-sso
+    title: Single Sign-On (SSO)
+  - local: audit-logs
+    title: Audit Logs
+    sections:
+    - local: audit-logs-streaming
+      title: Audit Logs Streaming
+  - local: storage-regions
+    title: Storage Regions
+  - local: enterprise-datasets
+    title: Data Studio for Private datasets
+  - local: enterprise-resource-groups
+    title: Resource Groups (Access Control)
+  - local: advanced-compute-options
+    title: Advanced Compute Options
+  - local: enterprise-advanced-security
+    title: Advanced Security
+  - local: enterprise-tokens-management
+    title: Tokens Management
+  - local: enterprise-service-accounts
+    title: Service Accounts
+  - local: publisher-analytics
+    title: Publisher Analytics
+  - local: enterprise-gating-group-collections
+    title: Gating Group Collections
+  - local: enterprise-network-security
+    title: Network Security
+  - local: download-analytics
+    title: Download Analytics
+  - local: rate-limits
+    title: Rate Limits
+  - local: enterprise-blog-articles
+    title: Blog Articles
+  - local: enterprise-nightwatch
+    title: Nightwatch
+
+- local: pro
+  title: PRO Plan
+
+- local: repositories
+  title: Repositories
+  isExpanded: true
+  sections:
+  - local: repositories-getting-started
+    title: Getting Started with Repositories
+  - local: repositories-settings
+    title: Repository Settings
+  - local: storage-limits
+    title: Storage Limits
+  - local: xet/index
+    title: Storage Backend (Xet)
+    sections:
+    - local: xet/overview
+      title: Xet History & Overview
+    - local: xet/using-xet-storage
+      title: Using Xet Storage
+    - local: xet/security
+      title: Security
+    - local: xet/telemetry
+      title: Telemetry
+    - local: xet/legacy-git-lfs
+      title: Backwards Compatibility & Legacy
+    - local: xet/deduplication
+      title: Deduplication
+  - local: local-cache
+    title: Local Cache
+  - local: repositories-pull-requests-discussions
+    title: Pull Requests & Discussions
+  - local: notifications
+    title: Notifications
+  - local: collections
+    title: Collections
+  - local: webhooks
+    title: Webhooks
+    sections:
+      - local: webhooks-guide-auto-retrain
+        title: "How-to: Automatic fine-tuning with Auto-Train"
+      - local: webhooks-guide-discussion-bot
+        title: "How-to: Build a Discussion bot with Inference Providers"
+      - local: webhooks-guide-metadata-review
+        title: "How-to: Create automatic metadata quality reports"
+      - local: webhooks-guide-bucket-jobs
+        title: "How-to: Process new files in a bucket with Jobs"
+  - local: repositories-github-actions
+    title: GitHub Actions
+  - local: notebooks
+    title: Notebooks
+  - local: repositories-next-steps
+    title: Next Steps
+  - local: repositories-licenses
+    title: Licenses
+
+- title: Models
+  local: models
+  isExpanded: true
+  sections:
+  - local: models-the-hub
+    title: The Model Hub
+  - local: model-cards
+    title: Model Cards
+    sections:
+    - local: model-cards-co2
+      title: Carbon Emissions
+    - local: model-cards-components
+      title: Card Components
+  - local: eval-results
+    title: Eval Results
+  - local: leaderboard-data-guide
+    title: Leaderboard Data
+  - local: models-gated
+    title: Gated Models
+  - local: models-release-announcements
+    title: Pre-Release Model Pages
+  - local: models-uploading
+    title: Uploading Models
+  - local: models-downloading
+    title: Downloading Models
+  - local: models-libraries
+    title: Integrated Libraries
+    sections:
+      - local: adapters
+        title: Adapters
+      - local: allennlp
+        title: AllenNLP
+      - local: bertopic
+        title: BERTopic
+      - local: asteroid
+        title: Asteroid
+      - local: diffusers
+        title: Diffusers
+      - local: espnet
+        title: ESPnet
+      - local: fastai
+        title: fastai
+      - local: flair
+        title: Flair
+      - local: keras
+        title: Keras
+      - local: tf-keras
+        title: TF-Keras (legacy)
+      - local: ml-agents
+        title: ML-Agents
+      - local: mlx-image
+        title: mlx-image
+      - local: mlx
+        title: MLX
+      - local: open_clip
+        title: OpenCLIP
+      - local: paddlenlp
+        title: PaddleNLP
+      - local: peft
+        title: peft
+      - local: rl-baselines3-zoo
+        title: RL-Baselines3-Zoo
+      - local: sample-factory
+        title: Sample Factory
+      - local: sentence-transformers
+        title: Sentence Transformers
+      - local: setfit
+        title: SetFit
+      - local: spacy
+        title: spaCy
+      - local: span_marker
+        title: SpanMarker
+      - local: speechbrain
+        title: SpeechBrain
+      - local: stable-baselines3
+        title: Stable-Baselines3
+      - local: stanza
+        title: Stanza
+      - local: tensorboard
+        title: TensorBoard
+      - local: timm
+        title: timm
+      - local: transformers
+        title: Transformers
+      - local: transformers-js
+        title: Transformers.js
+      - local: unity-sentis
+        title: Unity Sentis
+  - local: models-widgets
+    title: Model Widgets
+    sections:
+      - local: models-widgets-examples
+        title: Widget Examples
+  - local: models-inference
+    title: Model Inference
+  - local: models-download-stats
+    title: Models Download Stats
+  - local: model-release-checklist
+    title: Model Release Checklist
+  - local: hardware
+    title: Hardware
+  - local: local-apps
+    title: Local Apps
+  - local: models-faq
+    title: Frequently Asked Questions
+    sections:
+      - local: model-card-annotated
+        title: Annotated Model Card
+      - local: model-card-guidebook
+        title: Model Card Guidebook
+      - local: model-card-landscape-analysis
+        title: Model Card Landscape
+  - local: models-advanced
+    title: Advanced Topics
+    sections:
+      - local: models-adding-libraries
+        title: Integrate a library with the Hub
+      - local: models-tasks
+        title: Tasks
+      - local: gguf
+        title: GGUF
+        sections:
+          - local: gguf-llamacpp
+            title: GGUF usage with llama.cpp
+          - local: lmstudio
+            title: GGUF usage with LM Studio
+          - local: gguf-gpt4all
+            title: GGUF usage with GPT4All
+          - local: ollama
+            title: GGUF usage with Ollama
+      - local: dduf
+        title: DDUF
+
+- title: Datasets
+  local: datasets
+  isExpanded: true
+  sections:
+  - local: datasets-overview
+    title: Datasets Overview
+  - local: datasets-cards
+    title: Dataset Cards
+  - local: datasets-gated
+    title: Gated Datasets
+  - local: datasets-adding
+    title: Uploading Datasets
+    sections:
+    - local: datasets-ingesting
+      title: Ingesting Datasets
+  - local: datasets-upload-guide-llm
+    title: Uploading Datasets (for LLMs)
+  - local: datasets-downloading
+    title: Downloading Datasets
+  - local: datasets-streaming
+    title: Streaming Datasets
+  - local: datasets-libraries
+    title: Integrated Libraries
+    sections:
+      - local: datasets-argilla
+        title: Argilla
+      - local: datasets-daft
+        title: Daft
+      - local: datasets-dask
+        title: Dask
+      - local: datasets-usage
+        title: Datasets
+      - local: datasets-data-designer
+        title: Data Designer
+      - local: datasets-distilabel
+        title: Distilabel
+      - local: datasets-duckdb
+        title: DuckDB
+        sections:
+          - local: datasets-duckdb-auth
+            title: Authentication for private and gated datasets
+          - local: datasets-duckdb-select
+            title: Query datasets
+          - local: datasets-duckdb-sql
+            title: Perform SQL operations
+          - local: datasets-duckdb-combine-and-export
+            title: Combine datasets and export
+          - local: datasets-duckdb-vector-similarity-search
+            title: Perform vector similarity search
+      - local: datasets-embedding-atlas
+        title: Embedding Atlas
+      - local: datasets-fenic
+        title: fenic
+      - local: datasets-fiftyone
+        title: FiftyOne
+      - local: datasets-lance
+        title: Lance
+      - local: datasets-pandas
+        title: Pandas
+      - local: datasets-polars
+        title: Polars
+        sections:
+        - local: datasets-polars-auth
+          title: Authentication for private and gated datasets
+        - local: datasets-polars-file-formats
+          title: Supported file formats
+        - local: datasets-polars-operations
+          title: Performing data transformations
+        - local: datasets-polars-optimizations
+          title: Performance optimizations
+      - local: datasets-spark
+        title: Spark
+      - local: datasets-webdataset
+        title: WebDataset
+      - local: datasets-zephon
+        title: Zephon
+  - local: data-studio
+    title: Data Studio
+    sections:
+      - local: datasets-cell-editing
+        title: Editing Datasets
+      - local: datasets-viewer-configure
+        title: Configure the Dataset Viewer
+        sections:
+          - local: datasets-data-files-configuration
+            title: Data files Configuration
+          - local: datasets-file-names-and-splits
+            title: File names and splits
+          - local: datasets-manual-configuration
+            title: Manual Configuration
+          - local: datasets-audio
+            title: Audio Dataset
+          - local: datasets-image
+            title: Image Dataset
+          - local: datasets-video
+            title: Video Dataset
+          - local: datasets-3d
+            title: 3D Dataset
+          - local: datasets-viewer-embed
+            title: Embed the Dataset Viewer in a webpage
+          - local: datasets-viewer-sql-console
+            title: "SQL Console"
+  - local: agent-traces
+    title: Agent Traces
+  - local: formal-proofs
+    title: Formal Proofs (Lean 4)
+  - local: datasets-download-stats
+    title: Datasets Download Stats
+
+- local: spaces
+  title: Spaces
+  isExpanded: true
+  sections:
+  - local: spaces-overview
+    title: Spaces Overview
+    sections:
+    - local: spaces-dependencies
+      title: Handling Spaces Dependencies
+    - local: spaces-settings
+      title: Spaces Settings
+    - local: spaces-organization-cards
+      title: Using Spaces for Organization Cards
+  - local: spaces-gpus
+    title: Spaces GPU Upgrades
+  - local: spaces-zerogpu
+    title: Spaces ZeroGPU
+  - local: spaces-dev-mode
+    title: Spaces Dev Mode
+  - local: spaces-storage
+    title: Spaces Disk Usage & Storage
+  - local: spaces-custom-domain
+    title: Spaces Custom Domain
+  - local: spaces-mcp-servers
+    title: Spaces as MCP servers
+  - local: spaces-agents
+    title: Spaces as Agent Tools
+  - local: spaces-api-endpoints
+    title: Spaces as API Endpoints
+  - local: spaces-sdks-gradio
+    title: Gradio Spaces
+  - local: spaces-sdks-streamlit
+    title: Streamlit Spaces
+  - local: spaces-sdks-static
+    title: Static HTML Spaces
+  - local: spaces-sdks-docker
+    title: Docker Spaces
+    sections:
+      - local: spaces-sdks-docker-first-demo
+        title: Your first Docker Spaces
+      - local: spaces-sdks-docker-examples
+        title: Example Docker Spaces
+      - local: spaces-sdks-docker-jupyter
+        title: JupyterLab on Spaces
+      - local: spaces-sdks-docker-argilla
+        title: Argilla on Spaces
+      - local: spaces-sdks-docker-livebook
+        title: Livebook on Spaces
+      - local: spaces-sdks-docker-label-studio
+        title: Label Studio on Spaces
+      - local: spaces-sdks-docker-aim
+        title: Aim on Spaces
+      - local: spaces-sdks-docker-shiny
+        title: Shiny on Spaces
+      - local: spaces-sdks-docker-zenml
+        title: ZenML on Spaces
+      - local: spaces-sdks-docker-chatui
+        title: ChatUI on Spaces
+      - local: spaces-sdks-docker-panel
+        title: Panel on Spaces
+      - local: spaces-sdks-docker-tabby
+        title: Tabby on Spaces
+      - local: spaces-sdks-docker-giskard
+        title: Giskard on Spaces
+      - local: spaces-sdks-docker-evidence
+        title: Evidence on Spaces
+      - local: spaces-sdks-docker-marimo
+        title: marimo on Spaces
+      - local: spaces-sdks-docker-langfuse
+        title: Langfuse on Spaces
+      - local: spaces-sdks-docker-dash
+        title: Plotly Dash on Spaces
+  - local: spaces-embed
+    title: Embed your Space
+  - local: spaces-run-with-docker
+    title: Run Spaces with Docker
+  - local: spaces-config-reference
+    title: Spaces Configuration Reference
+  - local: spaces-oauth
+    title: Sign-In with HF button
+  - local: spaces-featured
+    title: Featured Spaces
+  - local: spaces-changelog
+    title: Spaces Changelog
+  - local: spaces-advanced
+    title: Advanced Topics
+    sections:
+    - local: spaces-using-opencv
+      title: Using OpenCV in Spaces
+    - local: spaces-more-ways-to-create
+      title: More ways to create Spaces
+    - local: spaces-github-actions
+      title: Managing Spaces with Github Actions
+    - local: spaces-circleci
+      title: Managing Spaces with CircleCI Workflows
+    - local: spaces-sdks-python
+      title: Custom Python Spaces
+    - local: spaces-add-to-arxiv
+      title: How to Add a Space to ArXiv
+    - local: spaces-cookie-limitations
+      title: Cookie limitations in Spaces
+    - local: spaces-handle-url-parameters
+      title: Set URL query and hash
+    - local: spaces-get-user-plan
+      title: Get User Plan and Status
+
+- local: storage-buckets
+  title: Storage Buckets
+  new: true
+  isExpanded: true
+  sections:
+  - local: storage-buckets-migration
+    title: Migration Guide
+  - local: storage-buckets-access
+    title: Access Patterns
+  - local: storage-buckets-s3
+    title: S3 Compatibility
+  - local: storage-buckets-integrations
+    title: Bucket Integrations
+  - local: storage-buckets-security
+    title: Bucket Security
+
+- local: containers
+  title: Containers
+  new: true
+  isExpanded: true
+  sections:
+  - local: containers-access
+    title: Access Control
+
+- local: jobs
+  title: Jobs
+  isExpanded: true
+  sections:
+  - local: jobs-overview
+    title: Jobs Overview
+  - local: jobs-quickstart
+    title: Quickstart
+  - local: jobs-pricing
+    title: Pricing and Billing
+  - local: jobs-manage
+    title: Manage Jobs
+  - local: jobs-configuration
+    title: Configuration
+  - local: jobs-images
+    title: Using Docker images
+  - local: jobs-serving
+    title: Serve Models
+  - local: jobs-training
+    title: Train Models
+  - local: jobs-examples
+    title: Examples & Tutorials
+  - local: jobs-large-datasets
+    title: Process Large Datasets
+  - local: jobs-schedule
+    title: Schedule Jobs
+  - local: jobs-webhooks
+    title: Webhook Automation
+  - local: jobs-reference
+    title: Reference
+
+- local: agents
+  title: Agents
+  isExpanded: true
+  sections:
+  - local: agents-overview
+    title: Agents Overview
+  - local: agents-cli
+    title: Hugging Face CLI for AI Agents
+  - local: agents-mcp
+    title: Hugging Face MCP Server
+  - local: agents-skills
+    title: Hugging Face Agent Skills
+  - local: agents-sdk
+    title: Building agents with the HF SDK
+  - local: agents-local
+    title: Local Agents with llama.cpp
+  - local: agents-libraries
+    title: Agent Libraries
+  - local: session-traces-format
+    title: Session Traces Format
+
+- local: other
+  title: Other
+  isExpanded: true
+  sections:
+  - local: organizations
+    title: Organizations
+    sections:
+    - local: organizations-managing
+      title: Managing Organizations
+    - local: organizations-cards
+      title: Organization Cards
+    - local: organizations-security
+      title: Access Control in Organizations
+    - local: security-oauth-apps
+      title: OAuth Apps Access Policy
+  - local: billing
+    title: Billing
+  - local: security
+    title: Security
+    sections:
+    - local: security-tokens
+      title: User Access Tokens
+    - local: trusted-publishers
+      title: Trusted Publishers (CI/CD)
+    - local: security-2fa
+      title: Two-Factor Authentication
+    - local: security-passkeys
+      title: Passkeys
+    - local: security-git-ssh
+      title: Git over SSH
+    - local: security-gpg
+      title: Signing Commits with GPG
+    - local: security-sso
+      title: Single Sign-On (SSO)
+      sections:
+      - local: security-sso-basic
+        title: Basic SSO
+      - local: enterprise-advanced-sso
+        title: Managed SSO
+      - local: enterprise-managed-sso-migration
+        title: Migrating to Managed SSO
+      - local: security-sso-user-management
+        title: User Management
+      - local: enterprise-scim
+        title: User Provisioning (SCIM)
+      - local: security-sso-configuration-guides
+        title: Configuration Guides
+        sections:
+        - local: security-sso-okta-oidc
+          title: How to configure OIDC with Okta
+        - local: security-sso-okta-saml
+          title: How to configure SAML with Okta
+        - local: security-sso-okta-scim
+          title: How to configure SCIM with Okta
+        - local: security-sso-azure-saml
+          title: How to configure SAML with EntraID (Azure AD)
+        - local: security-sso-azure-oidc
+          title: How to configure OIDC with EntraID (Azure AD)
+        - local: security-sso-entra-id-scim
+          title: How to configure SCIM with EntraID (Azure AD)
+        - local: security-sso-google-saml
+          title: How to configure SAML with Google Workspace
+        - local: security-sso-google-oidc
+          title: How to configure OIDC with Google Workspace
+    - local: security-resource-groups
+      title: Advanced Access Control (Resource Groups)
+    - local: programmatic-user-access-control
+      title: Programmatic User Access Control Management
+    - local: security-removing-sensitive-data
+      title: Removing Sensitive Data
+    - local: security-malware
+      title: Malware Scanning
+    - local: security-pickle
+      title: Pickle Scanning
+    - local: security-secrets
+      title: Secrets Scanning
+    - local: security-protectai
+      title: "Protect AI"
+    - local: security-jfrog
+      title: "JFrog"
+  - local: moderation
+    title: Moderation
+  - local: paper-pages
+    title: Paper Pages
+  - local: academia-hub
+    title: Academia Hub
+  - local: blog-articles
+    title: Blog Articles
+  - local: search
+    title: Search
+  - local: doi
+    title: Digital Object Identifier (DOI)
+  - local: api
+    title: Hub API Endpoints
+  - local: oauth
+    title: OAuth / Sign in with HF

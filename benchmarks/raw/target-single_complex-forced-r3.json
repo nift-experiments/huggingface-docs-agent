@@ -1,0 +1,50 @@
+{
+  "label": "target-single_complex-forced-r3",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build",
+    "docs/transformers/main/en/model_doc/auto"
+  ],
+  "cwd": "/root/projects/agent",
+  "env": [
+    "NIFT_SKIP_PREPARE=1"
+  ],
+  "rc": 0,
+  "wall_s": 0.1014,
+  "log": "/root/projects/agent/benchmarks/raw/target-single_complex-forced-r3.log",
+  "meminfo_before": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32013664,
+    "Cached": 8267704,
+    "Dirty": 3056,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32022744,
+    "Cached": 8269688,
+    "Dirty": 5040,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-target-single_complex-fo-108c604a",
+  "user_s": 0.04,
+  "system_s": 0.0,
+  "max_rss_kib": 22620,
+  "minor_faults": 6344,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 4008,
+  "voluntary_ctx": 11,
+  "involuntary_ctx": 0,
+  "swaps": 0,
+  "cg_peak_current_mib": 9.0,
+  "cg_peak_anon_mib": 8.16,
+  "cg_peak_file_mib": 1.96,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 3,
+  "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.060492 seconds\n"
+}

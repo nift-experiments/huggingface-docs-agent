@@ -1,0 +1,49 @@
+{
+  "label": "mode-hash-noop-2",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build"
+  ],
+  "cwd": "/root/projects/agent",
+  "env": [
+    "NIFT_SKIP_PREPARE=1"
+  ],
+  "rc": 0,
+  "wall_s": 0.2519,
+  "log": "/root/projects/agent/benchmarks/raw/mode-hash-noop-2.log",
+  "meminfo_before": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32049976,
+    "Cached": 8269476,
+    "Dirty": 2480,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32045448,
+    "Cached": 8269480,
+    "Dirty": 2588,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-mode-hash-noop-2-a4a22e35",
+  "user_s": 0.23,
+  "system_s": 0.07,
+  "max_rss_kib": 14592,
+  "minor_faults": 2144,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 8,
+  "voluntary_ctx": 2796,
+  "involuntary_ctx": 0,
+  "swaps": 0,
+  "cg_peak_current_mib": 7.66,
+  "cg_peak_anon_mib": 6.58,
+  "cg_peak_file_mib": 0.01,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 6,
+  "stdout_tail": "Documentation preparation already completed.\n\u2713 1751 tracked files are up to date\ntime taken: 0.218001 seconds\n"
+}

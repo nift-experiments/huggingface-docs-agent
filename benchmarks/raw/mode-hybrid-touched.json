@@ -1,0 +1,49 @@
+{
+  "label": "mode-hybrid-touched",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build"
+  ],
+  "cwd": "/root/projects/agent",
+  "env": [
+    "NIFT_SKIP_PREPARE=1"
+  ],
+  "rc": 0,
+  "wall_s": 0.0509,
+  "log": "/root/projects/agent/benchmarks/raw/mode-hybrid-touched.log",
+  "meminfo_before": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32060180,
+    "Cached": 8269444,
+    "Dirty": 2604,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32059428,
+    "Cached": 8269444,
+    "Dirty": 3136,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-mode-hybrid-touched-a734dfa2",
+  "user_s": 0.05,
+  "system_s": 0.01,
+  "max_rss_kib": 13440,
+  "minor_faults": 1936,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 8,
+  "voluntary_ctx": 46,
+  "involuntary_ctx": 1,
+  "swaps": 0,
+  "cg_peak_current_mib": 1.27,
+  "cg_peak_anon_mib": 0.1,
+  "cg_peak_file_mib": 0.01,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 2,
+  "stdout_tail": "Documentation preparation already completed.\n\u2713 1751 tracked files are up to date\ntime taken: 0.032633 seconds\n"
+}

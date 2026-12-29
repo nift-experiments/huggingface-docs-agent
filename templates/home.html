@@ -1,0 +1,29 @@
+$[d := inject("generated/data/routes/index.json")]$[site := inject("generated/site/site.json")]$[assets := inject("generated/site/assets.json")]<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$[html_escape(d.title)] · Agent migration</title>
+<meta name="description" content="$[attr_escape(d.description)]">
+<link rel="canonical" href="$[attr_escape(d.canonical)]">
+<meta name="generator" content="Nift">
+<link rel="icon" href="$[site.base]/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="$[assets.css_url]">
+</head>
+<body class="home variant-agent">
+<header class="top"><a class="brand" href="$[site.base]/"><span>🤗</span><strong>$[html_escape(site.title)]</strong><small>agent migration</small></a><nav class="top-actions"><a href="$[site.base]/api/index.json">API JSON</a><button class="theme-toggle" type="button">Theme</button></nav></header>
+<main id="main" class="home-main">
+  <p class="eyebrow">Unofficial Nift v$[html_escape(site.nift_version)] agent-optimised migration</p>
+  <h1>Hugging Face documentation.<br><em>Compact, indexed, agent-maintained.</em></h1>
+  <p class="lede">A lean publication architecture built from the same pinned Markdown sources, Python docstrings and semantic verification. Shared templates, compact HTML, machine-readable API indexes, Markdown exports and llms.txt feeds.</p>
+  <p class="muted">$[d.total_pages] pages · $[d.total_symbols] documented API symbols · $[d.cards.size()] collections. Independent experiment, not affiliated with or endorsed by Hugging Face.</p>
+  <section class="cards">
+    @for(c : d.cards){<article><h2><a href="$[attr_escape(c.href)]">$[html_escape(c.title)]</a></h2><p><code>$[html_escape(c.repo)]</code> · $[html_escape(c.license)]</p><p><strong>$[c.pages]</strong> pages · <strong>$[c.symbols]</strong> API symbols</p><nav>@for(l : c.languages){<a href="$[attr_escape(l.href)]">$[html_escape(l.label)]</a>}</nav><p class="pin">Pinned <code>$[html_escape(c.commit)]</code></p></article>}
+  </section>
+  <section class="note"><h2>Design</h2><p>Each collection keeps its upstream Markdown and doc-builder autodoc extraction, while Nift renders a compact shared template. Generated page metadata, per-collection/language search indexes and structured API JSON expose titles, headings, symbols, parameters and source links for agents. Incremental preparation tracks document and symbol source dependencies, and Nift handles targeted page publication. See the faithful sibling repository and the Lab report for measured comparisons.</p></section>
+</main>
+<footer class="foot home-foot"><p>$[html_escape(d.ui.disclaimer)]</p><p>Built with Nift v$[html_escape(site.nift_version)]</p></footer>
+<script src="$[assets.js_url]" defer></script>
+<div hidden aria-hidden="true">@content</div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+[mock-deps] mocking imports for: bitsandbytes, gguf, optimum, torch, torchao
+Building docs for diffusers docs/source/en /root/bench/build-diffusers-cached/diffusers/main/en
+Building the MDX files:   0%|          | 0/431 [00:00<?, ?it/s]Building the MDX files:  16%|█▌        | 69/431 [00:00<00:00, 689.08it/s][transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+Building the MDX files:  32%|███▏      | 138/431 [00:01<00:02, 99.99it/s]Building the MDX files:  40%|████      | 174/431 [00:01<00:02, 127.93it/s]Building the MDX files:  49%|████▉     | 211/431 [00:01<00:01, 159.98it/s]Building the MDX files:  57%|█████▋    | 246/431 [00:01<00:00, 189.97it/s]Building the MDX files:  65%|██████▌   | 281/431 [00:01<00:00, 210.42it/s][transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+[transformers] `Siglip2ImageProcessor` requires torchvision (not installed); falling back to `Siglip2ImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `Siglip2ImageProcessorPil` directly to silence this warning.
+Building the MDX files:  73%|███████▎  | 314/431 [00:02<00:00, 133.26it/s]Building the MDX files:  79%|███████▊  | 339/431 [00:02<00:00, 106.81it/s]Building the MDX files:  83%|████████▎ | 358/431 [00:02<00:00, 109.16it/s]Building the MDX files:  87%|████████▋ | 375/431 [00:02<00:00, 109.46it/s]Building the MDX files:  90%|█████████ | 390/431 [00:02<00:00, 102.48it/s]Building the MDX files:  94%|█████████▎| 403/431 [00:03<00:00, 100.65it/s]Building the MDX files:  96%|█████████▋| 415/431 [00:03<00:00, 85.39it/s] [transformers] `DPTImageProcessor` requires torchvision (not installed); falling back to `DPTImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `DPTImageProcessorPil` directly to silence this warning.
+Building the MDX files: 100%|█████████▉| 430/431 [00:03<00:00, 96.25it/s]Building the MDX files: 100%|██████████| 431/431 [00:03<00:00, 124.84it/s]
+Resolving internal links:   0%|          | 0/411 [00:00<?, ?it/s]Resolving internal links:   1%|▏         | 6/411 [00:00<00:07, 55.58it/s]Resolving internal links:  17%|█▋        | 68/411 [00:00<00:00, 367.95it/s]Resolving internal links:  82%|████████▏ | 339/411 [00:00<00:00, 1401.13it/s]Resolving internal links: 100%|██████████| 411/411 [00:00<00:00, 1178.50it/s]
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+▲ [WARNING] Cannot find base config file "./.svelte-kit/tsconfig.json" [tsconfig.json]
+
+    tsconfig.json:2:12:
+      2 │   "extends": "./.svelte-kit/tsconfig.json",
+        ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Found 2 warnings while optimizing generated CSS:
+
+Issue #1:
+[2m│   .container {[22m
+[2m│     width: 100%;[22m
+[2m│[22m     @media (width >= (hover: hover)) {
+[2m┆[22m                     [33m[2m^--[22m Unexpected token ParenthesisBlock[39m
+[2m┆[22m
+[2m│       max-width: (hover: hover);[22m
+[2m│     }[22m
+
+Issue #2:
+[2m│       max-width: (hover: hover);[22m
+[2m│     }[22m
+[2m│[22m     @media (width >= (hover: none)) {
+[2m┆[22m                     [33m[2m^--[22m Unexpected token ParenthesisBlock[39m
+[2m┆[22m
+[2m│       max-width: (hover: none);[22m
+[2m│     }[22m
+
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[page-cache] reusing 410/411 cached page(s)
+Installing node dependencies
+Building HTML files. This will take a while :-)
+[page-cache] stored 1 built page(s) and the updated manifest

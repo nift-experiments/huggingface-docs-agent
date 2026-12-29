@@ -1,0 +1,6 @@
+{
+  "description": "Incremental project state transferred from Linode hug8 to a second local checkout/machine path (/tmp/hf-machine2) including .nift, generated, templates and public outputs.",
+  "nift_binary_sha256": "43f8c7767b05923360f1ea9abf7c6754eb75179188ad608fa379af79aa637b92",
+  "moved_checkout_noop": {"rc": 0, "wall_s": 0.14, "max_rss_kib": 14600, "log": "1751 tracked files are up to date"},
+  "after_touching_input_mtimes_hybrid": {"rc": 0, "wall_s": 0.14, "max_rss_kib": 15204, "log": "1751 tracked files are up to date"}
+}
