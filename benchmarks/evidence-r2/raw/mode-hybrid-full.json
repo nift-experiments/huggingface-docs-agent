@@ -1,0 +1,50 @@
+{
+  "label": "mode-hybrid-full",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build",
+    "--all"
+  ],
+  "cwd": "/root/projects/agent",
+  "env": [
+    "NIFT_SKIP_PREPARE=1"
+  ],
+  "rc": 0,
+  "wall_s": 4.8976,
+  "log": "/root/projects/agent/benchmarks/raw/mode-hybrid-full.log",
+  "meminfo_before": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32080972,
+    "Cached": 8050292,
+    "Dirty": 1804,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32042768,
+    "Cached": 8269396,
+    "Dirty": 220932,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-mode-hybrid-full-d06c081a",
+  "user_s": 38.09,
+  "system_s": 0.49,
+  "max_rss_kib": 57880,
+  "minor_faults": 21470,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 438216,
+  "voluntary_ctx": 443,
+  "involuntary_ctx": 1603,
+  "swaps": 0,
+  "cg_peak_current_mib": 276.09,
+  "cg_peak_anon_mib": 48.6,
+  "cg_peak_file_mib": 213.98,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 98,
+  "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.87331 seconds\n"
+}

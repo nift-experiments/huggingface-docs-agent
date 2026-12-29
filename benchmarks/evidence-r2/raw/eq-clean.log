@@ -1,0 +1,145 @@
+{
+  "pipeline": "agent",
+  "project": "huggingface-docs-agent",
+  "nift": "4.24.0",
+  "clean": 0.258,
+  "assets": {
+    "seconds": 0.013,
+    "copied": 7,
+    "bytes": 247137
+  },
+  "prepare": {
+    "seconds": 86.328,
+    "pages_converted": 1750,
+    "extraction_seconds": 36.623999999999995,
+    "conversion_seconds": 46.169,
+    "nav_seconds": 0.276,
+    "context_seconds": 2.272,
+    "total_seconds": 85.57,
+    "pages_total": 1750,
+    "tracked_changed": true
+  },
+  "nift_build_seconds": 0.477,
+  "prune": {
+    "seconds": 0.085,
+    "removed": 0
+  },
+  "search": {
+    "seconds": 1.364,
+    "counts": {
+      "transformers-en": 820,
+      "hub-en": 286,
+      "huggingface_hub-en": 53,
+      "diffusers-en": 411,
+      "diffusers-ja": 6,
+      "diffusers-ko": 52,
+      "diffusers-pt": 4,
+      "diffusers-zh": 55,
+      "datasets-en": 63
+    },
+    "bytes": 34619382,
+    "gzip_bytes": 6323476,
+    "changed_files": 127,
+    "skipped": false
+  },
+  "exports": {
+    "redirects": {
+      "count": 87,
+      "paths": [
+        "redirects.json",
+        "_redirects"
+      ],
+      "dropped": 1
+    },
+    "pages": {
+      "seconds": 9.979,
+      "written": 1750,
+      "checked": 0,
+      "removed": 0
+    },
+    "llms": {
+      "seconds": 0.319,
+      "changed": 19,
+      "bytes": 45587146
+    },
+    "sitemap": {
+      "seconds": 0.013,
+      "urls": 1751,
+      "changed": true
+    },
+    "api": {
+      "seconds": 0.608,
+      "changed": 959,
+      "indexes": [
+        {
+          "collection": "transformers",
+          "language": "en",
+          "url": "/api/transformers-en.json",
+          "pages": 616,
+          "symbols": 7886
+        },
+        {
+          "collection": "hub",
+          "language": "en",
+          "url": "/api/hub-en.json",
+          "pages": 0,
+          "symbols": 0
+        },
+        {
+          "collection": "huggingface_hub",
+          "language": "en",
+          "url": "/api/huggingface_hub-en.json",
+          "pages": 23,
+          "symbols": 684
+        },
+        {
+          "collection": "diffusers",
+          "language": "en",
+          "url": "/api/diffusers-en.json",
+          "pages": 303,
+          "symbols": 2448
+        },
+        {
+          "collection": "diffusers",
+          "language": "ja",
+          "url": "/api/diffusers-ja.json",
+          "pages": 0,
+          "symbols": 0
+        },
+        {
+          "collection": "diffusers",
+          "language": "ko",
+          "url": "/api/diffusers-ko.json",
+          "pages": 1,
+          "symbols": 12
+        },
+        {
+          "collection": "diffusers",
+          "language": "pt",
+          "url": "/api/diffusers-pt.json",
+          "pages": 0,
+          "symbols": 0
+        },
+        {
+          "collection": "diffusers",
+          "language": "zh",
+          "url": "/api/diffusers-zh.json",
+          "pages": 1,
+          "symbols": 2
+        },
+        {
+          "collection": "datasets",
+          "language": "en",
+          "url": "/api/datasets-en.json",
+          "pages": 5,
+          "symbols": 478
+        }
+      ]
+    },
+    "seconds": 10.977
+  },
+  "total_seconds": 99.504,
+  "output_files": 4689,
+  "output_bytes": 281923211,
+  "html_pages": 1751
+}

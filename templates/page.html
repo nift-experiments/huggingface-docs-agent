@@ -1,4 +1,4 @@
-$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]$[site := inject("generated/site/site.json")]$[assets := inject("generated/site/assets.json")]$[nav := inject(d.nav_file)]$[ui := d.ui]<!doctype html>
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]$[site := inject("generated/site/site.json")]$[assets := inject("generated/site/assets.json")]$[ui := d.ui]<!doctype html>
 <html lang="$[d.lang]" data-theme="auto">
 <head>
 <meta charset="utf-8">
@@ -25,7 +25,9 @@ $[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]$[site :=
 </header>
 <div class="shell">
   <nav class="side" id="sidebar" aria-label="$[attr_escape(d.collection_title)]">
-@for(item : nav.items){@if(item.kind == "group"){<div class="grp" style="--d:$[item.depth]">$[html_escape(item.title)]</div>} else {@if(item.href == d.href){<a class="lnk on" aria-current="page" style="--d:$[item.depth]" href="$[attr_escape(item.href)]">$[html_escape(item.title)]</a>} else {<a class="lnk" style="--d:$[item.depth]" href="$[attr_escape(item.href)]">$[html_escape(item.title)]</a>}}}
+    <div class="sidebar-nav" id="sidebar-nav" data-nav-url="$[attr_escape(d.nav_url)]" data-current-href="$[attr_escape(d.href)]" data-variant="$[d.variant]">
+      <noscript><p class="sidebar-note"><a href="$[attr_escape(d.collection_root)]">$[html_escape(d.collection_title)]</a> · <a href="$[site.base]/llms.txt">llms.txt</a></p></noscript>
+    </div>
   </nav>
   <main id="main" class="main">
     <article class="prose layout-$[d.layout]">

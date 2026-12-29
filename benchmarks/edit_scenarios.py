@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Incremental publication scenarios and incremental-vs-clean equivalence checks."""
 from __future__ import annotations
-import argparse, hashlib, json, os, re, statistics, subprocess, sys, time
+import argparse, hashlib, json, os, re, shutil, statistics, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -197,7 +197,8 @@ def main():
         ed.edit(docs_page, lambda s: s + section)
         results["add_api_symbol"] = run_build("add_api_symbol")
         api = json.loads((cfg.PUBLIC / "api/huggingface_hub-en.json").read_text(encoding="utf-8"))
-        results["add_api_symbol"]["symbol_present_in_api"] = "_nift_benchmark_symbol" in (api.get("symbols") or {})
+        results["add_api_symbol"]["symbol_present_in_api"] = any(
+            k == "_nift_benchmark_symbol" or k.endswith("._nift_benchmark_symbol") for k in (api.get("symbols") or {}))
         htmlp = cfg.PUBLIC / "docs/huggingface_hub/main/en/package_reference/cache.html"
         html = htmlp.read_text(encoding="utf-8")
         results["add_api_symbol"]["symbol_present_in_html"] = "huggingface_hub.file_download._nift_benchmark_symbol" in html
@@ -221,7 +222,8 @@ def main():
         ed2.restore()
         results["remove_api_symbol"] = run_build("remove_api_symbol")
         api = json.loads((cfg.PUBLIC / "api/huggingface_hub-en.json").read_text(encoding="utf-8"))
-        results["remove_api_symbol"]["symbol_absent_in_api"] = "_nift_benchmark_symbol" not in (api.get("symbols") or {})
+        results["remove_api_symbol"]["symbol_absent_in_api"] = not any(
+            k == "_nift_benchmark_symbol" or k.endswith("._nift_benchmark_symbol") for k in (api.get("symbols") or {}))
     finally:
         ed2.restore(); run_build("reset_after_remove_symbol")
 
@@ -298,6 +300,9 @@ def main():
             ed.edit(mod, edit_doc)
             inc = run_build("equivalence_incremental")
             inc_hash = hash_public()
+            if os.environ.get("HF_EQ_DEBUG"):
+                shutil.rmtree("/tmp/eq-inc-search", ignore_errors=True)
+                shutil.copytree(cfg.PUBLIC / "search", "/tmp/eq-inc-search")
             # clean rebuild with same edits still present
             clean = run_build("equivalence_clean")  # build.py without --cold is not clean; do explicit cold below
             # explicit clean: remove generated/, .nift state, public generated outputs via build.py --cold
@@ -309,6 +314,24 @@ def main():
             missing = sorted(set(inc_hash) - set(clean_hash))
             extra = sorted(set(clean_hash) - set(inc_hash))
             diff = sorted(k for k in set(inc_hash) & set(clean_hash) if inc_hash[k] != clean_hash[k])
+            if os.environ.get("HF_EQ_DEBUG") and diff:
+                import json as _json
+                detail = {}
+                for rel in diff:
+                    if rel.endswith(".json") and rel.startswith("search/") and rel != "search/manifest.json":
+                        try:
+                            aa = _json.loads((Path("/tmp/eq-inc-search") / rel.split("/", 1)[1]).read_text())
+                            bb = _json.loads((cfg.PUBLIC / rel).read_text())
+                            for i, (x, y) in enumerate(zip(aa.get("records", []), bb.get("records", []))):
+                                if x != y:
+                                    detail[rel] = {"index": i, "a_url": x[1], "b_url": y[1],
+                                                   "fields": [j for j in range(min(len(x), len(y))) if x[j] != y[j]],
+                                                   "a": [x[j] if j != 4 else str(x[j])[:300] for j in range(len(x))],
+                                                   "b": [y[j] if j != 4 else str(y[j])[:300] for j in range(len(y))]}
+                                    break
+                        except Exception as ex:
+                            detail[rel] = {"error": str(ex)}
+                Path("/tmp/eq-diff-detail.json").write_text(_json.dumps(detail, indent=2, ensure_ascii=False))
             results_equiv = {"incremental": inc, "clean": clean, "inc_files": len(inc_hash), "clean_files": len(clean_hash),
                              "missing": missing[:50], "missing_count": len(missing), "extra": extra[:50], "extra_count": len(extra),
                              "diff": diff[:50], "diff_count": len(diff), "equivalent": not (missing or extra or diff)}

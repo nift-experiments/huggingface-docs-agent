@@ -1,0 +1,49 @@
+{
+  "label": "mode-hash-route-restore",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build"
+  ],
+  "cwd": "/root/projects/agent",
+  "env": [
+    "NIFT_SKIP_PREPARE=1"
+  ],
+  "rc": 0,
+  "wall_s": 0.2519,
+  "log": "/root/projects/agent/benchmarks/raw/mode-hash-route-restore.log",
+  "meminfo_before": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32028340,
+    "Cached": 8269496,
+    "Dirty": 2608,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32026336,
+    "Cached": 8269500,
+    "Dirty": 2612,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-mode-hash-route-restore-ec944d61",
+  "user_s": 0.26,
+  "system_s": 0.07,
+  "max_rss_kib": 15076,
+  "minor_faults": 3131,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 296,
+  "voluntary_ctx": 2783,
+  "involuntary_ctx": 0,
+  "swaps": 0,
+  "cg_peak_current_mib": 8.06,
+  "cg_peak_anon_mib": 6.5,
+  "cg_peak_file_mib": 0.15,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 6,
+  "stdout_tail": "Documentation preparation already completed.\nbuilt docs/transformers/main/en/quicktour\n    \u21b3 dependency changed: generated/data/routes/docs/transformers/main/en/quicktour.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.242206 seconds\n"
+}

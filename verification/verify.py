@@ -59,15 +59,41 @@ def main():
     if extra:
         issues.append(f"untracked html: {len(extra)}")
 
-    # 2. API JSON and search counts
+    # 2. API JSON and search shard inventory
     api_dir = pub / "api"
     api_counts = {}
+    api_page_issues = []
     for coll in cfg.COLLECTIONS:
         for lang in coll["languages"]:
             p = api_dir / f"{coll['key']}-{lang}.json"
-            if p.exists():
-                d = json.loads(p.read_text(encoding="utf-8"))
-                api_counts[f"{coll['key']}-{lang}"] = {"pages": d.get("page_count"), "symbols": d.get("symbol_count")}
+            if not p.exists():
+                continue
+            d = json.loads(p.read_text(encoding="utf-8"))
+            gkey = f"{coll['key']}-{lang}"
+            if d.get("version") != 2:
+                api_page_issues.append({"group": gkey, "issue": "index version"})
+            page_sum = 0
+            sym_sum = 0
+            for pg in d.get("pages") or []:
+                page_sum += 1
+                sym_sum += pg.get("symbol_count", 0)
+                ap = pub / (pg.get("api") or "").lstrip("/")
+                if not pg.get("api") or not ap.is_file():
+                    api_page_issues.append({"group": gkey, "issue": "missing page api", "path": pg.get("api")})
+                    continue
+                try:
+                    pl = json.loads(ap.read_text(encoding="utf-8"))
+                except Exception as e:
+                    api_page_issues.append({"group": gkey, "issue": "bad page api", "path": pg.get("api"), "error": str(e)})
+                    continue
+                if pl.get("version") != 2 or len(pl.get("symbols") or []) != pg.get("symbol_count"):
+                    api_page_issues.append({"group": gkey, "issue": "page symbol count", "path": pg.get("api"),
+                                            "expected": pg.get("symbol_count"), "actual": len(pl.get("symbols") or [])})
+            if page_sum != d.get("page_count") or sym_sum != d.get("symbol_count"):
+                api_page_issues.append({"group": gkey, "issue": "index totals", "page_sum": page_sum,
+                                        "symbol_sum": sym_sum, "page_count": d.get("page_count"),
+                                        "symbol_count": d.get("symbol_count")})
+            api_counts[gkey] = {"pages": d.get("page_count"), "symbols": d.get("symbol_count")}
     manifest_syms = Counter()
     for name, pm in pages.items():
         meta_p = cfg.GENERATED / "meta" / (name + ".json")
@@ -81,24 +107,58 @@ def main():
     for k, v in manifest_syms.items():
         if api_counts.get(k, {}).get("symbols") != v:
             api_mismatch.append((k, v, api_counts.get(k)))
-    report["checks"]["api"] = {"indexes": api_counts, "manifest_symbols": dict(manifest_syms), "mismatches": api_mismatch}
+    report["checks"]["api"] = {"indexes": api_counts, "manifest_symbols": dict(manifest_syms),
+                               "mismatches": api_mismatch, "page_issues": api_page_issues[:50],
+                               "page_issue_count": len(api_page_issues)}
     if api_mismatch:
         issues.append(f"api symbol mismatch: {api_mismatch}")
+    if api_page_issues:
+        issues.append(f"api page issues: {len(api_page_issues)}")
 
     search_counts = {}
+    search_issues = []
     sm = pub / "search" / "manifest.json"
     if sm.exists():
         sd = json.loads(sm.read_text(encoding="utf-8"))
         for c in sd.get("collections", []):
             for l in c.get("languages", []):
-                search_counts[f"{c['key']}-{l['lang']}"] = l.get("count")
+                gkey = l.get("key") or f"{c['key']}-{l['lang']}"
+                search_counts[gkey] = l.get("count")
+                shards = l.get("shards") or []
+                if sum(x.get("count", 0) for x in shards) != l.get("count"):
+                    search_issues.append({"group": gkey, "issue": "manifest shard sum", "shards_sum": sum(x.get("count", 0) for x in shards), "count": l.get("count")})
+                total_records = 0
+                for sh in shards:
+                    jp = pub / (sh.get("json_url") or "").lstrip("/")
+                    gp = pub / (sh.get("url") or "").lstrip("/")
+                    if not jp.is_file() or not gp.is_file():
+                        search_issues.append({"group": gkey, "issue": "missing shard file", "shard": sh.get("i")})
+                        continue
+                    try:
+                        import gzip
+                        raw = jp.read_bytes()
+                        gz = gzip.decompress(gp.read_bytes())
+                        if raw != gz:
+                            search_issues.append({"group": gkey, "issue": "gzip mismatch", "shard": sh.get("i")})
+                        payload = json.loads(raw.decode("utf-8"))
+                        nrec = len(payload.get("records") or [])
+                        total_records += nrec
+                        if nrec != sh.get("count"):
+                            search_issues.append({"group": gkey, "issue": "record count", "shard": sh.get("i"), "expected": sh.get("count"), "actual": nrec})
+                    except Exception as e:
+                        search_issues.append({"group": gkey, "issue": "bad shard", "shard": sh.get("i"), "error": str(e)})
+                if total_records != l.get("count"):
+                    search_issues.append({"group": gkey, "issue": "total record count", "expected": l.get("count"), "actual": total_records})
     manifest_counts = Counter()
     for name, pm in pages.items():
         manifest_counts[f"{pm.get('collection')}-{pm.get('lang')}"] += 1
     search_mismatch = [(k, v, search_counts.get(k)) for k, v in manifest_counts.items() if search_counts.get(k) != v]
-    report["checks"]["search"] = {"counts": search_counts, "mismatches": search_mismatch}
+    report["checks"]["search"] = {"counts": search_counts, "mismatches": search_mismatch,
+                                  "shard_issues": search_issues[:50], "shard_issue_count": len(search_issues)}
     if search_mismatch:
         issues.append(f"search count mismatch: {search_mismatch}")
+    if search_issues:
+        issues.append(f"search shard issues: {len(search_issues)}")
 
     # 3. HTML sanity, page-level anchors and MDX docstring coverage
     token_leaks = Counter(); token_samples = {}
@@ -174,6 +234,25 @@ def main():
                 return c, u
         return None, None
     broken = Counter(); frag_bad = Counter(); samples_b = {}; samples_f = {}
+    redirects = {}
+    try:
+        redirects = json.loads((pub / "redirects.json").read_text(encoding="utf-8"))
+    except Exception:
+        redirects = {}
+    redirect_valid = 0
+    redirect_issues = []
+    for src_path, dst in redirects.items():
+        sp2 = urlsplit(dst)
+        t2, turl2 = target_for(sp2.path)
+        if t2 is None:
+            redirect_issues.append({"from": src_path, "to": dst, "issue": "target missing"})
+        else:
+            redirect_valid += 1
+    report["checks"]["redirects"] = {"count": len(redirects), "valid_targets": redirect_valid,
+                                     "issues": redirect_issues[:30], "issue_count": len(redirect_issues)}
+    if redirect_issues:
+        issues.append(f"redirect target issues: {len(redirect_issues)}")
+    redirected_links = 0
     internal = 0
     for url, p in built_routes.items():
         soup = BeautifulSoup(p.read_text(encoding="utf-8", errors="replace"), "html.parser")
@@ -184,7 +263,8 @@ def main():
             sp = urlsplit(href); path = sp.path
             if not path:
                 if sp.fragment and unquote(sp.fragment) not in all_ids.get(url, set()):
-                    frag_bad[sp.fragment] += 1; samples_f.setdefault(sp.fragment, (url, href))
+                    key = ("", sp.fragment)
+                    frag_bad[key] += 1; samples_f.setdefault(key, (url, href))
                 continue
             if not path.startswith("/"):
                 base = url.rsplit("/", 1)[0]; parts = []
@@ -195,6 +275,13 @@ def main():
                 path = "/" + "/".join(parts)
             internal += 1
             t, turl = target_for(path)
+            if t is None and path in redirects:
+                rp = urlsplit(redirects[path])
+                t, turl = target_for(rp.path)
+                if t is not None:
+                    redirected_links += 1
+                    if not sp.fragment and rp.fragment:
+                        sp = sp._replace(fragment=rp.fragment)
             if t is None:
                 broken[path] += 1; samples_b.setdefault(path, (url, href))
             elif sp.fragment and unquote(sp.fragment) not in all_ids.get(turl, set()):
@@ -202,12 +289,14 @@ def main():
                     soup2 = BeautifulSoup(t.read_text(encoding="utf-8", errors="replace"), "html.parser")
                     all_ids[turl] = {x.get("id") for x in soup2.find_all(id=True)} | {x.get("name") for x in soup2.find_all(attrs={"name": True})}
                 if unquote(sp.fragment) not in all_ids.get(turl, set()):
-                    frag_bad[(path, sp.fragment)] += 1; samples_f.setdefault((path, sp.fragment), (url, href))
+                    key = (path, sp.fragment)
+                    frag_bad[key] += 1; samples_f.setdefault(key, (url, href))
     report["checks"]["links"] = {
         "internal_links": internal, "broken_path_occurrences": sum(broken.values()), "broken_unique_targets": len(broken),
         "broken_top": [{"target": k, "count": v, "sample_from": samples_b[k][0]} for k, v in broken.most_common(30)],
         "missing_fragment_occurrences": sum(frag_bad.values()), "missing_fragment_unique_targets": len(frag_bad),
-        "missing_fragment_top": [{"target": k[0] + "#" + k[1], "count": v, "sample_from": samples_f[k][0]} for k, v in frag_bad.most_common(30)],
+        "missing_fragment_top": [{"target": ((k[0] + "#") if k[0] else "#") + k[1], "count": v, "sample_from": samples_f[k][0]} for k, v in frag_bad.most_common(30)],
+        "redirected_links": redirected_links,
     }
     if sum(broken.values()):
         issues.append(f"broken internal links: {sum(broken.values())}")

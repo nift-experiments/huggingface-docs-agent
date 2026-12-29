@@ -1,0 +1,25 @@
+{
+  "base": "http://127.0.0.1:18460",
+  "pages": {
+    "/": {
+      "violations": [],
+      "incomplete": 0,
+      "passes": 11
+    },
+    "/docs/transformers/main/en/quicktour": {
+      "violations": [],
+      "incomplete": 0,
+      "passes": 30
+    },
+    "/docs/huggingface_hub/main/en/package_reference/cache": {
+      "violations": [],
+      "incomplete": 1,
+      "passes": 23
+    },
+    "/docs/diffusers/main/zh/quicktour": {
+      "violations": [],
+      "incomplete": 0,
+      "passes": 26
+    }
+  }
+}

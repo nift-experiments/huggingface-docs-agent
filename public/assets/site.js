@@ -3,12 +3,56 @@
   const html=document.documentElement;
   const storeKey="hf-docs-theme";
   try{const saved=localStorage.getItem(storeKey); if(saved){html.setAttribute("data-theme",saved);}}catch(e){}
+  function enhanceA11y(){
+    document.querySelectorAll('.prose img:not([alt])').forEach(img=>img.setAttribute('alt',''));
+    document.querySelectorAll('.prose pre, .prose table, .math-display, .mermaid-diagram').forEach(el=>{
+      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',enhanceA11y); else enhanceA11y();
   document.addEventListener("click",function(ev){
     const t=ev.target.closest("[data-copy-code]");
     if(t){const block=t.closest(".code-block")||t.closest(".highlight"); const pre=block&&block.querySelector("pre"); if(pre&&navigator.clipboard){navigator.clipboard.writeText(pre.innerText).then(()=>{const old=t.textContent;t.textContent="Copied";setTimeout(()=>t.textContent=old,1200);});} return;}
     const cp=ev.target.closest("[data-copy-page]");
     if(cp){const link=document.querySelector("a[data-markdown-link]"); const href=link?link.href:(location.href.split("#")[0]+".md"); fetch(href).then(r=>r.ok?r.text():Promise.reject()).then(txt=>{if(navigator.clipboard) return navigator.clipboard.writeText(txt);}).then(()=>{const old=cp.textContent;cp.textContent="Copied";setTimeout(()=>cp.textContent=old,1200);}).catch(()=>{}); return;}
   });
+
+
+  // Navigation shell: rendered from compact shared JSON so navigation changes do not invalidate pages.
+  const navRoot = document.getElementById("sidebar-nav");
+  if (navRoot && navRoot.dataset.navUrl) {
+    const agentNav = navRoot.dataset.variant === "agent" || document.body.classList.contains("variant-agent");
+    const curHref = navRoot.dataset.currentHref || "";
+    fetch(navRoot.dataset.navUrl).then(r => r.ok ? r.json() : null).then(nav => {
+      if (!nav || !Array.isArray(nav.items)) return;
+      const frag = document.createDocumentFragment();
+      nav.items.forEach(item => {
+        if (item.kind === "group") {
+          const el = document.createElement("div");
+          el.className = agentNav ? "grp" : "nav-group";
+          el.style.setProperty(agentNav ? "--d" : "--depth", String(item.depth || 0));
+          el.textContent = item.title || "";
+          frag.appendChild(el);
+        } else {
+          const a = document.createElement("a");
+          const active = item.href === curHref;
+          a.className = agentNav ? ("lnk" + (active ? " on" : "")) : ("nav-link" + (active ? " active" : ""));
+          a.style.setProperty(agentNav ? "--d" : "--depth", String(item.depth || 0));
+          a.href = item.href || "#";
+          a.textContent = item.title || "";
+          if (active) a.setAttribute("aria-current", "page");
+          frag.appendChild(a);
+        }
+      });
+      navRoot.appendChild(frag);
+      const activeNav = navRoot.querySelector(agentNav ? ".lnk.on" : ".nav-link.active");
+      const sidebarEl = document.getElementById("sidebar");
+      if (activeNav && sidebarEl && !window.matchMedia("(max-width: 860px)").matches) {
+        const top = activeNav.offsetTop;
+        if (sidebarEl.scrollHeight > sidebarEl.clientHeight) sidebarEl.scrollTop = Math.max(0, top - sidebarEl.clientHeight / 3);
+      }
+    }).catch(() => {});
+  }
 
   // Theme toggle
   document.querySelectorAll(".theme-toggle").forEach(btn=>{
@@ -138,11 +182,27 @@
       });
       return out;
     }
+    async function fetchJsonMaybeGz(s){
+      if(s.url && s.url.endsWith(".gz") && typeof DecompressionStream !== "undefined"){
+        try{
+          const r=await fetch(base+s.url);
+          if(r.ok && r.body){
+            const text=await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).text();
+            return JSON.parse(text);
+          }
+        }catch(e){}
+      }
+      const r=await fetch(base+(s.json_url||s.url));
+      return await r.json();
+    }
     async function loadIndex(l){
-      const key=l.url;
+      const key=l.key||l.url;
       if(cache.has(key)) return cache.get(key);
-      const r=await fetch(base+l.url); const j=await r.json();
-      cache.set(key,j); return j;
+      const shards=(l.shards && l.shards.length)?l.shards:[l];
+      const results=await Promise.all(shards.map(fetchJsonMaybeGz));
+      const merged={records:[]};
+      for(const j of results){ if(j && Array.isArray(j.records)) merged.records.push(...j.records); }
+      cache.set(key,merged); return merged;
     }
     function terms(q){return q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/[^a-z0-9_.#-]+/).filter(x=>x.length>1);}
     function scoreRecord(rec,ts,q){

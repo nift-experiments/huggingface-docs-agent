@@ -2,87 +2,119 @@
   "project": "agent",
   "python_http_server": true,
   "concurrency": 16,
-  "duration_s": 4.102,
+  "duration_s": 4.904,
   "latency_by_path": {
     "home": {
       "path": "/",
       "bytes": 4217,
       "median_ms": 0.585,
-      "p95_ms": 0.758,
-      "min_ms": 0.556,
-      "max_ms": 0.862
+      "p95_ms": 0.682,
+      "min_ms": 0.549,
+      "max_ms": 0.689
     },
     "guide_html": {
       "path": "/docs/transformers/main/en/quicktour",
-      "bytes": 120257,
-      "median_ms": 0.619,
-      "p95_ms": 0.655,
-      "min_ms": 0.583,
-      "max_ms": 0.657
+      "bytes": 37348,
+      "median_ms": 0.654,
+      "p95_ms": 0.721,
+      "min_ms": 0.571,
+      "max_ms": 0.758
     },
     "api_page_html": {
       "path": "/docs/huggingface_hub/main/en/package_reference/cache",
-      "bytes": 70457,
-      "median_ms": 0.598,
-      "p95_ms": 0.654,
-      "min_ms": 0.572,
-      "max_ms": 0.669
+      "bytes": 64896,
+      "median_ms": 0.652,
+      "p95_ms": 0.728,
+      "min_ms": 0.566,
+      "max_ms": 0.732
     },
     "complex_html": {
       "path": "/docs/transformers/main/en/main_classes/tokenizer",
-      "bytes": 419076,
-      "median_ms": 0.66,
-      "p95_ms": 0.849,
-      "min_ms": 0.608,
-      "max_ms": 0.949
+      "bytes": 336142,
+      "median_ms": 0.715,
+      "p95_ms": 0.817,
+      "min_ms": 0.639,
+      "max_ms": 0.838
     },
-    "search_json": {
-      "path": "/search/transformers-en.json",
-      "bytes": 25040606,
-      "median_ms": 12.368,
-      "p95_ms": 14.665,
-      "min_ms": 11.992,
-      "max_ms": 14.982
+    "search_manifest": {
+      "path": "/search/manifest.json",
+      "bytes": 10397,
+      "median_ms": 0.595,
+      "p95_ms": 0.624,
+      "min_ms": 0.565,
+      "max_ms": 0.629
     },
-    "api_json": {
+    "search_shard_gz": {
+      "path": "/search/transformers-en-0.json.gz",
+      "bytes": 472680,
+      "median_ms": 0.639,
+      "p95_ms": 0.704,
+      "min_ms": 0.587,
+      "max_ms": 0.759
+    },
+    "search_shard_json": {
+      "path": "/search/transformers-en-0.json",
+      "bytes": 2924059,
+      "median_ms": 1.82,
+      "p95_ms": 1.954,
+      "min_ms": 1.778,
+      "max_ms": 2.036
+    },
+    "api_index": {
       "path": "/api/transformers-en.json",
-      "bytes": 26638740,
-      "median_ms": 14.365,
-      "p95_ms": 15.046,
-      "min_ms": 13.304,
-      "max_ms": 21.663
+      "bytes": 1237944,
+      "median_ms": 0.891,
+      "p95_ms": 1.043,
+      "min_ms": 0.728,
+      "max_ms": 1.285
+    },
+    "api_page": {
+      "path": "/api/huggingface_hub-en/package_reference/cache.json",
+      "bytes": 19232,
+      "median_ms": 0.607,
+      "p95_ms": 0.644,
+      "min_ms": 0.553,
+      "max_ms": 0.644
+    },
+    "nav_json": {
+      "path": "/nav/transformers-en.json",
+      "bytes": 201726,
+      "median_ms": 0.613,
+      "p95_ms": 0.699,
+      "min_ms": 0.572,
+      "max_ms": 0.7
     },
     "llms_txt": {
       "path": "/docs/transformers/main/en/llms.txt",
       "bytes": 164164,
-      "median_ms": 0.592,
-      "p95_ms": 1.019,
-      "min_ms": 0.535,
-      "max_ms": 1.041
+      "median_ms": 0.61,
+      "p95_ms": 0.656,
+      "min_ms": 0.562,
+      "max_ms": 0.662
     },
     "asset_js": {
       "path": "/assets/site.js",
-      "bytes": 11944,
-      "median_ms": 0.577,
-      "p95_ms": 0.605,
-      "min_ms": 0.53,
-      "max_ms": 0.614
+      "bytes": 14536,
+      "median_ms": 0.603,
+      "p95_ms": 0.651,
+      "min_ms": 0.554,
+      "max_ms": 0.674
     },
     "asset_css": {
       "path": "/assets/site.css",
       "bytes": 12493,
-      "median_ms": 0.544,
-      "p95_ms": 0.589,
-      "min_ms": 0.513,
-      "max_ms": 0.595
+      "median_ms": 0.596,
+      "p95_ms": 0.641,
+      "min_ms": 0.557,
+      "max_ms": 0.646
     }
   },
   "throughput": {
-    "requests": 1127,
+    "requests": 4801,
     "errors": 0,
-    "req_per_s": 274.72,
-    "bytes": 6712004602,
-    "mb_per_s": 1560.35,
-    "latency_median_ms": 8.32
+    "req_per_s": 979.0,
+    "bytes": 2022869921,
+    "mb_per_s": 393.39,
+    "latency_median_ms": 4.755
   }
 }

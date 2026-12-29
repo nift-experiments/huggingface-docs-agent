@@ -1,0 +1,49 @@
+{
+  "label": "mode-hybrid-noop-3",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build"
+  ],
+  "cwd": "/root/projects/agent",
+  "env": [
+    "NIFT_SKIP_PREPARE=1"
+  ],
+  "rc": 0,
+  "wall_s": 0.0507,
+  "log": "/root/projects/agent/benchmarks/raw/mode-hybrid-noop-3.log",
+  "meminfo_before": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32028484,
+    "Cached": 8269412,
+    "Dirty": 221604,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32027744,
+    "Cached": 8269420,
+    "Dirty": 217232,
+    "Writeback": 2044,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-mode-hybrid-noop-3-fe429680",
+  "user_s": 0.04,
+  "system_s": 0.02,
+  "max_rss_kib": 13696,
+  "minor_faults": 1940,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 8,
+  "voluntary_ctx": 62,
+  "involuntary_ctx": 1,
+  "swaps": 0,
+  "cg_peak_current_mib": 1.08,
+  "cg_peak_anon_mib": 0.1,
+  "cg_peak_file_mib": 0.01,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 2,
+  "stdout_tail": "Documentation preparation already completed.\n\u2713 1751 tracked files are up to date\ntime taken: 0.033016 seconds\n"
+}

@@ -17,7 +17,7 @@ const SHOTS = arg('shots', '');
   const launchOpts = { headless: true, args: ['--no-sandbox'] };
   if (EXE) launchOpts.executablePath = EXE;
   const browser = await chromium.launch(launchOpts);
-  const report = { base: BASE, checks: {}, errors: [], failed_requests: [], screenshots: [], started: new Date().toISOString() };
+  const report = { base: BASE, checks: {}, errors: [], failed_requests: [], screenshots: [], assets: { search_gzip: 0, search_json: 0, nav_json: 0 }, started: new Date().toISOString() };
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 950 } });
   await ctx.route('**/*', route => { const u = route.request().url(); if (u.startsWith(BASE) || u.startsWith('data:') || u.startsWith('http://127.0.0.1') || u.startsWith('about:')) route.continue(); else route.abort(); });
   const page = await ctx.newPage();
@@ -25,7 +25,13 @@ const SHOTS = arg('shots', '');
   const pageErrors = [];
   page.on('pageerror', e => pageErrors.push(String(e)));
   page.on('console', m => { if (m.type() === 'error' && !/net::ERR_FAILED|Failed to load resource/.test(m.text())) pageErrors.push('console: ' + m.text()); });
-  page.on('response', r => { if (r.status() >= 400) report.failed_requests.push({ status: r.status(), url: r.url() }); });
+  page.on('response', r => {
+    const u = r.url();
+    if (r.status() >= 400) report.failed_requests.push({ status: r.status(), url: u });
+    if (r.status() === 200 && /\/search\/.*\.json\.gz(?:\?|$)/.test(u)) report.assets.search_gzip++;
+    else if (r.status() === 200 && /\/search\/.*\.json(?:\?|$)/.test(u)) report.assets.search_json++;
+    if (r.status() === 200 && /\/nav\/[^/]+\.json(?:\?|$)/.test(u)) report.assets.nav_json++;
+  });
 
   async function goto(url, wait = 'domcontentloaded') {
     await page.goto(BASE + url, { waitUntil: wait });
@@ -58,6 +64,7 @@ const SHOTS = arg('shots', '');
   // 2. Guide page
   try {
     await goto('/docs/transformers/main/en/quicktour');
+    await page.waitForFunction(() => document.querySelectorAll('#sidebar a').length > 50, { timeout: 6000 }).catch(() => {});
     const h1 = await page.locator('.prose h1').first().innerText();
     const textLen = (await page.locator('.prose').innerText()).length;
     const navLinks = await page.locator('#sidebar a').count();
@@ -87,7 +94,7 @@ const SHOTS = arg('shots', '');
     await page.locator('.search-open').first().click();
     await page.waitForSelector('#search-dialog:not([hidden])');
     await page.fill('#search-input', 'quicktour');
-    await page.waitForFunction(() => document.querySelectorAll('#search-results .search-result').length > 0, { timeout: 5000 });
+    await page.waitForFunction(() => document.querySelectorAll('#search-results .search-result').length > 0, { timeout: 8000 });
     const currentCount = await page.locator('#search-results .search-result').count();
     // global search: switch collection to all and uncheck scope, then search API symbol
     await page.uncheck('#search-scope-current');
@@ -138,6 +145,17 @@ const SHOTS = arg('shots', '');
       pass: mdResp.status() === 200 && /#\s+Quickstart/i.test(mdText) && llmsResp.status() === 200 && apiResp.status() === 200 };
   } catch (e) { report.errors.push('exports: ' + e); report.checks.exports = { pass: false }; }
 
+  // 7b. Redirect mapping and API v2 per-page endpoint
+  try {
+    const redir = await page.request.get(BASE + '/docs/hub/main/en/api-webhook', { maxRedirects: 0 });
+    const apiPage = await page.request.get(BASE + '/api/huggingface_hub-en/package_reference/cache.json');
+    const apiPageJson = await apiPage.json().catch(() => ({}));
+    report.checks.redirects_api = { redirectStatus: redir.status(), redirectLocation: redir.headers()['location'] || '',
+      apiPageStatus: apiPage.status(), apiPageSymbols: (apiPageJson.symbols || []).length,
+      pass: (redir.status() === 301 || redir.status() === 302) && /webhooks/.test(redir.headers()['location'] || '') &&
+            apiPage.status() === 200 && (apiPageJson.symbols || []).length > 10 };
+  } catch (e) { report.errors.push('redirects_api: ' + e); report.checks.redirects_api = { pass: false }; }
+
   // 8. Mobile layout / sidebar toggle
   try {
     const mctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -154,7 +172,8 @@ const SHOTS = arg('shots', '');
   report.pageErrors = pageErrors;
   report.failed_requests = report.failed_requests.filter(r => r.url.startsWith(BASE));
   report.finished = new Date().toISOString();
-  report.pass = Object.values(report.checks).every(c => c.pass) && report.errors.length === 0 && report.failed_requests.length === 0;
+  report.assets_pass = report.assets.search_gzip > 0 && report.assets.nav_json > 0;
+  report.pass = Object.values(report.checks).every(c => c.pass) && report.errors.length === 0 && report.failed_requests.length === 0 && report.assets_pass;
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report, null, 2));

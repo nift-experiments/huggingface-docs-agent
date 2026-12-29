@@ -10,6 +10,7 @@ import html
 import json
 import re
 import unicodedata
+import textwrap
 from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import urljoin, urlsplit, urlunsplit, unquote
@@ -80,6 +81,23 @@ MD_CONFIG = {
     "pymdownx.tasklist": {"custom_checkbox": True},
     "pymdownx.smarty": {},
 }
+
+
+_MARKDOWN_SINGLETON = None
+
+
+def _new_markdown():
+    global _MARKDOWN_SINGLETON
+    if _MARKDOWN_SINGLETON is None:
+        _MARKDOWN_SINGLETON = markdown.Markdown(
+            extensions=MD_EXTENSIONS,
+            extension_configs={
+                **MD_CONFIG,
+                "pymdownx.superfences": {"preserve_tabs": True, "custom_fences": []},
+            },
+            output_format="html5",
+        )
+    return _MARKDOWN_SINGLETON
 
 
 def esc(s: Any) -> str:
@@ -221,6 +239,8 @@ class PageContext:
     version: str = ""
     language: str = "en"
     route_set: set[str] | None = None
+    redirects: dict = field(default_factory=dict)
+    redirects_en: dict = field(default_factory=dict)
     asset_exists: Any = None
     variant: str = "faithful"
     headings: list[dict] = field(default_factory=list)
@@ -378,24 +398,14 @@ def sanitize_div_tags(html_text: str) -> str:
 
 
 class Converter:
-    def __init__(self, ctx: PageContext):
+    def __init__(self, ctx: PageContext, md=None):
         self.ctx = ctx
         self._placeholder_html: dict[str, str] = {}
         self._placeholder_block: dict[str, bool] = {}
         self._anchor_map: dict[str, str] = {}
         self._proto_map: dict[str, str] = {}
         self.symbols: list[dict] = []
-        self._md = markdown.Markdown(
-            extensions=MD_EXTENSIONS,
-            extension_configs={
-                **MD_CONFIG,
-                "pymdownx.superfences": {
-                    "preserve_tabs": True,
-                    "custom_fences": [],
-                },
-            },
-            output_format="html5",
-        )
+        self._md = md if md is not None else _new_markdown()
 
     # ------------------------------------------------------------- protection
     def protect(self, text: str) -> str:
@@ -500,19 +510,24 @@ class Converter:
         return f'<div class="code-block{cls}"><div class="code-bar">{label}<button class="copy-code" type="button" data-copy-code>Copy</button></div><pre><code class="language-{html.escape(lang)}">{body}</code></pre></div>'
 
     def restore_all(self, html_text: str) -> str:
-        for _ in range(8):
-            before = html_text
-            for key, val in self._placeholder_html.items():
-                # placeholders may be wrapped in a paragraph when alone
-                pat = re.compile(r"<p>\s*" + re.escape(key) + r"\s*</p>")
-                html_text = pat.sub(lambda m, v=val: v, html_text)
-                html_text = html_text.replace(key, val)
-            # Restore code/inline-code/math tokens after components: component HTML
-            # may contain tokens protected by the outer page pass.
-            for key, val in self._proto_map.items():
-                html_text = html_text.replace(key, val)
-            if html_text == before:
-                break
+        placeholders = self._placeholder_html
+        protos = self._proto_map
+        if not placeholders and not protos:
+            return html_text
+        mapping = {}
+        mapping.update(protos)
+        mapping.update(placeholders)
+        if placeholders:
+            # Placeholders alone in a paragraph are block components; unwrap them.
+            cpat = re.compile(r"<p>\s*(" + "|".join(re.escape(k) for k in placeholders) + r")\s*</p>") if len(placeholders) <= 512 else None
+            if cpat is not None:
+                html_text = cpat.sub(lambda m: m.group(1), html_text)
+        pat = re.compile(r"NIFT(?:CMP|PROTO|MATH)\d{6}Z")
+        for _ in range(3):
+            new_text = pat.sub(lambda m: mapping.get(m.group(0), m.group(0)), html_text)
+            if new_text == html_text:
+                return html_text
+            html_text = new_text
         return html_text
 
     # ------------------------------------------------------------- components
@@ -523,10 +538,11 @@ class Converter:
         return key
 
     def render_fragment(self, md_text: str, *, collect_headings: bool = False) -> str:
-        """Render a component's inner Markdown using a fresh converter sharing context."""
+        """Render a component's inner Markdown using shared parser and context."""
+        md_text = textwrap.dedent(md_text)
         for key, val in self._proto_map.items():
             md_text = md_text.replace(key, val)
-        sub = Converter(self.ctx)
+        sub = Converter(self.ctx, md=self._md)
         return sub.convert_body(md_text, fragment=True, collect_headings=collect_headings)
 
     def parse_components(self, text: str) -> str:
@@ -559,14 +575,7 @@ class Converter:
 
         # Tip
         tip_re = re.compile(r"<Tip(\s[^>]*)?>([\s\S]*?)</Tip>")
-        def repl_tip(m):
-            attrs = m.group(1) or ""
-            warn = "warning" in attrs and ("true" in attrs or "warning" in attrs)
-            inner = self.render_fragment(m.group(2))
-            cls = "warning" if warn else "tip"
-            label = "Warning" if warn else "Tip"
-            return self.component_html("Tip", f'<blockquote class="callout {cls}"><p class="callout-title">{label}</p>{inner}</blockquote>', True)
-        text = tip_re.sub(repl_tip, text)
+        text = tip_re.sub(lambda m: self.render_tip_component(m.group(1) or "", m.group(2)), text)
 
         # hfoptions / hfoption tabs
         opt_re = re.compile(r"<hfoptions\s+id=\"([^\"]+)\"\s*>\s*([\s\S]*?)</hfoptions>")
@@ -681,6 +690,13 @@ class Converter:
             text = re.sub(rf"<{comp}\b[^>]*?/>", "", text)
         return text
 
+    def render_tip_component(self, attrs: str, inner_md: str) -> str:
+        warn = "warning" in attrs and ("true" in attrs or "warning" in attrs)
+        inner = self.render_fragment(inner_md)
+        cls = "warning" if warn else "tip"
+        label = "Warning" if warn else "Tip"
+        return self.component_html("Tip", f'<blockquote class="callout {cls}"><p class="callout-title">{label}</p>{inner}</blockquote>', True)
+
     def markdown_href(self) -> str:
         return (self.ctx.route.rstrip("/") + ".md")
 
@@ -779,45 +795,56 @@ class Converter:
         return ", ".join(parts)
 
     def _render_param_section(self, anchor: str, md_text: str) -> str:
-        # Parameters are authored as top-level bullets (`- **name** ...`). Parse
-        # them from the source text rather than relying on Python-Markdown's
-        # list nesting rules, which can split doc-builder parameter lists when
-        # continuation lines use the upstream two-space indentation.
-        chunks = re.split(r"(?m)^(?=-\s+\*\*)", md_text)
+        # Normalise doc-builder's two-space parameter bullet continuation so
+        # Python-Markdown parses the whole list (including nested bullets) once.
+        lines = md_text.splitlines()
+        norm = []
+        first = True
+        for line in lines:
+            if re.match(r"^-\s+\*\*", line):
+                if not first and norm and norm[-1].strip():
+                    norm.append("")
+                first = False
+                norm.append(line)
+            elif line.startswith("  "):
+                norm.append("  " + line)
+            else:
+                norm.append(line)
+        rendered = self.render_fragment("\n".join(norm))
+        soup = BeautifulSoup(rendered, "html.parser")
+        top_uls = [c for c in soup.contents if isinstance(c, Tag) and c.name == "ul"]
         raw_params = []
-        tails = []
-        for chunk in chunks:
-            if not chunk.strip():
-                continue
-            lines = chunk.splitlines()
-            m = re.match(r"^-\s+(\*{2,})(.+?)\*{2}\s*(.*)$", lines[0])
-            if not m:
-                tails.append(chunk)
-                continue
-            stars, pname, rest_first = m.group(1), m.group(2), m.group(3)
-            if len(stars) > 2:
-                pname = "*" * (len(stars) - 2) + pname
-            rest_lines = ([rest_first] if rest_first else []) + [
-                (ln[2:] if ln.startswith("  ") else ln) for ln in lines[1:]
-            ]
-            desc = self.render_fragment("\n".join(rest_lines))
-            inner = re.sub(r"^\s*(?:\([^)]*\))?\s*(?:--|—|–)\s*", "", desc)
-            inner = re.sub(r"^\s*(?:\([^)]*\))?\s*", "", inner, count=1) if not inner.startswith("<") else inner
-            raw_params.append({"name": pname.strip(), "inner": inner.strip()})
-        if not raw_params:
-            return f'<div class="doc-params">{self.render_fragment(md_text)}</div>', []
+        if top_uls:
+            for ul in top_uls:
+                for li in ul.find_all("li", recursive=False):
+                    strong = li.find("strong")
+                    if strong is not None and li.get_text("", strip=True).startswith(strong.get_text("", strip=True)):
+                        pname = strong.get_text("", strip=True)
+                        strong.extract()
+                        inner = "".join(str(x) for x in li.contents).strip()
+                        inner = re.sub(r"^<p>\s+", "<p>", inner)
+                        inner = re.sub(r"(?m)^ {4}", "", inner)
+                        raw_params.append({"name": pname, "inner": inner})
+                    elif raw_params:
+                        raw_params[-1]["inner"] += "\n" + "".join(str(x) for x in li.contents).strip()
+                    else:
+                        raw_params.append({"name": "", "inner": "".join(str(x) for x in li.contents).strip()})
+        tails_html = "".join(str(c) for c in soup.contents if c not in top_uls).strip()
+        if not raw_params or not any(p["name"] for p in raw_params):
+            return f'<div class="doc-params">{rendered}</div>', []
         out = ['<div class="doc-params"><p class="doc-sec-title">Parameters</p><ul class="param-list">']
         params_out = []
         for p in raw_params:
+            if not p["name"]:
+                out.append(f'<li class="param-item">{p["inner"]}</li>')
+                continue
             pname = p["name"]; inner = p["inner"]
             pa = f"{anchor}.{pname}"
             params_out.append({"name": pname, "anchor": pa, "description": plain_text(inner)})
             out.append(f'<li class="param-item" id="{esc(pa)}"><a class="param-anchor" href="#{esc(pa)}" aria-label="Permalink"></a><code class="param-name">{esc(pname)}</code><div class="param-desc">{inner}</div></li>')
         out.append("</ul></div>")
-        if tails:
-            tail_html = self.render_fragment("\n".join(tails))
-            if tail_html.strip():
-                out.append(f'<div class="doc-params-tail">{tail_html}</div>')
+        if tails_html:
+            out.append(f'<div class="doc-params-tail">{tails_html}</div>')
         return "".join(out), params_out
 
     # ------------------------------------------------------------- main
@@ -1041,11 +1068,38 @@ class Converter:
                 segs = segs[:-1]
                 trailing = True
             resolved = "/docs/" + pkg + "/" + "/".join(segs) + ("/" if trailing and segs else "")
+        known_pkgs = {"transformers", "hub", "huggingface_hub", "diffusers", "datasets"}
+        frag_override = None
+        if resolved.endswith("]") and self.ctx.route_set:
+            stripped = resolved[:-1]
+            if any(c in self.ctx.route_set for c in (stripped, stripped.rstrip("/"), stripped.rstrip("/") + "/")):
+                resolved = stripped
+        # /docs links for unrelated Hugging Face projects are out of migration scope: point to upstream docs.
+        ext_m = re.match(r"^/docs/([^/?#]+)/?", resolved)
+        if ext_m and ext_m.group(1) not in known_pkgs:
+            ext_url = "https://huggingface.co" + resolved
+            if sp.query:
+                ext_url += "?" + sp.query
+            if sp.fragment:
+                ext_url += "#" + sp.fragment
+            return ext_url
         if self.ctx.route_set and resolved.startswith("/") and not resolved.endswith((".md", ".json")):
             def route_match(cand):
                 for c in (cand, cand.rstrip("/"), cand.rstrip("/") + "/"):
                     if c in self.ctx.route_set:
                         return c
+                return None
+            def route_for_rel(relpath, lang2):
+                rp = relpath.strip("/")
+                if not rp:
+                    return None
+                cands = [f"/docs/{pkg}/{ver}/{lang2}/{rp}"]
+                for suf in ("/overview", "/index"):
+                    cands.append(f"/docs/{pkg}/{ver}/{lang2}/{rp}{suf}")
+                for c in cands:
+                    m = route_match(c)
+                    if m:
+                        return m
                 return None
             m0 = route_match(resolved)
             if m0:
@@ -1054,20 +1108,65 @@ class Converter:
                 dm2 = re.match(r"^/docs/([^/]+)/([^/]+)/([^/]+)/?(.*)$", resolved)
                 if dm2:
                     pkg, ver, lang, rel = dm2.groups()
-                    candidates = []
-                    if lang != "en":
-                        candidates.append(f"/docs/{pkg}/{ver}/en/{rel}")
-                    if "/" in rel:
-                        candidates.append(f"/docs/{pkg}/{ver}/{lang}/{rel.rsplit('/', 1)[-1]}")
-                    for cbase in candidates:
-                        m2 = route_match(cbase)
-                        if m2:
-                            resolved = m2
-                            break
+                    rel_clean = rel.strip("/")
+                    # 1. upstream _redirects.yml mappings (language-specific then English)
+                    found = False
+                    for rmap, use_lang in ((self.ctx.redirects, lang), (self.ctx.redirects_en, "en")):
+                        val = None
+                        if rmap:
+                            val = rmap.get(rel_clean) or rmap.get(rel_clean.rstrip("/"))
+                        if val:
+                            tpath, _, tfrag = str(val).partition("#")
+                            if tpath.startswith("/docs/"):
+                                tm = re.match(r"^/docs/([^/]+)/?(.*)$", tpath)
+                                if tm:
+                                    tpkg, trest = tm.groups()
+                                    tsegs = [s for s in trest.split("/") if s]
+                                    if not tsegs or tsegs[0] != "main":
+                                        tsegs = ["main", "en"] + tsegs
+                                    elif len(tsegs) == 1 or tsegs[1] not in ("en", "ja", "ko", "pt", "zh"):
+                                        tsegs = ["main", "en"] + tsegs[1:]
+                                    if tsegs and tsegs[-1] == "index":
+                                        tsegs = tsegs[:-1]
+                                    abs_cand = "/docs/" + tpkg + "/" + "/".join(tsegs)
+                                    dest = route_match(abs_cand) or route_match(abs_cand + "/overview")
+                                else:
+                                    dest = None
+                            else:
+                                dest = route_for_rel(tpath.strip("/"), use_lang)
+                            if dest:
+                                resolved = dest
+                                if tfrag:
+                                    frag_override = tfrag
+                                found = True
+                                break
+                    # 2. directory overview/index and English fallback
+                    if not found and lang != "en":
+                        dest = route_for_rel(rel_clean, "en")
+                        if dest:
+                            resolved = dest; found = True
+                    if not found:
+                        # legacy directory-style route -> /overview
+                        for lang2 in ([lang, "en"] if lang != "en" else [lang]):
+                            dest = route_for_rel(rel_clean + "/overview", lang2)
+                            if dest:
+                                resolved = dest; found = True; break
+                    # 3. unique basename fallback within collection/language
+                    if not found:
+                        tail = rel_clean.rsplit("/", 1)[-1]
+                        for lang2 in ([lang, "en"] if lang != "en" else [lang]):
+                            prefix = f"/docs/{pkg}/{ver}/{lang2}/"
+                            matches = [r for r in self.ctx.route_set
+                                       if r.startswith(prefix) and (r == prefix + tail or r.endswith("/" + tail))
+                                       and not r.endswith(("/overview", "/index"))]
+                            if matches:
+                                resolved = min(matches, key=lambda x: (x.count("/"), x))
+                                found = True
+                                break
         # root-relative links stay root-relative; add configured base only for /docs routes when requested
         out = urlsplit(resolved)
         # ensure query/fragment preserved
-        query = sp.query; frag = sp.fragment
+        query = sp.query; frag = frag_override if frag_override is not None else sp.fragment
         # handle absolute /docs paths with base
         base = self.ctx.base.rstrip("/")
         if base and resolved.startswith("/docs/") and not resolved.startswith(base + "/"):

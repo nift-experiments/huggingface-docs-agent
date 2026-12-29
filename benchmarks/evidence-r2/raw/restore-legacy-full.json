@@ -1,0 +1,50 @@
+{
+  "label": "restore-legacy-full",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build",
+    "--all"
+  ],
+  "cwd": "/root/projects/agent",
+  "env": [
+    "NIFT_SKIP_PREPARE=1"
+  ],
+  "rc": 0,
+  "wall_s": 4.8966,
+  "log": "/root/projects/agent/benchmarks/raw/restore-legacy-full.log",
+  "meminfo_before": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32039172,
+    "Cached": 8050716,
+    "Dirty": 1456,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32006404,
+    "Cached": 8269548,
+    "Dirty": 220836,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-restore-legacy-full-dccd33be",
+  "user_s": 38.03,
+  "system_s": 0.55,
+  "max_rss_kib": 58744,
+  "minor_faults": 21722,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 438216,
+  "voluntary_ctx": 398,
+  "involuntary_ctx": 1506,
+  "swaps": 0,
+  "cg_peak_current_mib": 277.22,
+  "cg_peak_anon_mib": 49.45,
+  "cg_peak_file_mib": 213.98,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 98,
+  "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.881794 seconds\n"
+}

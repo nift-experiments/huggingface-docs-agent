@@ -1,0 +1,43 @@
+{
+  "project": "huggingface-docs-agent",
+  "baseline_files": 4663,
+  "prepare_interrupt": {
+    "label": "prepare-interrupt",
+    "rc": -2,
+    "elapsed_s": 2.032
+  },
+  "prepare_recovery": {
+    "label": "prepare-recovery",
+    "rc": 0,
+    "wall_s": 100.779,
+    "log_tail": "ingface_hub-en.json\",\n          \"pages\": 23,\n          \"symbols\": 684\n        },\n        {\n          \"collection\": \"diffusers\",\n          \"language\": \"en\",\n          \"url\": \"/api/diffusers-en.json\",\n          \"pages\": 303,\n          \"symbols\": 2448\n        },\n        {\n          \"collection\": \"diffusers\",\n          \"language\": \"ja\",\n          \"url\": \"/api/diffusers-ja.json\",\n          \"pages\": 0,\n          \"symbols\": 0\n        },\n        {\n          \"collection\": \"diffusers\",\n          \"language\": \"ko\",\n          \"url\": \"/api/diffusers-ko.json\",\n          \"pages\": 1,\n          \"symbols\": 12\n        },\n        {\n          \"collection\": \"diffusers\",\n          \"language\": \"pt\",\n          \"url\": \"/api/diffusers-pt.json\",\n          \"pages\": 0,\n          \"symbols\": 0\n        },\n        {\n          \"collection\": \"diffusers\",\n          \"language\": \"zh\",\n          \"url\": \"/api/diffusers-zh.json\",\n          \"pages\": 1,\n          \"symbols\": 2\n        },\n        {\n          \"collection\": \"datasets\",\n          \"language\": \"en\",\n          \"url\": \"/api/datasets-en.json\",\n          \"pages\": 5,\n          \"symbols\": 478\n        }\n      ]\n    },\n    \"seconds\": 10.96\n  },\n  \"total_seconds\": 100.729\n}\n"
+  },
+  "prepare_equivalent": {
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "diff": [],
+    "diff_count": 0
+  },
+  "export_interrupt": {
+    "label": "export-interrupt",
+    "rc": -2,
+    "elapsed_s": 0.765
+  },
+  "export_recovery": {
+    "label": "export-recovery",
+    "rc": 0,
+    "wall_s": 0.38,
+    "log_tail": "{\n  \"pipeline\": \"agent\",\n  \"project\": \"huggingface-docs-agent\",\n  \"nift\": \"4.24.0\",\n  \"assets\": {\n    \"seconds\": 0.011,\n    \"copied\": 0,\n    \"bytes\": 247137\n  },\n  \"prepare\": {\n    \"seconds\": 0.172,\n    \"pages_converted\": 0,\n    \"extraction_seconds\": 0.0,\n    \"conversion_seconds\": 0.0,\n    \"nav_seconds\": 0.0,\n    \"context_seconds\": 0.0,\n    \"total_seconds\": 0.0,\n    \"pages_total\": 1750,\n    \"tracked_changed\": false\n  },\n  \"nift_build_seconds\": 0.038,\n  \"prune\": {\n    \"seconds\": 0.0,\n    \"removed\": 0,\n    \"skipped\": true\n  },\n  \"search\": {\n    \"seconds\": 0.035,\n    \"counts\": {\n      \"transformers-en\": 820,\n      \"hub-en\": 286,\n      \"huggingface_hub-en\": 53,\n      \"diffusers-en\": 411,\n      \"diffusers-ja\": 6,\n      \"diffusers-ko\": 52,\n      \"diffusers-pt\": 4,\n      \"diffusers-zh\": 55,\n      \"datasets-en\": 63\n    },\n    \"bytes\": 34619327,\n    \"gzip_bytes\": 6323456,\n    \"changed_files\": 0,\n    \"skipped\": true\n  },\n  \"exports\": {\n    \"seconds\": 0.08,\n    \"skipped\": true\n  },\n  \"total_seconds\": 0.338\n}\n"
+  },
+  "export_equivalent": {
+    "missing": [],
+    "missing_count": 0,
+    "extra": [],
+    "extra_count": 0,
+    "diff": [],
+    "diff_count": 0
+  },
+  "pass": true
+}

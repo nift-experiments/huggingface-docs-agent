@@ -36,7 +36,7 @@ def write_if(path: Path, text: str) -> bool:
 def clean_cold():
     t0 = time.perf_counter()
     for p in (GEN, ROOT / ".nift" / "public", ROOT / ".nift" / "identity-stage1",
-              PUBLIC / "docs", PUBLIC / "search", PUBLIC / "api"):
+              PUBLIC / "docs", PUBLIC / "search", PUBLIC / "api", PUBLIC / "nav"):
         if p.exists():
             shutil.rmtree(p)
     for p in (ROOT / ".nift").glob("*"):
@@ -65,6 +65,13 @@ def publish_assets():
     t0 = time.perf_counter()
     copied = 0
     total_bytes = 0
+    state_path = GEN / "state" / "assets-state.json"
+    old_state = {}
+    try:
+        old_state = json.loads(state_path.read_text(encoding="utf-8"))
+    except Exception:
+        old_state = {}
+    new_state = {}
     for coll in cfg.COLLECTIONS:
         for lang in coll["languages"]:
             src_root = cfg.docs_dir(coll, lang)
@@ -79,7 +86,21 @@ def publish_assets():
                 if p.name in ("_toctree.yml", "_config.py", "_redirects.yml") or p.name.startswith("."):
                     continue
                 rel = p.relative_to(src_root)
+                key = f"{coll['key']}/{lang}/{rel.as_posix()}"
+                try:
+                    st = p.stat()
+                    sig = [st.st_size, st.st_mtime_ns]
+                except OSError:
+                    continue
                 out = dst_root / rel
+                new_state[key] = sig
+                if old_state.get(key) == sig and out.exists():
+                    try:
+                        if out.stat().st_size == st.st_size:
+                            total_bytes += st.st_size
+                            continue
+                    except OSError:
+                        pass
                 try:
                     data = p.read_bytes()
                 except Exception:
@@ -95,6 +116,12 @@ def publish_assets():
                 out.write_bytes(data)
                 copied += 1
                 total_bytes += len(data)
+    try:
+        if new_state != old_state:
+            state_path.parent.mkdir(parents=True, exist_ok=True)
+            state_path.write_text(json.dumps(new_state, separators=(",", ":")), encoding="utf-8")
+    except OSError:
+        pass
     return {"seconds": round(time.perf_counter() - t0, 3), "copied": copied, "bytes": total_bytes}
 
 
@@ -169,7 +196,10 @@ def main():
         if proc.returncode != 0:
             sys.stderr.write(proc.stdout[-2000:] + "\n" + proc.stderr[-4000:] + "\n")
             raise SystemExit(proc.returncode)
-        report["prune"] = prune_stale_html()
+        if args.cold or (report.get("prepare") or {}).get("tracked_changed", True):
+            report["prune"] = prune_stale_html()
+        else:
+            report["prune"] = {"seconds": 0.0, "removed": 0, "skipped": True}
     if not args.skip_search:
         report["search"] = build_search.build(force=args.cold or args.force)
     if not args.skip_exports:
