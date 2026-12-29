@@ -61,39 +61,61 @@ python3 scripts/serve.py --port 8000   # clean-URL preview server
 .venv/bin/python benchmarks/serve_bench.py
 ```
 
-## Measured results — Round Two (Linode G8 dedicated 8 vCPU / 32 GiB RAM, `us-sea`, 2026-12-29)
+## Measured results — final verification round (Linode G8 dedicated 8 vCPU / 32 GiB RAM, `us-sea`, 2026-12-29)
 
-All measurements use Nift v4.24.0 on the same host, with raw evidence in `benchmarks/evidence-r2/` and `benchmarks/results/`. Round One results are retained in `HANDOVER.md` and the published lab report for history.
+The final controlled campaign re-measured upstream doc-builder and both Nift architectures on one fresh host with interleaved runs, full per-collection detail and explicit cold/memory definitions. Raw evidence is under `benchmarks/evidence-r3/`; the detailed report is `investigation/ROUND3.md`. Round Two measurements remain in `HANDOVER.md` and `benchmarks/results/`.
 
-- **Cold complete pipeline:** **99.5 s** faithful (98.8 s agent) vs 274 s/273 s in Round One and 593.5 s upstream cold (~6.0× faster than upstream, ~2.76× faster than Round One). Breakdown faithful: extraction 33.7 s, conversion 46.3 s (was 177.3 s), nav 0.28 s, context 2.05 s, Nift render ~0.6 s, search 1.36 s, exports 10.9 s. Output: 4,689 files / 284.7 MB faithful; 4,686 files / 281.9 MB agent; 1,751 HTML pages.
-- **Incremental publication (faithful / agent):** no changes **0.40 s** wall (was 4.85 s); one guide 2.67 s / 2.67 s (was 6.67 s); ten guides 3.73 s / 3.68 s; Python docstring 2.57 s / 2.57 s (was 7.27 s); add/remove API symbol 2.47 s / 2.47 s (was 6.57 s); add/delete page 2.32 s / 2.32 s and 1.92 s / 1.92 s (was 9.60/9.86 s); shared template 1.01 s (Nift rebuilds all 1,750 pages in 0.60 s); navigation 1.57 s; one translation 2.57 s; shared converter-component edit 62.9 s (46.6 s conversion, all 1,750 pages re-converted).
-- **Incremental vs clean equivalence:** byte-identical for representative guide + docstring edits on both architectures: 4,663 non-asset files, **0 diff / 0 missing / 0 extra** (`benchmarks/results/equivalence.json`). This validation also caught and led to a fix for a search-state cache-persistence bug in `build_search.py`.
-- **Search, API and redirects:** 8-shard search indexes plus gzip: 34.6 MB plain / **6.32 MB gzip** (-82%); incremental search update ~0.16 s. Structured API v2 uses compact per-group indexes (**~1.2 MB** Transformers index vs 26.6 MB) plus per-page symbol JSON; 11,510 symbols with 100% anchor coverage. 87 upstream `_redirects.yml` mappings generated to `public/redirects.json` and `public/_redirects`; preview server serves 301 redirects and English-translation fallback.
-- **Native targeted Nift render:** 1,751 pages in ~0.6 s (single template change), versus 5.00 s in Round One; single-guide 2.6 s target remains above the aspirational <2 s.
-- **Correctness verification:** route parity 100% (1,751 HTML pages); 0 API index/page issues; 0 docstring count/anchor mismatches; 67,110 internal links checked. Remaining 81 broken-path occurrences (51 unique targets) are all classified as upstream links to pages absent at the pinned upstream commit; 137 fragment occurrences (72 unique) are upstream stale/same-page/translation anchors or template/docstring anchors (details in `verification/link-audit.json`). 87/87 redirect targets resolve. Negative controls: all 5 injected faults caught (`verification/negative-controls.json`). Chromium browser checks pass all functional checks including client-rendered nav, gzip shard search, redirects and API v2 page JSON; axe-core WCAG 2.1 A/AA checks report 0 violations on four representative pages for both variants after link-underline, footer-link, scrollable-region focus and contrast improvements.
-- **Portability and recovery:** moved checkout no-op 0.101 s; touching input mtimes under `hybrid` stays a no-op 0.101 s while `modified` rebuilds all pages in 0.50 s faithful / 0.45 s agent; interrupted Nift build resumes byte-identically; SIGINT during cold prepare and during forced exports both recover to the pre-interruption output hashes (`benchmarks/results/recovery.json`, `portability.json`).
-- **Serving:** Python preview server 1,044 req/s faithful / 979 req/s agent at 16 clients, 421 / 393 MB/s, median 4.62 / 4.76 ms, 0 errors; HTML/assets ~0.6 ms, gzip search shard ~0.63 ms, API group index ~0.91 ms, nav JSON ~0.60 ms (local preview measurement, not a CDN benchmark).
+### Complete cold-publication matrix
 
-### Upstream comparison summary (Round One baseline retained)
+| Workload | Runs | Median | Min | Max | Stdev |
+|---|---:|---:|---:|---:|---:|
+| Upstream doc-builder complete cold publication (5 collections, all 9 language sets; sum of 5 collection publications / 9 doc-builder invocations per run) | 3 | **655.9 s** | 649.3 s | 658.7 s | 4.83 s |
+| Faithful Nift complete cold publication | 5 | **99.34 s** | 99.27 s | 99.60 s | 0.14 s |
+| Agent Nift complete cold publication | 5 | **99.57 s** | 99.50 s | 99.70 s | 0.09 s |
+| Faithful Nift-only cold render (legacy default) | 5 | **0.508 s** | 0.506 s | 0.508 s | 0.001 s |
+| Agent Nift-only cold render (legacy default) | 5 | **0.506 s** | 0.506 s | 0.507 s | 0.0007 s |
+| Faithful complete no-change publication | 5 | **0.4038 s** | 0.4037 s | 0.4042 s | 0.0002 s |
+| Agent complete no-change publication | 5 | **0.4036 s** | 0.4031 s | 0.4040 s | 0.0003 s |
 
-### Upstream comparison summary
+- **Complete-publication speedup vs fresh upstream:** **6.60× faithful**, **6.59× agent** (median 655.9 s upstream / median agent cold 99.57 s). Upstream cold was previously a Round One historical baseline; this round re-ran it on the same host and scope. Upstream per-collection medians (min–max): Transformers 336.32 s (333.31–340.36), Diffusers all five languages 187.73 s (187.56–188.91; en 86.80, ja 23.10, ko 28.46, pt 22.65, zh 27.19), Hub 40.40 s, Hub Python 48.99 s, Datasets 39.49 s. Combined upstream time is the sum of five collection publications per run (nine separate doc-builder language invocations); peak anon memory 11,294 MiB / peak process RSS 10.4 GiB.
+- **Cold definition:** upstream fresh empty `--build_dir` with no HTML page cache and dependency installation excluded; Nift clean generated output and `.nift` state (`scripts/build.py --cold`), daemon restarted, dependency installation excluded; OS filesystem caches left warm for both workloads (no `drop_caches`). Each architecture has 5 measured runs; upstream has 3; runs were interleaved by round.
+- **Equivalent scope:** upstream built all nine language sets (1,750 documentation HTML/Markdown pages); Nift publishes the same 1,750 docs plus home (1,751 HTML) and additionally search, API v2, sitemap, redirects, nav and llms/Markdown exports. Upstream peak memory is the maximum of sequential collection builds; Nift complete peak cgroup anon median **760 MiB**, peak current ~1.37 GiB, peak process RSS ~262 MiB.
+- **Final output:** 4,686 files / 284.7 MB faithful and 4,686 files / 281.9 MB agent after excluding Python `__pycache__`/`.pyc` compiler caches; raw matrix runs 2–5 produced 4,689 files because three `__pycache__` files created by first extraction were copied as assets. Excluding those three cache files, all five cold manifests are byte-identical; a post-cleanup smoke build per architecture produced 4,686 files with the same non-cache digest and passed verification.
+- **Faithful complete-cold stage medians (wall):** extraction 36.22 s, MDX→HTML conversion 46.37 s, navigation 0.275 s, contexts 2.084 s, **Nift render 0.482 s**, search 1.360 s, exports 10.973 s; complete 99.34 s. **Nift is ~0.49% of complete publication**; extraction + conversion (~82.6 s) dominate. Agent medians: extraction 36.26 s, conversion 46.47 s, Nift 0.462 s (0.46%), search 1.359 s, exports 10.959 s, complete 99.57 s.
+- **Incremental publication (Round Two measurements, same migration code; not repeated in the final round):** guide 2.67 s, ten guides 3.73/3.68 s, Python docstring 2.57 s, add/remove API symbol 2.47 s, add/delete page 2.32/1.92 s, shared template 1.01 s (Nift all 1,750 pages ~0.60 s), navigation 1.57 s, translation 2.57 s, shared converter component 62.9 s. Fresh final-round no-change median: **0.404 s** both architectures (Round Two was 0.40 s).
+- **Incremental vs clean equivalence:** byte-identical on both architectures, 4,663 non-asset files, 0 diff / 0 missing / 0 extra (`benchmarks/results/equivalence.json`).
 
-| Collection | Upstream cold (s) | Upstream warm median (s) | Upstream cached no-op (s) | Upstream cached edit (s) | Upstream peak anon (MiB) | Nift full render 8 workers (s) | Nift target single page (ms internal) |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Transformers | 378.3 | 346.5 | 58.8 | 51.3 | 11,201 | 5.00 | 35–62 |
-| Diffusers | 87.7 | 88.3 | 20.3 | 28.1 | 3,722 | included in 5.00 | 35–62 |
-| Hub docs | 40.3 | 40.6 | 13.8 | 22.4 | 2,472 | included in 5.00 | 35–62 |
-| Hub Python SDK | 48.0 | 49.3 | 23.8 | 23.8 | 2,295 | included in 5.00 | 14 |
-| Datasets | 39.1 | 39.0 | 13.7 | 22.5 | 2,289 | included in 5.00 | 35–62 |
+### Nift-only ~10× render improvement attribution
 
-## Correctness and known divergences
+Controlled same-host comparison against Round One commits (`3dea9a4` faithful / `20420a6` agent), 5 Nift-only runs each:
 
-- Route parity: exact 100% route inventory match against built upstream HTML for all five collections; 1,750 documentation pages + home.
-- Docstrings: 0 MDX-vs-rendered symbol count mismatches; 0 missing docstring anchors; 11,510 API symbols indexed. Upstream HTML ID coverage is 99.17% Transformers, 99.86% Hub, 99.93% Hub Python, 99.84% Diffusers and 98.11% Datasets; remaining differences are minor upstream naming/slug differences (e.g. malformed `****params**` and punctuation in headings).
-- Links: 67,110 internal links checked; **81 broken path occurrences (51 unique targets)** remain, all classified as upstream links to pages absent from the pinned upstream source; **137 missing fragment occurrences (72 unique)** are tracked in `verification/link-audit.json` (64 upstream stale anchors, 34 upstream source same-page anchors, 19 translation anchor mismatches, 19 template/legacy anchors, 1 docstring anchor). 87/87 generated redirect targets resolve. No component/template token leaks.
-- Additional verification: `verification/verify_api.py` (0 issues), `verification/audit_links.py`, `verification/negative_controls.py` (5/5 injected faults detected on faithful), browser suite (passes both), axe-core (0 WCAG A/AA violations on sampled pages both), and recovery/interruption checks (pass both).
-- Upstream deficiencies recorded separately: malformed HTML comments in `falcon_h1` hiding two Docstrings; missing `</hfoptions>`/`</hfoption>` tags in `olmoe`/`blt`; object-repr memory addresses in docstring signatures (normalised by this migration to deterministic `0x...`); nine upstream pages lacking an `<h1>`; upstream cached builds are nondeterministic when external `objects.inv` fetches fail or object addresses change. Our pinned external inventories and address normalisation remove the external network/address nondeterminism for the migration.
-- `KNOWN-DIVERGENCES.md` lists the full classification.
+| Variant | Route contexts | HTML output | Template | Nift-only median |
+|---|---:|---:|---|---:|
+| Round One faithful | 112.12 MB | 219.08 MB | nav file inject + 1,751 nav loops | 4.948 s |
+| Round Two faithful | 112.19 MB | 113.14 MB | client-side shared nav (`nav_url` only) | **0.508 s** |
+| Round Two faithful + restored nav loop (control) | same contexts | 219.08 MB | eager server nav | 4.947 s |
+| Round One agent | 111.18 MB | 206.27 MB | nav file inject + loops | 4.899 s |
+| Round Two agent | 111.23 MB | 110.36 MB | client-side shared nav | **0.506 s** |
+| Round Two agent + restored nav loop | same contexts | 206.35 MB | eager server nav | 4.897 s |
+
+- Route context sizes, body totals (~102.27 MB), nav JSON files (9 files, 445,978 B), worker count (8) and template content are essentially unchanged. Restoring the server-side nav loop on Round Two contexts reproduces the entire Round One cost (~4.95 s faithful / ~4.90 s agent). The ~10× improvement is therefore overwhelmingly from removing per-page nav injection/loops and repeated navigation HTML (~48% smaller HTML, ~50→~25 MiB cgroup anon) by moving navigation to shared client-side JSON; it is not attributable to context-size reduction, worker count or Nift version.
+
+### Template engine: legacy vs VM-strict (paired, 5 runs each)
+
+| Architecture | Legacy median | VM-strict median | Render change | Output equivalence |
+|---|---:|---:|---|---|
+| Faithful | 0.5062 s | **0.3554 s** | **-29.8%** (1.42× faster) | 5/5 pairs byte-identical, 1,751 HTML |
+| Agent | 0.5055 s | **0.3539 s** | **-30.0%** (1.43× faster) | 5/5 pairs byte-identical, 1,751 HTML |
+
+- `NIFT_VM_TEMPLATES=1` strict admission: 1,751/1,751 admitted, 0 fallbacks, 0 errors per pair (9 template compilations, 1,742 cache hits, 1,751 VM executions).
+- **Updated recommendation:** VM-strict is now the fastest verified renderer for this simplified Round Two template and is a reasonable opt-in for full rebuilds (`NIFT_VM_TEMPLATES=require` or `template-engine: vm-strict`). Because Nift is only ~0.5% of the ~99 s complete pipeline, the ~0.15 s saving is only ~0.15% end-to-end; legacy remains Nift's default/compatibility fallback. NHM London's larger gain reflects its much heavier template-heavy 7.2M-page project where VM compilation is amortized; Round One's old nav-loop template was slower under VM (6.15 vs 5.00 s), showing template structure determines the crossover.
+
+### Correctness and qualification of upstream defects
+
+- **11,510 API symbols with verified generated API anchors:** 7,886 Transformers + 684 Hub Python + 2,448 Diffusers-en + 12 Diffusers-ko + 2 Diffusers-zh + 478 Datasets; all generated API page symbols/anchors verified (`anchor_ok` 11,510, `anchor_missing` 0, API index/page issues 0). **This does not claim every documentation hyperlink or fragment is valid.**
+- **Inherited broken links/fragments remain:** 81 broken-path occurrences across 51 unique targets, all upstream links to pages absent from the pinned source (0 missing Nift routes); 137 missing-fragment occurrences across 51 unique path#fragment targets / 72 affected page+fragment pairs (64 upstream stale anchors, 34 upstream source same-page anchors, 19 translation anchor mismatches, 19 template/legacy anchors, 1 docstring/template anchor). 87/87 generated upstream redirect targets resolve. Fresh link audit: `verification/link-audit.json`.
+- **Fresh verification:** 1,751 HTML routes; 1,750 manifest docs; 0 missing/unknown; 100% route parity with fresh upstream HTML (1,633 English routes; all 117 translated routes also present); fresh upstream HTML ID coverage Transformers 99.55%, Hub 99.86%, Hub Python 99.93%, Diffusers 99.92%, Datasets 98.33% (aggregate 96,015/96,383); 0 docstring count/anchor mismatches; 0 token/component leaks. Retained Round Two browser/axe evidence applies to identical rendered output; negative controls 5/5 and incremental-vs-clean equivalence 4,663 files/0 diff retained.
+- **Upstream defects corrected/mitigated by the migration:** unbalanced `hfoptions`/`hfoption` and self-closing div blocks are balanced/expanded so content renders; nondeterministic Python object-repr addresses in docstring signatures normalized to `0x...`; nested docstring parameter lists and Tip rendering corrected; legacy redirect mappings generated (87) with English fallback for untranslated routes; malformed trailing-bracket link repaired where target valid; frozen `objects.inv` inventories remove network nondeterminism. Remaining upstream defects (malformed hidden comments in `falcon_h1`, nine pages lacking `<h1>`, partial translations, stale upstream URLs/anchors) are disclosed in `investigation/KNOWN-DIVERGENCES.md`.
 
 ## Licence, attribution and independence
 
@@ -101,4 +123,7 @@ Upstream content and libraries are Apache-2.0 by Hugging Face; see `NOTICE.md`, 
 
 ## Infrastructure
 
-Round Two used one temporary Linode `g8-dedicated-32-8` (8 dedicated vCPU, 32 GiB RAM) in Seattle (`us-sea`), instance `hug8r2` / `115151961`, created 2026-12-29T07:13:29Z and deleted 2026-12-29T11:31:58Z (4.308 h); estimated cost **$1.81** at $0.42/h (`benchmarks/results/linode-expenditure.json`). Round One used instance `115114395` (8.895 h, **$3.74**); combined campaign infrastructure estimate **$5.55**. No other instances were touched; unrelated active campaign instances were left running. All evidence was collected before deletion.
+- **Round One:** temporary Linode `hug8` (`115114395`), G8 dedicated 8 vCPU / 32 GiB, us-sea; created 2026-12-28T21:13:11Z, deleted 2026-12-29T06:06:51Z (8.895 h); estimated **US$3.74** at $0.42/h.
+- **Round Two (including Transformers CI experiment):** temporary Linode `hug8r2` (`115151961`), same class/region; created 2026-12-29T07:13:29Z, deleted 2026-12-29T11:31:58Z (4.308 h); estimated **US$1.81**. No extra instance for Transformers CI.
+- **Final verification round:** temporary Linode `hug8r3` (`115170912`), same G8 class/region; created 2026-12-29T12:17:11Z, deleted 2026-12-29T14:33:20Z (2.269 h); estimated **US$0.95** (`benchmarks/results/linode-expenditure-round3.json`).
+- **Combined estimated infrastructure expenditure: US$6.50** (temporary compute only; excludes engineering time, local workstations, network transfer, storage/artifacts and taxes). All three campaign instances were deleted after evidence collection; unrelated active campaign instances were untouched.

@@ -1,0 +1,164 @@
+{
+  "datasets-run1": {
+    "html": 63,
+    "mdx": 0,
+    "md": 63,
+    "bytes": 16673915
+  },
+  "datasets-run2": {
+    "html": 63,
+    "mdx": 0,
+    "md": 63,
+    "bytes": 16673915
+  },
+  "datasets-run3": {
+    "html": 63,
+    "mdx": 0,
+    "md": 63,
+    "bytes": 16673305
+  },
+  "diffusers-ja-run1": {
+    "html": 6,
+    "mdx": 0,
+    "md": 6,
+    "bytes": 4314114
+  },
+  "diffusers-ja-run2": {
+    "html": 6,
+    "mdx": 0,
+    "md": 6,
+    "bytes": 4314104
+  },
+  "diffusers-ja-run3": {
+    "html": 6,
+    "mdx": 0,
+    "md": 6,
+    "bytes": 4314114
+  },
+  "diffusers-ko-run1": {
+    "html": 52,
+    "mdx": 0,
+    "md": 52,
+    "bytes": 9524620
+  },
+  "diffusers-ko-run2": {
+    "html": 52,
+    "mdx": 0,
+    "md": 52,
+    "bytes": 9524676
+  },
+  "diffusers-ko-run3": {
+    "html": 52,
+    "mdx": 0,
+    "md": 52,
+    "bytes": 9524676
+  },
+  "diffusers-pt-run1": {
+    "html": 4,
+    "mdx": 0,
+    "md": 4,
+    "bytes": 4133140
+  },
+  "diffusers-pt-run2": {
+    "html": 4,
+    "mdx": 0,
+    "md": 4,
+    "bytes": 4133140
+  },
+  "diffusers-pt-run3": {
+    "html": 4,
+    "mdx": 0,
+    "md": 4,
+    "bytes": 4133140
+  },
+  "diffusers-run1": {
+    "html": 411,
+    "mdx": 0,
+    "md": 411,
+    "bytes": 84189935
+  },
+  "diffusers-run2": {
+    "html": 411,
+    "mdx": 0,
+    "md": 411,
+    "bytes": 84189520
+  },
+  "diffusers-run3": {
+    "html": 411,
+    "mdx": 0,
+    "md": 411,
+    "bytes": 84112492
+  },
+  "diffusers-zh-run1": {
+    "html": 55,
+    "mdx": 0,
+    "md": 55,
+    "bytes": 8564046
+  },
+  "diffusers-zh-run2": {
+    "html": 55,
+    "mdx": 0,
+    "md": 55,
+    "bytes": 8563987
+  },
+  "diffusers-zh-run3": {
+    "html": 55,
+    "mdx": 0,
+    "md": 55,
+    "bytes": 8564046
+  },
+  "hfhub-run1": {
+    "html": 53,
+    "mdx": 0,
+    "md": 53,
+    "bytes": 25169162
+  },
+  "hfhub-run2": {
+    "html": 53,
+    "mdx": 0,
+    "md": 53,
+    "bytes": 25169819
+  },
+  "hfhub-run3": {
+    "html": 53,
+    "mdx": 0,
+    "md": 53,
+    "bytes": 25169162
+  },
+  "hub-run1": {
+    "html": 286,
+    "mdx": 0,
+    "md": 286,
+    "bytes": 21676040
+  },
+  "hub-run2": {
+    "html": 286,
+    "mdx": 0,
+    "md": 286,
+    "bytes": 21676040
+  },
+  "hub-run3": {
+    "html": 286,
+    "mdx": 0,
+    "md": 286,
+    "bytes": 21676040
+  },
+  "transformers-run1": {
+    "html": 820,
+    "mdx": 0,
+    "md": 820,
+    "bytes": 326736012
+  },
+  "transformers-run2": {
+    "html": 820,
+    "mdx": 0,
+    "md": 820,
+    "bytes": 326776072
+  },
+  "transformers-run3": {
+    "html": 820,
+    "mdx": 0,
+    "md": 820,
+    "bytes": 326735188
+  }
+}

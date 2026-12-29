@@ -1,0 +1,30 @@
+{
+  "pipeline": "faithful",
+  "project": "huggingface-docs",
+  "nift": "4.24.0",
+  "clean": 0.001,
+  "assets": {
+    "seconds": 0.012,
+    "copied": 4,
+    "bytes": 245710
+  },
+  "prepare": {
+    "seconds": 215.258,
+    "pages_converted": 1750,
+    "extraction_seconds": 34.491,
+    "conversion_seconds": 178.003,
+    "nav_seconds": 0.262,
+    "context_seconds": 2.124,
+    "total_seconds": 215.079,
+    "pages_total": 1750
+  },
+  "nift_build_seconds": 4.924,
+  "prune": {
+    "seconds": 0.085,
+    "removed": 0
+  },
+  "total_seconds": 220.28,
+  "output_files": 1781,
+  "output_bytes": 222670235,
+  "html_pages": 1751
+}

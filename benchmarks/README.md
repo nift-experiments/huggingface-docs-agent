@@ -21,3 +21,12 @@ Summaries in `results/`; raw JSON/logs in `raw/`; upstream doc-builder builds, f
 - Incremental vs clean: byte-identical (`equivalence.json`), 3,586 non-asset files, 0 diffs.
 - Portability/recovery: moved checkout no-op 0.15 s; mtime touch hybrid no-op 0.15 s vs modified rebuild 4.89 s; interrupted resume 4.80 s, byte-identical; cross-machine checkout no-op 0.14 s.
 - Serving: 0.58–0.67 ms median HTML/assets, 12–14 ms for multi-MB search/API JSON; 233–275 req/s loopback at 16 workers.
+
+## Final verification round (Round Three, 2026-12-29)
+
+- `r3/upstream.sh` — upstream complete cold publication matrix (five collections + four Diffusers translation builds, 3 runs; warm-up run excluded).
+- `r3/matrix.py` — interleaved upstream/Nift cold matrix, 5 no-change runs each, 5 Nift-only legacy renders each; captures cgroup memory and output manifests.
+- `r3/analysis_r1_eager.py` / `r3/analysis_vm.py` — controlled Round One vs Round Two Nift-only comparison, eager server-nav control on final architectures, and paired legacy vs VM-strict benchmark with output equivalence.
+- Raw final-round evidence: `benchmarks/evidence-r3/`; summaries: `benchmarks/results/r3-*.json`; detailed report: `investigation/ROUND3.md`.
+- Fresh final metrics: upstream median **655.9 s** (3 runs); Nift complete cold median **99.34 s faithful / 99.57 s agent** (5 runs) → **6.60× / 6.59×**; Nift-only legacy **0.508 / 0.506 s**; no-change **0.4038 / 0.4036 s**; VM-strict **0.355 / 0.354 s** with byte-identical output.
+

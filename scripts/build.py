@@ -81,7 +81,9 @@ def publish_assets():
             for p in src_root.rglob("*"):
                 if not p.is_file():
                     continue
-                if p.suffix in (".md", ".mdx", ".rst"):
+                if p.suffix in (".md", ".mdx", ".rst", ".pyc", ".pyo"):
+                    continue
+                if "__pycache__" in p.parts:
                     continue
                 if p.name in ("_toctree.yml", "_config.py", "_redirects.yml") or p.name.startswith("."):
                     continue

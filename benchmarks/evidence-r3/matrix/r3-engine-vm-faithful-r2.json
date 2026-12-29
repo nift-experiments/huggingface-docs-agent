@@ -1,0 +1,54 @@
+{
+  "label": "r3-engine-vm-faithful-r2",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build",
+    "--all"
+  ],
+  "cwd": "/root/projects/faithful",
+  "env": [
+    "HF_SRC_ROOT=/root/src",
+    "HF_ENV_ROOT=/root/env",
+    "NIFT_SKIP_PREPARE=1",
+    "NIFT_VM_TEMPLATES=1",
+    "NIFT_TEMPLATE_STATS=/root/out/r3/vm-stats-faithful-r2.jsonl"
+  ],
+  "rc": 0,
+  "wall_s": 0.3549,
+  "log": "/root/out/r3/r3-engine-vm-faithful-r2.log",
+  "meminfo_before": {
+    "MemTotal": 32865080,
+    "MemAvailable": 31976280,
+    "Cached": 8467252,
+    "Dirty": 129928,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865080,
+    "MemAvailable": 31974248,
+    "Cached": 8595724,
+    "Dirty": 258396,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-vm-faithful-r2-cf20b403",
+  "user_s": 1.72,
+  "system_s": 0.38,
+  "max_rss_kib": 39936,
+  "minor_faults": 10566,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 256936,
+  "voluntary_ctx": 674,
+  "involuntary_ctx": 96,
+  "swaps": 0,
+  "cg_peak_current_mib": 148.63,
+  "cg_peak_anon_mib": 27.98,
+  "cg_peak_file_mib": 125.46,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 8,
+  "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.318396 seconds\n"
+}

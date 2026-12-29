@@ -1,0 +1,52 @@
+{
+  "label": "r3-eager-nav-agent-r4",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build",
+    "--all"
+  ],
+  "cwd": "/root/projects/agent",
+  "env": [
+    "HF_SRC_ROOT=/root/src",
+    "HF_ENV_ROOT=/root/env",
+    "NIFT_SKIP_PREPARE=1"
+  ],
+  "rc": 0,
+  "wall_s": 4.8964,
+  "log": "/root/out/r3/r3-eager-nav-agent-r4.log",
+  "meminfo_before": {
+    "MemTotal": 32865080,
+    "MemAvailable": 31991992,
+    "Cached": 8469624,
+    "Dirty": 2696,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865080,
+    "MemAvailable": 31991308,
+    "Cached": 8688616,
+    "Dirty": 221744,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-r3-eager-nav-agent-r4-81aa243e",
+  "user_s": 38.0,
+  "system_s": 0.5,
+  "max_rss_kib": 60536,
+  "minor_faults": 20941,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 438416,
+  "voluntary_ctx": 398,
+  "involuntary_ctx": 1639,
+  "swaps": 0,
+  "cg_peak_current_mib": 279.04,
+  "cg_peak_anon_mib": 51.06,
+  "cg_peak_file_mib": 214.07,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 98,
+  "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.875124 seconds\n"
+}

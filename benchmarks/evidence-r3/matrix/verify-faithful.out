@@ -1,0 +1,117 @@
+{
+  "routes": {
+    "manifest_pages": 1750,
+    "tracked_items": 1751,
+    "built_html": 1751,
+    "missing_html": 0,
+    "untracked_html": 0
+  },
+  "html": {
+    "token_leaks": {},
+    "leak_samples": {},
+    "pages_without_h1": 9,
+    "h1_absent_pages": 9,
+    "h1_absent_samples": [
+      "/docs/diffusers/main/en/api/models/latte_transformer3d",
+      "/docs/diffusers/main/en/modular_diffusers/mellon",
+      "/docs/hub/main/en/tf-keras",
+      "/docs/transformers/main/en/main_classes/kernels",
+      "/docs/transformers/main/en/model_doc/gpt_neo",
+      "/docs/transformers/main/en/model_doc/kimi_linear",
+      "/docs/transformers/main/en/model_doc/phi4_multimodal",
+      "/docs/transformers/main/en/model_doc/qwen3_5_moe",
+      "/docs/transformers/main/en/model_doc/qwen3_next"
+    ],
+    "total_anchor_links": 269016
+  },
+  "docstrings": {
+    "mdx_count_mismatches": [],
+    "mdx_mismatch_count": 0,
+    "doc_anchor_missing": [],
+    "doc_anchor_missing_count": 0
+  },
+  "links": {
+    "internal_links": 67110,
+    "broken_path_occurrences": 81,
+    "broken_unique_targets": 51,
+    "broken_top": [
+      {
+        "target": "/docs/transformers/main/en/multilingual",
+        "count": 14,
+        "sample_from": "/docs/transformers/main/en/model_doc/flaubert"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/using-diffusers/loading_adapters",
+        "count": 4,
+        "sample_from": "/docs/diffusers/main/zh/training/dreambooth"
+      },
+      {
+        "target": "/docs/diffusers/main/en/api/pipelines/fine-tuned byourselves",
+        "count": 3,
+        "sample_from": "/docs/diffusers/main/en/api/pipelines/controlnet_hunyuandit"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/if",
+        "count": 3,
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/if",
+        "count": 3,
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/versatile_diffusion",
+        "count": 3,
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/en/api/pipelines/stable_diffusion/ldm3d_diffusion",
+        "count": 2,
+        "sample_from": "/docs/diffusers/main/en/api/pipelines/stable_diffusion/overview"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/api/pipelines/stable_diffusion/pix2pix_zero",
+        "count": 2,
+        "sample_from": "/docs/diffusers/main/ko/using-diffusers/controlling_generation"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/api/pipelines/stable_diffusion/attend_and_excite",
+        "count": 2,
+        "sample_from": "/docs/diffusers/main/ko/using-diffusers/controlling_generation"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/api/pipelines/stable_diffusion/self_attention_guidance",
+        "count": 2,
+        "sample_from": "/docs/diffusers/main/ko/using-diffusers/controlling_generation"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/api/pipelines/stable_diffusion/panorama",
+        "count": 2,
+        "sample_from": "/docs/diffusers/main/ko/using-diffusers/controlling_generation"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/api/pipelines/model_editing",
+        "count": 2,
+        "sample_from": "/docs/diffusers/main/ko/using-diffusers/controlling_generation"
+      },
+      {
+        "target": "/docs/diffusers/main/en/api/callbacks",
+        "count": 1,
+        "sample_from": "/docs/diffusers/main/en/api/pipelines/anyflow"
+      },
+      {
+        "target": "/docs/diffusers/main/ja/using-diffusers/loading_overview",
+        "count": 1,
+        "sample_from": "/docs/diffusers/main/ja"
+      },
+      {
+        "target": "/docs/diffusers/main/ja/optimization/torch2.0",
+        "count": 1,
+        "sample_from": "/docs/diffusers/main/ja/stable_diffusion"
+      },
+      {
+        "target": "/docs/diffusers/main/ja/optimization/xformers",
+        "count": 1,
+   
+issues: 2 ['broken internal links: 81', 'missing fragments: 137']

@@ -1,0 +1,57 @@
+[mock-deps] mocking imports for: deepspeed, essentia, flax, jax, librosa, mistral_common, pretty_midi, scipy, soxr, tensorflow, timm, torch, torchaudio, torchvision
+Building docs for transformers docs/source/en /root/bench/r3/bench/transformers-run1/transformers/main/en
+Building the MDX files:   0%|          | 0/834 [00:00<?, ?it/s]Building the MDX files:   5%|▌         | 43/834 [00:00<00:02, 385.03it/s]Building the MDX files:  13%|█▎        | 105/834 [00:00<00:01, 516.50it/s]Building the MDX files:  20%|█▉        | 166/834 [00:00<00:01, 557.97it/s]Building the MDX files:  27%|██▋       | 223/834 [00:01<00:06, 88.71it/s] Building the MDX files:  31%|███       | 259/834 [00:02<00:07, 75.89it/s]Building the MDX files:  34%|███▍      | 284/834 [00:03<00:08, 64.79it/s]Building the MDX files:  36%|███▌      | 302/834 [00:03<00:09, 57.79it/s]Building the MDX files:  38%|███▊      | 316/834 [00:03<00:09, 52.23it/s]Building the MDX files:  39%|███▉      | 327/834 [00:04<00:09, 51.29it/s]Building the MDX files:  40%|████      | 336/834 [00:04<00:10, 49.22it/s]Building the MDX files:  41%|████      | 344/834 [00:04<00:10, 46.68it/s]Building the MDX files:  42%|████▏     | 351/834 [00:04<00:10, 46.81it/s]Building the MDX files:  43%|████▎     | 358/834 [00:04<00:09, 49.19it/s]Building the MDX files:  44%|████▎     | 364/834 [00:04<00:09, 50.18it/s]Building the MDX files:  44%|████▍     | 370/834 [00:05<00:09, 47.43it/s]Building the MDX files:  45%|████▌     | 376/834 [00:05<00:09, 49.67it/s]Building the MDX files:  46%|████▌     | 382/834 [00:05<00:09, 49.28it/s]Building the MDX files:  47%|████▋     | 388/834 [00:05<00:11, 38.58it/s]Building the MDX files:  47%|████▋     | 393/834 [00:05<00:11, 39.40it/s]Building the MDX files:  48%|████▊     | 400/834 [00:05<00:10, 43.34it/s]Building the MDX files:  49%|████▊     | 405/834 [00:05<00:10, 42.39it/s]Building the MDX files:  49%|████▉     | 411/834 [00:06<00:09, 44.22it/s]Building the MDX files:  50%|█████     | 417/834 [00:06<00:08, 47.47it/s]Building the MDX files:  51%|█████     | 424/834 [00:06<00:07, 52.69it/s]Building the MDX files:  52%|█████▏    | 430/834 [00:06<00:07, 52.01it/s]Building the MDX files:  52%|█████▏    | 436/834 [00:06<00:07, 51.48it/s]Building the MDX files:  53%|█████▎    | 442/834 [00:06<00:08, 46.81it/s]Building the MDX files:  54%|█████▎    | 447/834 [00:06<00:09, 42.79it/s]Building the MDX files:  54%|█████▍    | 452/834 [00:06<00:09, 39.98it/s]Building the MDX files:  55%|█████▌    | 459/834 [00:07<00:08, 44.07it/s]Building the MDX files:  56%|█████▌    | 466/834 [00:07<00:07, 49.13it/s]Building the MDX files:  57%|█████▋    | 472/834 [00:07<00:07, 45.50it/s]Building the MDX files:  57%|█████▋    | 477/834 [00:07<00:08, 42.50it/s]Building the MDX files:  58%|█████▊    | 483/834 [00:07<00:07, 45.95it/s]Building the MDX files:  59%|█████▊    | 488/834 [00:07<00:09, 35.36it/s]Building the MDX files:  59%|█████▉    | 493/834 [00:07<00:08, 38.04it/s]Building the MDX files:  60%|█████▉    | 499/834 [00:08<00:07, 43.10it/s]Building the MDX files:  61%|██████    | 505/834 [00:08<00:07, 46.33it/s]Building the MDX files:  61%|██████    | 510/834 [00:08<00:07, 43.84it/s]Building the MDX files:  62%|██████▏   | 515/834 [00:08<00:07, 40.47it/s]Building the MDX files:  62%|██████▏   | 520/834 [00:08<00:07, 40.40it/s]Building the MDX files:  63%|██████▎   | 525/834 [00:08<00:07, 41.88it/s]Building the MDX files:  64%|██████▎   | 530/834 [00:08<00:07, 42.33it/s]Building the MDX files:  64%|██████▍   | 535/834 [00:08<00:06, 43.31it/s]Building the MDX files:  65%|██████▍   | 541/834 [00:09<00:06, 45.26it/s]Building the MDX files:  65%|██████▌   | 546/834 [00:09<00:08, 32.43it/s]Building the MDX files:  66%|██████▌   | 551/834 [00:09<00:07, 35.93it/s]Building the MDX files:  67%|██████▋   | 556/834 [00:09<00:07, 37.13it/s]Building the MDX files:  68%|██████▊   | 563/834 [00:09<00:06, 42.35it/s]Building the MDX files:  68%|██████▊   | 569/834 [00:09<00:06, 42.96it/s]Building the MDX files:  69%|██████▉   | 575/834 [00:09<00:05, 46.23it/s]Building the MDX files:  70%|██████▉   | 580/834 [00:10<00:05, 44.53it/s]Building the MDX files:  70%|███████   | 585/834 [00:10<00:06, 40.88it/s]Building the MDX files:  71%|███████   | 590/834 [00:10<00:06, 39.51it/s]Building the MDX files:  71%|███████▏  | 595/834 [00:10<00:06, 38.62it/s]Building the MDX files:  72%|███████▏  | 604/834 [00:10<00:04, 48.54it/s]Building the MDX files:  73%|███████▎  | 609/834 [00:10<00:07, 30.94it/s]Building the MDX files:  74%|███████▎  | 613/834 [00:10<00:06, 32.55it/s]Building the MDX files:  74%|███████▍  | 618/834 [00:11<00:06, 34.71it/s]Building the MDX files:  75%|███████▍  | 623/834 [00:11<00:05, 35.25it/s]Building the MDX files:  76%|███████▌  | 630/834 [00:11<00:05, 40.45it/s]Building the MDX files:  76%|███████▌  | 635/834 [00:11<00:04, 40.29it/s]Building the MDX files:  77%|███████▋  | 641/834 [00:11<00:04, 43.51it/s]Building the MDX files:  77%|███████▋  | 646/834 [00:11<00:04, 41.67it/s]Building the MDX files:  78%|███████▊  | 652/834 [00:11<00:04, 44.89it/s]Building the MDX files:  79%|███████▉  | 659/834 [00:11<00:03, 50.28it/s]Building the MDX files:  80%|███████▉  | 665/834 [00:12<00:03, 48.99it/s]Building the MDX files:  80%|████████  | 671/834 [00:12<00:03, 49.35it/s]Building the MDX files:  81%|████████  | 677/834 [00:12<00:03, 51.09it/s]Building the MDX files:  82%|████████▏ | 683/834 [00:12<00:03, 48.34it/s]Building the MDX files:  82%|████████▏ | 688/834 [00:12<00:03, 48.15it/s]Building the MDX files:  83%|████████▎ | 693/834 [00:12<00:03, 44.99it/s]Building the MDX files:  84%|████████▎ | 698/834 [00:12<00:03, 43.61it/s]Building the MDX files:  84%|████████▍ | 703/834 [00:12<00:03, 43.27it/s]Building the MDX files:  85%|████████▍ | 708/834 [00:13<00:03, 39.19it/s]Building the MDX files:  85%|████████▌ | 713/834 [00:13<00:03, 38.90it/s]Building the MDX files:  86%|████████▋ | 720/834 [00:13<00:02, 42.90it/s]Building the MDX files:  87%|████████▋ | 725/834 [00:13<00:02, 44.25it/s]Building the MDX files:  88%|████████▊ | 730/834 [00:13<00:02, 44.73it/s]Building the MDX files:  88%|████████▊ | 738/834 [00:13<00:01, 51.36it/s]Building the MDX files:  89%|████████▉ | 744/834 [00:13<00:02, 44.38it/s]Building the MDX files:  90%|████████▉ | 749/834 [00:14<00:02, 42.17it/s]Building the MDX files:  90%|█████████ | 754/834 [00:14<00:02, 27.89it/s]Building the MDX files:  91%|█████████ | 759/834 [00:14<00:02, 31.23it/s]Building the MDX files:  91%|█████████▏| 763/834 [00:14<00:02, 31.14it/s]Building the MDX files:  92%|█████████▏| 767/834 [00:14<00:02, 31.30it/s]Building the MDX files:  93%|█████████▎| 773/834 [00:14<00:01, 35.34it/s]Building the MDX files:  94%|█████████▍| 786/834 [00:14<00:00, 56.34it/s]Building the MDX files: 100%|█████████▉| 832/834 [00:15<00:00, 135.11it/s]Building the MDX files: 100%|██████████| 834/834 [00:15<00:00, 55.16it/s] 
+Resolving internal links:   0%|          | 0/820 [00:00<?, ?it/s]Resolving internal links:   8%|▊         | 67/820 [00:00<00:01, 584.21it/s]Resolving internal links:  17%|█▋        | 138/820 [00:00<00:01, 653.97it/s]Resolving internal links:  35%|███▍      | 284/820 [00:00<00:00, 1007.91it/s]Resolving internal links:  51%|█████     | 415/820 [00:00<00:00, 1123.11it/s]Resolving internal links:  67%|██████▋   | 547/820 [00:00<00:00, 1190.08it/s]Resolving internal links:  83%|████████▎ | 679/820 [00:00<00:00, 1233.21it/s]Resolving internal links:  98%|█████████▊| 803/820 [00:00<00:00, 1109.79it/s]Resolving internal links: 100%|██████████| 820/820 [00:00<00:00, 1084.24it/s]
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+▲ [WARNING] Cannot find base config file "./.svelte-kit/tsconfig.json" [tsconfig.json]
+
+    tsconfig.json:2:12:
+      2 │   "extends": "./.svelte-kit/tsconfig.json",
+        ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+12:56:59 PM [vite-plugin-svelte] /tmp/tmpruwcng06/kit/src/routes/tasks/object_detection/+page.svelte:679:8 This element is implicitly closed by the following `<p>`, which can cause an unexpected DOM structure. Add an explicit `</p>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+677:     </tr>
+678:   </tbody>
+679: </table><p>
+                ^
+680: <p>If you have set <code>push_to_hub</code> to <code>True</code> in the <code>training_args</code>, the training checkpoints are pushed to the
+681: Hugging Face Hub. Upon training completion, push the final model to the Hub as well by calling the <a
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Found 2 warnings while optimizing generated CSS:
+
+Issue #1:
+[2m│   .container {[22m
+[2m│     width: 100%;[22m
+[2m│[22m     @media (width >= (hover: hover)) {
+[2m┆[22m                     [33m[2m^--[22m Unexpected token ParenthesisBlock[39m
+[2m┆[22m
+[2m│       max-width: (hover: hover);[22m
+[2m│     }[22m
+
+Issue #2:
+[2m│       max-width: (hover: hover);[22m
+[2m│     }[22m
+[2m│[22m     @media (width >= (hover: none)) {
+[2m┆[22m                     [33m[2m^--[22m Unexpected token ParenthesisBlock[39m
+[2m┆[22m
+[2m│       max-width: (hover: none);[22m
+[2m│     }[22m
+
+12:59:27 PM [vite-plugin-svelte] /tmp/tmpruwcng06/kit/src/routes/tasks/object_detection/+page.svelte:679:8 This element is implicitly closed by the following `<p>`, which can cause an unexpected DOM structure. Add an explicit `</p>` to avoid surprises.
+https://svelte.dev/e/element_implicitly_closed
+677:     </tr>
+678:   </tbody>
+679: </table><p>
+                ^
+680: <p>If you have set <code>push_to_hub</code> to <code>True</code> in the <code>training_args</code>, the training checkpoints are pushed to the
+681: Hugging Face Hub. Upon training completion, push the final model to the Hub as well by calling the <a
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+Installing node dependencies
+Building HTML files. This will take a while :-)

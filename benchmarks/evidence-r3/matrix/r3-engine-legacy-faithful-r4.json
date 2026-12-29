@@ -1,0 +1,52 @@
+{
+  "label": "r3-engine-legacy-faithful-r4",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build",
+    "--all"
+  ],
+  "cwd": "/root/projects/faithful",
+  "env": [
+    "HF_SRC_ROOT=/root/src",
+    "HF_ENV_ROOT=/root/env",
+    "NIFT_SKIP_PREPARE=1"
+  ],
+  "rc": 0,
+  "wall_s": 0.5055,
+  "log": "/root/out/r3/r3-engine-legacy-faithful-r4.log",
+  "meminfo_before": {
+    "MemTotal": 32865080,
+    "MemAvailable": 31983224,
+    "Cached": 8468080,
+    "Dirty": 5512,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865080,
+    "MemAvailable": 31955896,
+    "Cached": 8596156,
+    "Dirty": 129632,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-legacy-faithfu-630ad698",
+  "user_s": 3.03,
+  "system_s": 0.37,
+  "max_rss_kib": 36540,
+  "minor_faults": 15393,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 256144,
+  "voluntary_ctx": 415,
+  "involuntary_ctx": 176,
+  "swaps": 0,
+  "cg_peak_current_mib": 155.66,
+  "cg_peak_anon_mib": 25.58,
+  "cg_peak_file_mib": 125.07,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 11,
+  "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.474482 seconds\n"
+}

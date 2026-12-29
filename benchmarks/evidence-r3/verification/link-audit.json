@@ -1,0 +1,835 @@
+{
+  "variant": "agent",
+  "broken_paths": {
+    "occurrences": 81,
+    "unique": 51,
+    "by_category": {
+      "upstream_link_to_missing_page": 81
+    },
+    "items": [
+      {
+        "target": "/docs/transformers/main/en/multilingual",
+        "count": 14,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/transformers/main/en/model_doc/xlm"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/using-diffusers/loading_adapters",
+        "count": 4,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh/training/lora"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/if",
+        "count": 3,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/if",
+        "count": 3,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/versatile_diffusion",
+        "count": 3,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/en/api/pipelines/fine-tuned byourselves",
+        "count": 3,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/en/api/pipelines/pag"
+      },
+      {
+        "target": "/docs/diffusers/main/en/api/pipelines/stable_diffusion/ldm3d_diffusion",
+        "count": 2,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/en/api/pipelines/stable_diffusion/overview"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/api/pipelines/stable_diffusion/pix2pix_zero",
+        "count": 2,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/ko/using-diffusers/controlling_generation"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/api/pipelines/stable_diffusion/attend_and_excite",
+        "count": 2,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/ko/using-diffusers/controlling_generation"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/api/pipelines/stable_diffusion/self_attention_guidance",
+        "count": 2,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/ko/using-diffusers/controlling_generation"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/api/pipelines/stable_diffusion/panorama",
+        "count": 2,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/ko/using-diffusers/controlling_generation"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/api/pipelines/model_editing",
+        "count": 2,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/ko/using-diffusers/controlling_generation"
+      },
+      {
+        "target": "/docs/transformers/main/en/model_doc/bounding boxes",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/transformers/main/en/model_doc/kosmos-2"
+      },
+      {
+        "target": "/docs/transformers/main/en/model_doc/Pop2Piano",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/transformers/main/en/model_doc/pop2piano"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/optimization/torch2.0",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh/stable_diffusion"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/tutorials/tutorial_overview",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/using-diffusers/loading_overview",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/alt_diffusion",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/audio_diffusion",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/cycle_diffusion",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/dance_diffusion",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/latent_diffusion_uncond",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/paint_by_example",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/semantic_stable_diffusion",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/stable_diffusion/panorama",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/stable_diffusion/pix2pix_zero",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/stable_diffusion/attend_and_excite",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/stable_diffusion/self_attention_guidance",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/stable_diffusion/model_editing",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/stable_diffusion_safe",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/text_to_video",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/api/pipelines/unclip",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh"
+      },
+      {
+        "target": "/docs/diffusers/main/pt/tutorials/tutorial_overview",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/pt"
+      },
+      {
+        "target": "/docs/diffusers/main/pt/using-diffusers/loading_overview",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/pt"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/using-diffusers/loading_overview",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/ko"
+      },
+      {
+        "target": "/docs/diffusers/main/ja/optimization/torch2.0",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/ja/stable_diffusion"
+      },
+      {
+        "target": "/docs/diffusers/main/ja/optimization/xformers",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/ja/stable_diffusion"
+      },
+      {
+        "target": "/docs/diffusers/main/ja/using-diffusers/loading_overview",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/ja"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/tutorials/inference_with_big_models",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh/training/distributed_inference"
+      },
+      {
+        "target": "/docs/diffusers/main/zh/training/textual_inversion_inference",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/zh/training/text_inversion"
+      },
+      {
+        "target": "/docs/diffusers/main/en/api/callbacks",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/en/api/pipelines/anyflow"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/training/https :/huggingface.co/docs/datasets/image_dataset",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/ko/training/text2image"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/optimization/StableDiffusionPipeline",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/ko/optimization/torch2.0"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/using-diffusers/using-diffusers/",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/ko/using-diffusers/write_own_pipeline"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/using-diffusers/api/pipelines/overview",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/ko/using-diffusers/write_own_pipeline"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/api/pipelines/semantic_stable_diffusion",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/ko/using-diffusers/controlling_generation"
+      },
+      {
+        "target": "/docs/diffusers/main/ko/using-diffusers/merge_loras",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/diffusers/main/ko/using-diffusers/loading_adapters"
+      },
+      {
+        "target": "/docs/datasets/main/en/-server/parquet_process",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/hub/main/en/data-studio"
+      },
+      {
+        "target": "/docs/datasets/main/en/dataset_script",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/hub/main/en/datasets-download-stats"
+      },
+      {
+        "target": "/docs/datasets/main/en/-server/configs_and_splits",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/hub/main/en/datasets-data-files-configuration"
+      },
+      {
+        "target": "/docs/hub/main/en/inference-providers/",
+        "count": 1,
+        "category": "upstream_link_to_missing_page",
+        "sample_from": "/docs/hub/main/en/agents-libraries"
+      }
+    ]
+  },
+  "missing_fragments": {
+    "occurrences": 137,
+    "unique": 72,
+    "by_category": {
+      "upstream_source_stale_anchor": 64,
+      "upstream_source_same_page_anchor": 34,
+      "upstream_translation_anchor_mismatch": 19,
+      "generated_or_template_anchor": 19,
+      "docstring_or_template_same_page_anchor": 1
+    },
+    "items": [
+      {
+        "page": "/docs/transformers/main/en/model_doc/umt5",
+        "target": "/docs/transformers/main/en/model_doc/umt5#training",
+        "count": 10,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/transformers/main/en/model_doc/umt5#training"
+      },
+      {
+        "page": "/docs/transformers/main/en/model_doc/t5",
+        "target": "/docs/transformers/main/en/model_doc/t5#training",
+        "count": 10,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/transformers/main/en/model_doc/t5#training"
+      },
+      {
+        "page": "/docs/transformers/main/en/model_doc/roc_bert",
+        "target": "/docs/transformers/main/en/glossary#input_shape_ids",
+        "count": 8,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/transformers/main/en/glossary#input_shape_ids"
+      },
+      {
+        "page": "/docs/transformers/main/en/model_doc/roc_bert",
+        "target": "/docs/transformers/main/en/glossary#input_pronunciation_ids",
+        "count": 8,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/transformers/main/en/glossary#input_pronunciation_ids"
+      },
+      {
+        "page": "/docs/transformers/main/en/model_doc/mt5",
+        "target": "/docs/transformers/main/en/model_doc/mt5#training",
+        "count": 7,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/transformers/main/en/model_doc/mt5#training"
+      },
+      {
+        "page": "/docs/transformers/main/en/model_doc/longt5",
+        "target": "/docs/transformers/main/en/model_doc/longt5#training",
+        "count": 5,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/transformers/main/en/model_doc/longt5#training"
+      },
+      {
+        "page": "/docs/transformers/main/en/model_doc/layoutlm",
+        "target": "#Overview",
+        "count": 5,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#Overview"
+      },
+      {
+        "page": "/docs/transformers/main/en/model_doc/lilt",
+        "target": "#Overview",
+        "count": 4,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#Overview"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/optimization/memory",
+        "target": "#cpu-offloading",
+        "count": 4,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#cpu-offloading"
+      },
+      {
+        "page": "/docs/transformers/main/en/model_doc/mt5",
+        "target": "/docs/transformers/main/en/model_doc/t5#training",
+        "count": 3,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/transformers/main/en/model_doc/t5#training"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/conceptual/contribution",
+        "target": "#how-to-write-a-good-issue",
+        "count": 3,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#how-to-write-a-good-issue"
+      },
+      {
+        "page": "/docs/transformers/main/en/model_doc/udop",
+        "target": "/docs/transformers/main/en/model_doc/t5#training",
+        "count": 2,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/transformers/main/en/model_doc/t5#training"
+      },
+      {
+        "page": "/docs/transformers/main/en/model_doc/pix2struct",
+        "target": "/docs/transformers/main/en/model_doc/t5#training",
+        "count": 2,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/transformers/main/en/model_doc/t5#training"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/training/instructpix2pix",
+        "target": "/docs/diffusers/main/zh/training/text2image#training-script",
+        "count": 2,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/training/text2image#training-script"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/conceptual/contribution",
+        "target": "#how-to-open-a-pr",
+        "count": 2,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#how-to-open-a-pr"
+      },
+      {
+        "page": "/docs/diffusers/main/ko/using-diffusers/controlling_generation",
+        "target": "#instruct-pix2pix",
+        "count": 2,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#instruct-pix2pix"
+      },
+      {
+        "page": "/docs/diffusers/main/ko/using-diffusers/controlling_generation",
+        "target": "#pix2pixzero",
+        "count": 2,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#pix2pixzero"
+      },
+      {
+        "page": "/docs/diffusers/main/ko/using-diffusers/controlling_generation",
+        "target": "#semantic-guidance",
+        "count": 2,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#semantic-guidance"
+      },
+      {
+        "page": "/docs/diffusers/main/ko/using-diffusers/controlling_generation",
+        "target": "#self-attention-guidance",
+        "count": 2,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#self-attention-guidance"
+      },
+      {
+        "page": "/docs/diffusers/main/ko/using-diffusers/controlling_generation",
+        "target": "/docs/diffusers/main/en/api/pipelines/stable_diffusion/stable_diffusion_2#depthtoimage",
+        "count": 2,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/diffusers/main/en/api/pipelines/stable_diffusion/stable_diffusion_2#depthtoimage"
+      },
+      {
+        "page": "/docs/transformers/main/en/model_doc/auto",
+        "target": "/docs/transformers/main/en/model_doc/falcon_h1#transformers.FalconH1Model",
+        "count": 1,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/transformers/main/en/model_doc/falcon_h1#transformers.FalconH1Model"
+      },
+      {
+        "page": "/docs/transformers/main/en/model_doc/blip-2",
+        "target": "/docs/transformers/main/en/model_doc/t5#training",
+        "count": 1,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/transformers/main/en/model_doc/t5#training"
+      },
+      {
+        "page": "/docs/transformers/main/en/main_classes/pipelines",
+        "target": "/docs/transformers/main/en/pipeline_tutorial#sequence-classification",
+        "count": 1,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/transformers/main/en/pipeline_tutorial#sequence-classification"
+      },
+      {
+        "page": "/docs/transformers/main/en/main_classes/pipelines",
+        "target": "/docs/transformers/main/en/pipeline_tutorial#named-entity-recognition",
+        "count": 1,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/transformers/main/en/pipeline_tutorial#named-entity-recognition"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/quicktour",
+        "target": "/docs/diffusers/main/en/api/pipelines/overview#diffusers-summary",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/diffusers/main/en/api/pipelines/overview#diffusers-summary"
+      },
+      {
+        "page": "/docs/diffusers/main/zh",
+        "target": "/docs/diffusers/main/zh/conceptual/philosophy#usability-over-performance",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/conceptual/philosophy#usability-over-performance"
+      },
+      {
+        "page": "/docs/diffusers/main/zh",
+        "target": "/docs/diffusers/main/zh/conceptual/philosophy#simple-over-easy",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/conceptual/philosophy#simple-over-easy"
+      },
+      {
+        "page": "/docs/diffusers/main/zh",
+        "target": "/docs/diffusers/main/zh/conceptual/philosophy#tweakable-contributorfriendly-over-abstraction",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/diffusers/main/zh/conceptual/philosophy#tweakable-contributorfriendly-over-abstraction"
+      },
+      {
+        "page": "/docs/diffusers/main/pt/quicktour",
+        "target": "/docs/diffusers/main/en/api/pipelines/overview#diffusers-summary",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/diffusers/main/en/api/pipelines/overview#diffusers-summary"
+      },
+      {
+        "page": "/docs/diffusers/main/pt",
+        "target": "/docs/diffusers/main/en/conceptual/philosophy#tweakable-contributorfriendly-over-abstraction",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/diffusers/main/en/conceptual/philosophy#tweakable-contributorfriendly-over-abstraction"
+      },
+      {
+        "page": "/docs/diffusers/main/ko/quicktour",
+        "target": "/docs/diffusers/main/en/api/pipelines/overview#diffusers-summary",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/diffusers/main/en/api/pipelines/overview#diffusers-summary"
+      },
+      {
+        "page": "/docs/diffusers/main/ko",
+        "target": "/docs/diffusers/main/ko/conceptual/philosophy#tweakable-contributorfriendly-over-abstraction",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/diffusers/main/ko/conceptual/philosophy#tweakable-contributorfriendly-over-abstraction"
+      },
+      {
+        "page": "/docs/diffusers/main/ja/quicktour",
+        "target": "/docs/diffusers/main/en/api/pipelines/overview#diffusers-summary",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/diffusers/main/en/api/pipelines/overview#diffusers-summary"
+      },
+      {
+        "page": "/docs/diffusers/main/ja",
+        "target": "/docs/diffusers/main/en/conceptual/philosophy#tweakable-contributorfriendly-over-abstraction",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/diffusers/main/en/conceptual/philosophy#tweakable-contributorfriendly-over-abstraction"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/tutorials/using_peft_for_inference",
+        "target": "/docs/diffusers/main/zh/optimization/fp16#dynamic-shape-compilation",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/optimization/fp16#dynamic-shape-compilation"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/training/lora",
+        "target": "/docs/diffusers/main/zh/training/text2image#script-parameters",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/training/text2image#script-parameters"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/training/lora",
+        "target": "/docs/diffusers/main/zh/training/text2image#training-script",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/training/text2image#training-script"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/training/overview",
+        "target": "/docs/diffusers/main/zh/optimization/fp16#scaled-dot-product-attention",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/optimization/fp16#scaled-dot-product-attention"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/training/instructpix2pix",
+        "target": "/docs/diffusers/main/zh/training/text2image#script-parameters",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/training/text2image#script-parameters"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/training/kandinsky",
+        "target": "/docs/diffusers/main/zh/training/text2image#script-parameters",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/training/text2image#script-parameters"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/training/kandinsky",
+        "target": "/docs/diffusers/main/zh/training/text2image#training-script",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/training/text2image#training-script"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/training/controlnet",
+        "target": "/docs/diffusers/main/zh/training/text2image#script-parameters",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/training/text2image#script-parameters"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/training/controlnet",
+        "target": "/docs/diffusers/main/zh/training/text2image#training-script",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/training/text2image#training-script"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/conceptual/contribution",
+        "target": "/docs/diffusers/main/en/using-diffusers/custom_pipeline_overview#community-pipelines",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/diffusers/main/en/using-diffusers/custom_pipeline_overview#community-pipelines"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/conceptual/contribution",
+        "target": "#6-contribute-a-community-pipeline",
+        "count": 1,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#6-contribute-a-community-pipeline"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/optimization/xformers",
+        "target": "/docs/diffusers/main/zh/optimization/memory#memory-efficient-attention",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/optimization/memory#memory-efficient-attention"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/optimization/fp16",
+        "target": "/docs/diffusers/main/zh/optimization/memory#memory-efficient-attention",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/optimization/memory#memory-efficient-attention"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/optimization/fp16",
+        "target": "/docs/diffusers/main/zh/optimization/memory#torchchannels_last",
+        "count": 1,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/diffusers/main/zh/optimization/memory#torchchannels_last"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/optimization/speed-memory-optims",
+        "target": "/docs/diffusers/main/zh/optimization/memory#offloading",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/optimization/memory#offloading"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/optimization/speed-memory-optims",
+        "target": "/docs/diffusers/main/zh/optimization/memory#model-offloading",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/optimization/memory#model-offloading"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/optimization/speed-memory-optims",
+        "target": "/docs/diffusers/main/zh/optimization/memory#cuda-stream",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/optimization/memory#cuda-stream"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/optimization/cache",
+        "target": "#pyramid-attention-broadcast",
+        "count": 1,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#pyramid-attention-broadcast"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/optimization/memory",
+        "target": "/docs/diffusers/main/zh/training/distributed_inference#model-sharding",
+        "count": 1,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/diffusers/main/zh/training/distributed_inference#model-sharding"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/optimization/memory",
+        "target": "#model-offloading",
+        "count": 1,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#model-offloading"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/optimization/memory",
+        "target": "#group-offloading",
+        "count": 1,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#group-offloading"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/optimization/memory",
+        "target": "/docs/diffusers/main/zh/optimization/fp16#scaled-dot-product-attention",
+        "count": 1,
+        "category": "upstream_translation_anchor_mismatch",
+        "href": "/docs/diffusers/main/zh/optimization/fp16#scaled-dot-product-attention"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/using-diffusers/anyflow",
+        "target": "/docs/diffusers/main/en/api/pipelines/anyflow#anyflowpipeline",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/diffusers/main/en/api/pipelines/anyflow#anyflowpipeline"
+      },
+      {
+        "page": "/docs/diffusers/main/zh/using-diffusers/anyflow",
+        "target": "/docs/diffusers/main/en/api/pipelines/anyflow#anyflowfarpipeline",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/diffusers/main/en/api/pipelines/anyflow#anyflowfarpipeline"
+      },
+      {
+        "page": "/docs/diffusers/main/ko/training/dreambooth",
+        "target": "/docs/diffusers/main/ko/training/lora#dreambooth",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/diffusers/main/ko/training/lora#dreambooth"
+      },
+      {
+        "page": "/docs/diffusers/main/ko/training/dreambooth",
+        "target": "#inference-from-a-saved-checkpoint",
+        "count": 1,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#inference-from-a-saved-checkpoint"
+      },
+      {
+        "page": "/docs/diffusers/main/ko/conceptual/philosophy",
+        "target": "#쉬움보다는-간단함을",
+        "count": 1,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#쉬움보다는-간단함을"
+      },
+      {
+        "page": "/docs/diffusers/main/ko/conceptual/philosophy",
+        "target": "#모델",
+        "count": 1,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#모델"
+      },
+      {
+        "page": "/docs/diffusers/main/ko/conceptual/philosophy",
+        "target": "#스케줄러",
+        "count": 1,
+        "category": "upstream_source_same_page_anchor",
+        "href": "#스케줄러"
+      },
+      {
+        "page": "/docs/diffusers/main/ko/conceptual/contribution",
+        "target": "/docs/diffusers/main/ko/using-diffusers/custom_pipeline_overview#community-pipelines",
+        "count": 1,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/diffusers/main/ko/using-diffusers/custom_pipeline_overview#community-pipelines"
+      },
+      {
+        "page": "/docs/diffusers/main/ko/using-diffusers/svd",
+        "target": "/docs/diffusers/main/ko/optimization/torch2.0#torchcompile",
+        "count": 1,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/diffusers/main/ko/optimization/torch2.0#torchcompile"
+      },
+      {
+        "page": "/docs/datasets/main/en/image_dataset",
+        "target": "/docs/datasets/main/en/repository_structure#split-pattern-hierarchy",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/datasets/main/en/repository_structure#split-pattern-hierarchy"
+      },
+      {
+        "page": "/docs/datasets/main/en/mesh_dataset",
+        "target": "/docs/datasets/main/en/repository_structure#split-pattern-hierarchy",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/datasets/main/en/repository_structure#split-pattern-hierarchy"
+      },
+      {
+        "page": "/docs/datasets/main/en/document_dataset",
+        "target": "/docs/datasets/main/en/repository_structure#split-pattern-hierarchy",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/datasets/main/en/repository_structure#split-pattern-hierarchy"
+      },
+      {
+        "page": "/docs/datasets/main/en/audio_dataset",
+        "target": "/docs/datasets/main/en/repository_structure#split-pattern-hierarchy",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/datasets/main/en/repository_structure#split-pattern-hierarchy"
+      },
+      {
+        "page": "/docs/datasets/main/en/video_dataset",
+        "target": "/docs/datasets/main/en/repository_structure#split-pattern-hierarchy",
+        "count": 1,
+        "category": "generated_or_template_anchor",
+        "href": "/docs/datasets/main/en/repository_structure#split-pattern-hierarchy"
+      },
+      {
+        "page": "/docs/datasets/main/en/about_map_batch",
+        "target": "#map",
+        "count": 1,
+        "category": "docstring_or_template_same_page_anchor",
+        "href": "#map"
+      },
+      {
+        "page": "/docs/huggingface_hub/main/en/guides/download",
+        "target": "/docs/huggingface_hub/main/en/package_reference/environment_variables#hf_home",
+        "count": 1,
+        "category": "upstream_source_stale_anchor",
+        "href": "/docs/huggingface_hub/main/en/package_reference/environment_variables#hf_home"
+      }
+    ]
+  }
+}

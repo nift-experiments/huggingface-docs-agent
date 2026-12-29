@@ -1,0 +1,42 @@
+{"ts": "2026-12-29T14:00:30Z", "msg": "r1_prepare_start", "name": "faithful"}
+{"ts": "2026-12-29T14:04:11Z", "msg": "r1_prepare_done", "name": "faithful", "wall": 220.45, "rc": 0}
+{"ts": "2026-12-29T14:04:16Z", "msg": "r1_niftonly", "name": "faithful", "run": 1, "wall": 4.9481, "rc": 0, "html": "e04c108c2f07"}
+{"ts": "2026-12-29T14:04:22Z", "msg": "r1_niftonly", "name": "faithful", "run": 2, "wall": 4.9478, "rc": 0, "html": "e04c108c2f07"}
+{"ts": "2026-12-29T14:04:27Z", "msg": "r1_niftonly", "name": "faithful", "run": 3, "wall": 4.9484, "rc": 0, "html": "e04c108c2f07"}
+{"ts": "2026-12-29T14:04:32Z", "msg": "r1_niftonly", "name": "faithful", "run": 4, "wall": 4.9491, "rc": 0, "html": "e04c108c2f07"}
+{"ts": "2026-12-29T14:04:38Z", "msg": "r1_niftonly", "name": "faithful", "run": 5, "wall": 4.9473, "rc": 0, "html": "e04c108c2f07"}
+{"ts": "2026-12-29T14:04:38Z", "msg": "r1_prepare_start", "name": "agent"}
+{"ts": "2026-12-29T14:08:18Z", "msg": "r1_prepare_done", "name": "agent", "wall": 219.5332, "rc": 0}
+{"ts": "2026-12-29T14:08:23Z", "msg": "r1_niftonly", "name": "agent", "run": 1, "wall": 4.9474, "rc": 0, "html": "4e0e2fde5c10"}
+{"ts": "2026-12-29T14:08:28Z", "msg": "r1_niftonly", "name": "agent", "run": 2, "wall": 4.8966, "rc": 0, "html": "4e0e2fde5c10"}
+{"ts": "2026-12-29T14:08:34Z", "msg": "r1_niftonly", "name": "agent", "run": 3, "wall": 4.8987, "rc": 0, "html": "4e0e2fde5c10"}
+{"ts": "2026-12-29T14:08:39Z", "msg": "r1_niftonly", "name": "agent", "run": 4, "wall": 4.8969, "rc": 0, "html": "4e0e2fde5c10"}
+{"ts": "2026-12-29T14:08:44Z", "msg": "r1_niftonly", "name": "agent", "run": 5, "wall": 4.9487, "rc": 0, "html": "4e0e2fde5c10"}
+{"ts": "2026-12-29T14:08:50Z", "msg": "eager_warm", "name": "faithful", "wall": 4.9495, "rc": 0, "html": "8486f8695f49"}
+{"ts": "2026-12-29T14:08:55Z", "msg": "eager_run", "name": "faithful", "run": 1, "wall": 4.9471, "rc": 0}
+{"ts": "2026-12-29T14:09:01Z", "msg": "eager_run", "name": "faithful", "run": 2, "wall": 4.946, "rc": 0}
+{"ts": "2026-12-29T14:09:06Z", "msg": "eager_run", "name": "faithful", "run": 3, "wall": 4.947, "rc": 0}
+{"ts": "2026-12-29T14:09:11Z", "msg": "eager_run", "name": "faithful", "run": 4, "wall": 4.9465, "rc": 0}
+{"ts": "2026-12-29T14:09:17Z", "msg": "eager_run", "name": "faithful", "run": 5, "wall": 4.948, "rc": 0}
+{"ts": "2026-12-29T14:09:18Z", "msg": "restore_lazy", "name": "faithful", "wall": 0.5053, "rc": 0}
+{"ts": "2026-12-29T14:09:19Z", "msg": "restore_lazy", "name": "agent", "wall": 0.5086, "rc": 0}
+{"ts": "2026-12-29T14:12:44Z", "msg": "eager_warm", "name": "agent", "wall": 4.9469, "rc": 0}
+{"ts": "2026-12-29T14:12:49Z", "msg": "eager_run", "name": "agent", "run": 1, "wall": 4.8974, "rc": 0}
+{"ts": "2026-12-29T14:12:55Z", "msg": "eager_run", "name": "agent", "run": 2, "wall": 4.8968, "rc": 0}
+{"ts": "2026-12-29T14:13:00Z", "msg": "eager_run", "name": "agent", "run": 3, "wall": 4.8988, "rc": 0}
+{"ts": "2026-12-29T14:13:05Z", "msg": "eager_run", "name": "agent", "run": 4, "wall": 4.8964, "rc": 0}
+{"ts": "2026-12-29T14:13:11Z", "msg": "eager_run", "name": "agent", "run": 5, "wall": 4.8957, "rc": 0}
+{"ts": "2026-12-29T14:13:11Z", "msg": "restore_lazy", "name": "agent", "wall": 0.5051, "rc": 0}
+{"ts": "2026-12-29T14:13:13Z", "msg": "engine_pair", "name": "faithful", "pair": 1, "legacy": 0.5073, "vm": 0.3549, "equal": true, "vm_rc": 0, "stats_len": 1751}
+{"ts": "2026-12-29T14:13:15Z", "msg": "engine_pair", "name": "faithful", "pair": 2, "legacy": 0.5062, "vm": 0.3549, "equal": true, "vm_rc": 0, "stats_len": 1751}
+{"ts": "2026-12-29T14:13:16Z", "msg": "engine_pair", "name": "faithful", "pair": 3, "legacy": 0.5056, "vm": 0.3554, "equal": true, "vm_rc": 0, "stats_len": 1751}
+{"ts": "2026-12-29T14:13:18Z", "msg": "engine_pair", "name": "faithful", "pair": 4, "legacy": 0.5055, "vm": 0.3558, "equal": true, "vm_rc": 0, "stats_len": 1751}
+{"ts": "2026-12-29T14:13:19Z", "msg": "engine_pair", "name": "faithful", "pair": 5, "legacy": 0.5075, "vm": 0.3565, "equal": true, "vm_rc": 0, "stats_len": 1751}
+{"ts": "2026-12-29T14:13:21Z", "msg": "engine_pair", "name": "agent", "pair": 1, "legacy": 0.5072, "vm": 0.3562, "equal": true, "vm_rc": 0, "stats_len": 1751}
+{"ts": "2026-12-29T14:13:22Z", "msg": "engine_pair", "name": "agent", "pair": 2, "legacy": 0.5061, "vm": 0.3539, "equal": true, "vm_rc": 0, "stats_len": 1751}
+{"ts": "2026-12-29T14:13:24Z", "msg": "engine_pair", "name": "agent", "pair": 3, "legacy": 0.5055, "vm": 0.3556, "equal": true, "vm_rc": 0, "stats_len": 1751}
+{"ts": "2026-12-29T14:13:25Z", "msg": "engine_pair", "name": "agent", "pair": 4, "legacy": 0.5055, "vm": 0.3538, "equal": true, "vm_rc": 0, "stats_len": 1751}
+{"ts": "2026-12-29T14:13:27Z", "msg": "engine_pair", "name": "agent", "pair": 5, "legacy": 0.5052, "vm": 0.3539, "equal": true, "vm_rc": 0, "stats_len": 1751}
+{"ts": "2026-12-29T14:13:28Z", "msg": "restore_final", "name": "faithful", "wall": 0.5075, "rc": 0}
+{"ts": "2026-12-29T14:13:29Z", "msg": "restore_final", "name": "agent", "wall": 0.507, "rc": 0}
+{"ts": "2026-12-29T14:13:29Z", "msg": "part2_done"}

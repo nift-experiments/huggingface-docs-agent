@@ -29,6 +29,15 @@ Status: **complete** (2026-12-29). Repository `huggingface-docs-agent` builds cl
 - Template engine: legacy chosen; VM-strict full build slower (6.15 s vs 5.00 s faithful, 5.70 s vs 4.95 s agent).
 - Deferred optimisation: parameter-by-parameter Python-Markdown rendering in docstring conversion (~177 s full prep); converter fingerprint global invalidation (242.5 s shared component edit). Incremental flows are unaffected and remain ~5–10 s complete.
 
+## Final verification round (Round Three)
+
+- Status: **complete** on `hug8r3` (final verification host, deleted after evidence collection).
+- Fresh same-host controlled cold matrix: upstream complete 655.9 s median (3 runs), faithful Nift 99.34 s / agent 99.57 s (5 runs) → ~6.6×; Nift-only 0.508/0.506 s; no-change 0.4038/0.4036 s.
+- Nift render improvement from Round One (~4.95 s → ~0.51 s) attributed by controlled eager-nav test to moving per-page navigation out of server-side Nift rendering (~90%+); context sizes unchanged. Current complete pipeline spends ~0.49% in Nift (0.482 s of 99.34 s).
+- Template engine paired test: VM-strict 0.355/0.354 s vs legacy 0.506/0.506 s, byte-identical output, 0 fallbacks; VM-strict is now fastest for this simplified template (`opt-in`), legacy remains default/compatibility fallback.
+- Correctness qualification refreshed: 11,510 API symbols with verified generated API anchors vs 81 inherited broken-path occurrences and 137 inherited missing-fragment occurrences. Fresh verify/API/link-audit pass with only inherited upstream link issues.
+- Evidence: `benchmarks/evidence-r3/`, `benchmarks/results/r3-*.json`, `investigation/ROUND3.md`; output hygiene now skips Python `__pycache__`/`.pyc` assets in `scripts/build.py` (post-cleanup smoke builds: 4,686 files, byte-identical, verified).
+
 ## Current
 
 - Checkpoint: completion, uploaded to `nift-experiments/huggingface-docs-agent`.

@@ -1,0 +1,2 @@
+96M	/root/env/hfhub
+200M	/root/.cache/uv

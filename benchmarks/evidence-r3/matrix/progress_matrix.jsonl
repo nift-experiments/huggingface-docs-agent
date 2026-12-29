@@ -1,0 +1,67 @@
+{"ts": "2026-12-29T12:54:44Z", "msg": "upstream_start", "host": "localhost", "run": 1}
+{"ts": "2026-12-29T13:05:43Z", "msg": "upstream_done", "host": "localhost", "run": 1, "sum_wall": 658.6981, "all_rc0": true}
+{"ts": "2026-12-29T13:05:43Z", "msg": "cold_start", "host": "localhost", "name": "faithful", "run": 1}
+{"ts": "2026-12-29T13:07:23Z", "msg": "cold_done", "host": "localhost", "name": "faithful", "run": 1, "wall": 99.5977, "rc": 0, "manifest": "ccb290209d1ddcd0"}
+{"ts": "2026-12-29T13:07:23Z", "msg": "cold_start", "host": "localhost", "name": "agent", "run": 1}
+{"ts": "2026-12-29T13:09:03Z", "msg": "cold_done", "host": "localhost", "name": "agent", "run": 1, "wall": 99.5737, "rc": 0, "manifest": "7cb18a8367339373"}
+{"ts": "2026-12-29T13:09:03Z", "msg": "upstream_start", "host": "localhost", "run": 2}
+{"ts": "2026-12-29T13:19:59Z", "msg": "upstream_done", "host": "localhost", "run": 2, "sum_wall": 655.9211, "all_rc0": true}
+{"ts": "2026-12-29T13:19:59Z", "msg": "cold_start", "host": "localhost", "name": "faithful", "run": 2}
+{"ts": "2026-12-29T13:21:39Z", "msg": "cold_done", "host": "localhost", "name": "faithful", "run": 2, "wall": 99.2675, "rc": 0, "manifest": "eb24399d086068d2"}
+{"ts": "2026-12-29T13:21:39Z", "msg": "cold_start", "host": "localhost", "name": "agent", "run": 2}
+{"ts": "2026-12-29T13:23:19Z", "msg": "cold_done", "host": "localhost", "name": "agent", "run": 2, "wall": 99.7039, "rc": 0, "manifest": "a474addf392a8866"}
+{"ts": "2026-12-29T13:23:19Z", "msg": "upstream_start", "host": "localhost", "run": 3}
+{"ts": "2026-12-29T13:34:09Z", "msg": "upstream_done", "host": "localhost", "run": 3, "sum_wall": 649.2886, "all_rc0": true}
+{"ts": "2026-12-29T13:34:09Z", "msg": "cold_start", "host": "localhost", "name": "faithful", "run": 3}
+{"ts": "2026-12-29T13:35:49Z", "msg": "cold_done", "host": "localhost", "name": "faithful", "run": 3, "wall": 99.3703, "rc": 0, "manifest": "eb24399d086068d2"}
+{"ts": "2026-12-29T13:35:49Z", "msg": "cold_start", "host": "localhost", "name": "agent", "run": 3}
+{"ts": "2026-12-29T13:37:29Z", "msg": "cold_done", "host": "localhost", "name": "agent", "run": 3, "wall": 99.6678, "rc": 0, "manifest": "a474addf392a8866"}
+{"ts": "2026-12-29T13:37:29Z", "msg": "cold_start", "host": "localhost", "name": "faithful", "run": 4}
+{"ts": "2026-12-29T13:39:09Z", "msg": "cold_done", "host": "localhost", "name": "faithful", "run": 4, "wall": 99.3411, "rc": 0, "manifest": "eb24399d086068d2"}
+{"ts": "2026-12-29T13:39:09Z", "msg": "cold_start", "host": "localhost", "name": "agent", "run": 4}
+{"ts": "2026-12-29T13:40:49Z", "msg": "cold_done", "host": "localhost", "name": "agent", "run": 4, "wall": 99.4979, "rc": 0, "manifest": "a474addf392a8866"}
+{"ts": "2026-12-29T13:40:49Z", "msg": "cold_start", "host": "localhost", "name": "faithful", "run": 5}
+{"ts": "2026-12-29T13:42:29Z", "msg": "cold_done", "host": "localhost", "name": "faithful", "run": 5, "wall": 99.2676, "rc": 0, "manifest": "eb24399d086068d2"}
+{"ts": "2026-12-29T13:42:29Z", "msg": "cold_start", "host": "localhost", "name": "agent", "run": 5}
+{"ts": "2026-12-29T13:44:09Z", "msg": "cold_done", "host": "localhost", "name": "agent", "run": 5, "wall": 99.5344, "rc": 0, "manifest": "a474addf392a8866"}
+{"ts": "2026-12-29T13:44:09Z", "msg": "noop_start", "host": "localhost", "name": "faithful", "run": 1}
+{"ts": "2026-12-29T13:44:10Z", "msg": "noop_done", "host": "localhost", "name": "faithful", "run": 1, "wall": 0.4037, "rc": 0, "manifest": "eb24399d086068d2"}
+{"ts": "2026-12-29T13:44:10Z", "msg": "noop_start", "host": "localhost", "name": "agent", "run": 1}
+{"ts": "2026-12-29T13:44:11Z", "msg": "noop_done", "host": "localhost", "name": "agent", "run": 1, "wall": 0.4036, "rc": 0, "manifest": "a474addf392a8866"}
+{"ts": "2026-12-29T13:44:11Z", "msg": "noop_start", "host": "localhost", "name": "faithful", "run": 2}
+{"ts": "2026-12-29T13:44:12Z", "msg": "noop_done", "host": "localhost", "name": "faithful", "run": 2, "wall": 0.4038, "rc": 0, "manifest": "eb24399d086068d2"}
+{"ts": "2026-12-29T13:44:12Z", "msg": "noop_start", "host": "localhost", "name": "agent", "run": 2}
+{"ts": "2026-12-29T13:44:12Z", "msg": "noop_done", "host": "localhost", "name": "agent", "run": 2, "wall": 0.4036, "rc": 0, "manifest": "a474addf392a8866"}
+{"ts": "2026-12-29T13:44:12Z", "msg": "noop_start", "host": "localhost", "name": "faithful", "run": 3}
+{"ts": "2026-12-29T13:44:13Z", "msg": "noop_done", "host": "localhost", "name": "faithful", "run": 3, "wall": 0.404, "rc": 0, "manifest": "eb24399d086068d2"}
+{"ts": "2026-12-29T13:44:13Z", "msg": "noop_start", "host": "localhost", "name": "agent", "run": 3}
+{"ts": "2026-12-29T13:44:14Z", "msg": "noop_done", "host": "localhost", "name": "agent", "run": 3, "wall": 0.404, "rc": 0, "manifest": "a474addf392a8866"}
+{"ts": "2026-12-29T13:44:14Z", "msg": "noop_start", "host": "localhost", "name": "faithful", "run": 4}
+{"ts": "2026-12-29T13:44:15Z", "msg": "noop_done", "host": "localhost", "name": "faithful", "run": 4, "wall": 0.4042, "rc": 0, "manifest": "eb24399d086068d2"}
+{"ts": "2026-12-29T13:44:15Z", "msg": "noop_start", "host": "localhost", "name": "agent", "run": 4}
+{"ts": "2026-12-29T13:44:16Z", "msg": "noop_done", "host": "localhost", "name": "agent", "run": 4, "wall": 0.4031, "rc": 0, "manifest": "a474addf392a8866"}
+{"ts": "2026-12-29T13:44:16Z", "msg": "noop_start", "host": "localhost", "name": "faithful", "run": 5}
+{"ts": "2026-12-29T13:44:17Z", "msg": "noop_done", "host": "localhost", "name": "faithful", "run": 5, "wall": 0.4038, "rc": 0, "manifest": "eb24399d086068d2"}
+{"ts": "2026-12-29T13:44:17Z", "msg": "noop_start", "host": "localhost", "name": "agent", "run": 5}
+{"ts": "2026-12-29T13:44:18Z", "msg": "noop_done", "host": "localhost", "name": "agent", "run": 5, "wall": 0.4035, "rc": 0, "manifest": "a474addf392a8866"}
+{"ts": "2026-12-29T13:44:18Z", "msg": "niftonly_start", "host": "localhost", "name": "faithful", "run": 1, "engine": "legacy"}
+{"ts": "2026-12-29T13:44:19Z", "msg": "niftonly_done", "host": "localhost", "name": "faithful", "run": 1, "engine": "legacy", "wall": 0.508, "rc": 0, "html": "57f35b8c6a228c44"}
+{"ts": "2026-12-29T13:44:19Z", "msg": "niftonly_start", "host": "localhost", "name": "agent", "run": 1, "engine": "legacy"}
+{"ts": "2026-12-29T13:44:21Z", "msg": "niftonly_done", "host": "localhost", "name": "agent", "run": 1, "engine": "legacy", "wall": 0.5055, "rc": 0, "html": "9d4eb4d2eaa4e3eb"}
+{"ts": "2026-12-29T13:44:21Z", "msg": "niftonly_start", "host": "localhost", "name": "faithful", "run": 2, "engine": "legacy"}
+{"ts": "2026-12-29T13:44:22Z", "msg": "niftonly_done", "host": "localhost", "name": "faithful", "run": 2, "engine": "legacy", "wall": 0.508, "rc": 0, "html": "57f35b8c6a228c44"}
+{"ts": "2026-12-29T13:44:22Z", "msg": "niftonly_start", "host": "localhost", "name": "agent", "run": 2, "engine": "legacy"}
+{"ts": "2026-12-29T13:44:23Z", "msg": "niftonly_done", "host": "localhost", "name": "agent", "run": 2, "engine": "legacy", "wall": 0.5063, "rc": 0, "html": "9d4eb4d2eaa4e3eb"}
+{"ts": "2026-12-29T13:44:23Z", "msg": "niftonly_start", "host": "localhost", "name": "faithful", "run": 3, "engine": "legacy"}
+{"ts": "2026-12-29T13:44:25Z", "msg": "niftonly_done", "host": "localhost", "name": "faithful", "run": 3, "engine": "legacy", "wall": 0.508, "rc": 0, "html": "57f35b8c6a228c44"}
+{"ts": "2026-12-29T13:44:25Z", "msg": "niftonly_start", "host": "localhost", "name": "agent", "run": 3, "engine": "legacy"}
+{"ts": "2026-12-29T13:44:26Z", "msg": "niftonly_done", "host": "localhost", "name": "agent", "run": 3, "engine": "legacy", "wall": 0.5055, "rc": 0, "html": "9d4eb4d2eaa4e3eb"}
+{"ts": "2026-12-29T13:44:26Z", "msg": "niftonly_start", "host": "localhost", "name": "faithful", "run": 4, "engine": "legacy"}
+{"ts": "2026-12-29T13:44:27Z", "msg": "niftonly_done", "host": "localhost", "name": "faithful", "run": 4, "engine": "legacy", "wall": 0.5071, "rc": 0, "html": "57f35b8c6a228c44"}
+{"ts": "2026-12-29T13:44:27Z", "msg": "niftonly_start", "host": "localhost", "name": "agent", "run": 4, "engine": "legacy"}
+{"ts": "2026-12-29T13:44:29Z", "msg": "niftonly_done", "host": "localhost", "name": "agent", "run": 4, "engine": "legacy", "wall": 0.5068, "rc": 0, "html": "9d4eb4d2eaa4e3eb"}
+{"ts": "2026-12-29T13:44:29Z", "msg": "niftonly_start", "host": "localhost", "name": "faithful", "run": 5, "engine": "legacy"}
+{"ts": "2026-12-29T13:44:30Z", "msg": "niftonly_done", "host": "localhost", "name": "faithful", "run": 5, "engine": "legacy", "wall": 0.5057, "rc": 0, "html": "57f35b8c6a228c44"}
+{"ts": "2026-12-29T13:44:30Z", "msg": "niftonly_start", "host": "localhost", "name": "agent", "run": 5, "engine": "legacy"}
+{"ts": "2026-12-29T13:44:31Z", "msg": "niftonly_done", "host": "localhost", "name": "agent", "run": 5, "engine": "legacy", "wall": 0.5068, "rc": 0, "html": "9d4eb4d2eaa4e3eb"}
+{"ts": "2026-12-29T13:44:31Z", "msg": "matrix_done", "host": "localhost"}

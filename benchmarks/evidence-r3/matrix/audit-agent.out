@@ -1,0 +1,11 @@
+{
+  "upstream_link_to_missing_page": 81
+}
+{
+  "upstream_source_stale_anchor": 64,
+  "upstream_source_same_page_anchor": 34,
+  "upstream_translation_anchor_mismatch": 19,
+  "generated_or_template_anchor": 19,
+  "docstring_or_template_same_page_anchor": 1
+}
+remaining broken unique: 51 fragments unique: 72

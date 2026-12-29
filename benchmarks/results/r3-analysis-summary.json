@@ -1,0 +1,2627 @@
+{
+  "controlled_round1": {
+    "faithful": {
+      "prepare_build": {
+        "label": "r3-r1-prepare-faithful",
+        "cmd": [
+          "/root/projects/faithful/.venv/bin/python",
+          "scripts/build.py",
+          "--cold",
+          "--skip-search",
+          "--skip-exports",
+          "--profile"
+        ],
+        "cwd": "/root/projects/faithful-r1",
+        "env": [
+          "HF_SRC_ROOT=/root/src",
+          "HF_ENV_ROOT=/root/env",
+          "NIFT_BIN=/root/bin/nift-4.24.0"
+        ],
+        "rc": 0,
+        "wall_s": 220.45,
+        "log": "/root/out/r3/r3-r1-prepare-faithful.log",
+        "meminfo_before": {
+          "MemTotal": 32865080,
+          "MemAvailable": 31972020,
+          "Cached": 7268420,
+          "Dirty": 196,
+          "Writeback": 0,
+          "SwapTotal": 507900,
+          "SwapFree": 507900
+        },
+        "meminfo_after": {
+          "MemTotal": 32865080,
+          "MemAvailable": 31917696,
+          "Cached": 7938044,
+          "Dirty": 399828,
+          "Writeback": 0,
+          "SwapTotal": 507900,
+          "SwapFree": 507900
+        },
+        "cgroup": "/sys/fs/cgroup/nhm-v424-r3-r1-prepare-faithful-f5ef909c",
+        "user_s": 1349.05,
+        "system_s": 3.69,
+        "max_rss_kib": 375088,
+        "minor_faults": 830750,
+        "major_faults": 2,
+        "fs_inputs": 616,
+        "fs_outputs": 1344464,
+        "voluntary_ctx": 4081,
+        "involuntary_ctx": 26306,
+        "swaps": 0,
+        "cg_peak_current_mib": 825.73,
+        "cg_peak_anon_mib": 533.68,
+        "cg_peak_file_mib": 655.09,
+        "cg_peak_swap_mib": 0.0,
+        "cg_samples": 4368,
+        "stdout_tail": "{\n  \"pipeline\": \"faithful\",\n  \"project\": \"huggingface-docs\",\n  \"nift\": \"4.24.0\",\n  \"clean\": 0.001,\n  \"assets\": {\n    \"seconds\": 0.012,\n    \"copied\": 4,\n    \"bytes\": 245710\n  },\n  \"prepare\": {\n    \"seconds\": 215.258,\n    \"pages_converted\": 1750,\n    \"extraction_seconds\": 34.491,\n    \"conversion_seconds\": 178.003,\n    \"nav_seconds\": 0.262,\n    \"context_seconds\": 2.124,\n    \"total_seconds\": 215.079,\n    \"pages_total\": 1750\n  },\n  \"nift_build_seconds\": 4.924,\n  \"prune\": {\n    \"seconds\": 0.085,\n    \"removed\": 0\n  },\n  \"total_seconds\": 220.28,\n  \"output_files\": 1781,\n  \"output_bytes\": 222670235,\n  \"html_pages\": 1751\n}\n"
+      },
+      "sizes": {
+        "route_dir": "/root/projects/faithful-r1/generated/data/routes",
+        "route_files": 1751,
+        "route_total_bytes": 112123756,
+        "route_avg_bytes": 64034.13,
+        "route_median_bytes": 35664,
+        "route_max_bytes": 1991726,
+        "route_min_bytes": 2769,
+        "nav_files": 9,
+        "nav_total_bytes": 445978,
+        "body_files": 1750,
+        "body_total_bytes": 102272798,
+        "public_html": {
+          "sha256": "e04c108c2f0733c7b9bdd86d14357683e6be7979c66aec2d8fe6f0c31edeebd7",
+          "files": 1751,
+          "bytes": 219081225
+        }
+      },
+      "template": {
+        "bytes": 6515,
+        "lines": 79,
+        "has_nav_inject": true,
+        "has_nav_loop": true,
+        "has_nav_url": false
+      },
+      "nift_only": [
+        {
+          "label": "r3-r1-niftonly-faithful-r1",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/faithful-r1",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.9481,
+          "log": "/root/out/r3/r3-r1-niftonly-faithful-r1.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31918492,
+            "Cached": 7706572,
+            "Dirty": 158640,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 32004284,
+            "Cached": 7938056,
+            "Dirty": 385856,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-r1-niftonly-faithful--f8451589",
+          "user_s": 38.32,
+          "system_s": 0.5,
+          "max_rss_kib": 60472,
+          "minor_faults": 22077,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 462968,
+          "voluntary_ctx": 422,
+          "involuntary_ctx": 1730,
+          "swaps": 0,
+          "cg_peak_current_mib": 291.82,
+          "cg_peak_anon_mib": 50.31,
+          "cg_peak_file_mib": 226.5,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 99,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.921208 seconds\n",
+          "html": {
+            "sha256": "e04c108c2f0733c7b9bdd86d14357683e6be7979c66aec2d8fe6f0c31edeebd7",
+            "files": 1751,
+            "bytes": 219081225
+          }
+        },
+        {
+          "label": "r3-r1-niftonly-faithful-r2",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/faithful-r1",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.9478,
+          "log": "/root/out/r3/r3-r1-niftonly-faithful-r2.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 32022404,
+            "Cached": 7706584,
+            "Dirty": 155012,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 32000100,
+            "Cached": 7937800,
+            "Dirty": 235444,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-r1-niftonly-faithful--f81500c6",
+          "user_s": 38.5,
+          "system_s": 0.48,
+          "max_rss_kib": 58592,
+          "minor_faults": 21646,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 462968,
+          "voluntary_ctx": 396,
+          "involuntary_ctx": 1708,
+          "swaps": 0,
+          "cg_peak_current_mib": 289.45,
+          "cg_peak_anon_mib": 49.27,
+          "cg_peak_file_mib": 226.19,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 99,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.934202 seconds\n",
+          "html": {
+            "sha256": "e04c108c2f0733c7b9bdd86d14357683e6be7979c66aec2d8fe6f0c31edeebd7",
+            "files": 1751,
+            "bytes": 219081225
+          }
+        },
+        {
+          "label": "r3-r1-niftonly-faithful-r3",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/faithful-r1",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.9484,
+          "log": "/root/out/r3/r3-r1-niftonly-faithful-r3.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 32005364,
+            "Cached": 7706596,
+            "Dirty": 7068,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31993732,
+            "Cached": 7937384,
+            "Dirty": 233652,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-r1-niftonly-faithful--af70c25a",
+          "user_s": 38.43,
+          "system_s": 0.5,
+          "max_rss_kib": 58256,
+          "minor_faults": 20335,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 462968,
+          "voluntary_ctx": 404,
+          "involuntary_ctx": 1668,
+          "swaps": 0,
+          "cg_peak_current_mib": 289.18,
+          "cg_peak_anon_mib": 49.0,
+          "cg_peak_file_mib": 226.07,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 99,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.931685 seconds\n",
+          "html": {
+            "sha256": "e04c108c2f0733c7b9bdd86d14357683e6be7979c66aec2d8fe6f0c31edeebd7",
+            "files": 1751,
+            "bytes": 219081225
+          }
+        },
+        {
+          "label": "r3-r1-niftonly-faithful-r4",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/faithful-r1",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.9491,
+          "log": "/root/out/r3/r3-r1-niftonly-faithful-r4.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 32044520,
+            "Cached": 7706608,
+            "Dirty": 2868,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31996276,
+            "Cached": 7938096,
+            "Dirty": 234520,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-r1-niftonly-faithful--531db6bc",
+          "user_s": 38.26,
+          "system_s": 0.49,
+          "max_rss_kib": 60072,
+          "minor_faults": 21815,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 462968,
+          "voluntary_ctx": 397,
+          "involuntary_ctx": 1575,
+          "swaps": 0,
+          "cg_peak_current_mib": 291.5,
+          "cg_peak_anon_mib": 50.58,
+          "cg_peak_file_mib": 226.06,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 99,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.906009 seconds\n",
+          "html": {
+            "sha256": "e04c108c2f0733c7b9bdd86d14357683e6be7979c66aec2d8fe6f0c31edeebd7",
+            "files": 1751,
+            "bytes": 219081225
+          }
+        },
+        {
+          "label": "r3-r1-niftonly-faithful-r5",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/faithful-r1",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.9473,
+          "log": "/root/out/r3/r3-r1-niftonly-faithful-r5.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 32009140,
+            "Cached": 7706620,
+            "Dirty": 3080,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 32007868,
+            "Cached": 7938108,
+            "Dirty": 231612,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-r1-niftonly-faithful--631e7f6f",
+          "user_s": 38.27,
+          "system_s": 0.49,
+          "max_rss_kib": 58928,
+          "minor_faults": 21814,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 462968,
+          "voluntary_ctx": 354,
+          "involuntary_ctx": 1773,
+          "swaps": 0,
+          "cg_peak_current_mib": 290.77,
+          "cg_peak_anon_mib": 49.79,
+          "cg_peak_file_mib": 226.07,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 99,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.91225 seconds\n",
+          "html": {
+            "sha256": "e04c108c2f0733c7b9bdd86d14357683e6be7979c66aec2d8fe6f0c31edeebd7",
+            "files": 1751,
+            "bytes": 219081225
+          }
+        }
+      ],
+      "final_html": {
+        "sha256": "e04c108c2f0733c7b9bdd86d14357683e6be7979c66aec2d8fe6f0c31edeebd7",
+        "files": 1751,
+        "bytes": 219081225
+      }
+    },
+    "agent": {
+      "prepare_build": {
+        "label": "r3-r1-prepare-agent",
+        "cmd": [
+          "/root/projects/agent/.venv/bin/python",
+          "scripts/build.py",
+          "--cold",
+          "--skip-search",
+          "--skip-exports",
+          "--profile"
+        ],
+        "cwd": "/root/projects/agent-r1",
+        "env": [
+          "HF_SRC_ROOT=/root/src",
+          "HF_ENV_ROOT=/root/env",
+          "NIFT_BIN=/root/bin/nift-4.24.0"
+        ],
+        "rc": 0,
+        "wall_s": 219.5332,
+        "log": "/root/out/r3/r3-r1-prepare-agent.log",
+        "meminfo_before": {
+          "MemTotal": 32865080,
+          "MemAvailable": 32010916,
+          "Cached": 7938124,
+          "Dirty": 219436,
+          "Writeback": 876,
+          "SwapTotal": 507900,
+          "SwapFree": 507900
+        },
+        "meminfo_after": {
+          "MemTotal": 32865080,
+          "MemAvailable": 31900352,
+          "Cached": 8594348,
+          "Dirty": 383228,
+          "Writeback": 0,
+          "SwapTotal": 507900,
+          "SwapFree": 507900
+        },
+        "cgroup": "/sys/fs/cgroup/nhm-v424-r3-r1-prepare-agent-5bcff142",
+        "user_s": 1350.65,
+        "system_s": 3.52,
+        "max_rss_kib": 375204,
+        "minor_faults": 858179,
+        "major_faults": 2,
+        "fs_inputs": 904,
+        "fs_outputs": 1317944,
+        "voluntary_ctx": 4159,
+        "involuntary_ctx": 21950,
+        "swaps": 0,
+        "cg_peak_current_mib": 823.06,
+        "cg_peak_anon_mib": 515.64,
+        "cg_peak_file_mib": 646.16,
+        "cg_peak_swap_mib": 0.0,
+        "cg_samples": 4350,
+        "stdout_tail": "{\n  \"pipeline\": \"agent\",\n  \"project\": \"huggingface-docs-agent\",\n  \"nift\": \"4.24.0\",\n  \"clean\": 0.001,\n  \"assets\": {\n    \"seconds\": 0.012,\n    \"copied\": 4,\n    \"bytes\": 245710\n  },\n  \"prepare\": {\n    \"seconds\": 214.391,\n    \"pages_converted\": 1750,\n    \"extraction_seconds\": 33.73,\n    \"conversion_seconds\": 177.701,\n    \"nav_seconds\": 0.263,\n    \"context_seconds\": 2.329,\n    \"total_seconds\": 214.214,\n    \"pages_total\": 1750\n  },\n  \"nift_build_seconds\": 4.887,\n  \"prune\": {\n    \"seconds\": 0.086,\n    \"removed\": 0\n  },\n  \"total_seconds\": 219.377,\n  \"output_files\": 1781,\n  \"output_bytes\": 209850480,\n  \"html_pages\": 1751\n}\n"
+      },
+      "sizes": {
+        "route_dir": "/root/projects/agent-r1/generated/data/routes",
+        "route_files": 1751,
+        "route_total_bytes": 111175058,
+        "route_avg_bytes": 63492.32,
+        "route_median_bytes": 35216,
+        "route_max_bytes": 1983225,
+        "route_min_bytes": 2766,
+        "nav_files": 9,
+        "nav_total_bytes": 445978,
+        "body_files": 1750,
+        "body_total_bytes": 102272798,
+        "public_html": {
+          "sha256": "4e0e2fde5c104ac951aee35a8084cb70514083919735fc55133d3a2d9b688741",
+          "files": 1751,
+          "bytes": 206271274
+        }
+      },
+      "template": {
+        "bytes": 5491,
+        "lines": 64,
+        "has_nav_inject": true,
+        "has_nav_loop": true,
+        "has_nav_url": false
+      },
+      "nift_only": [
+        {
+          "label": "r3-r1-niftonly-agent-r1",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/agent-r1",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.9474,
+          "log": "/root/out/r3/r3-r1-niftonly-agent-r1.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31909820,
+            "Cached": 8375252,
+            "Dirty": 167056,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31981068,
+            "Cached": 8594364,
+            "Dirty": 374764,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-r1-niftonly-agent-r1-543ae8ca",
+          "user_s": 38.13,
+          "system_s": 0.5,
+          "max_rss_kib": 57240,
+          "minor_faults": 20166,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 438216,
+          "voluntary_ctx": 364,
+          "involuntary_ctx": 1677,
+          "swaps": 0,
+          "cg_peak_current_mib": 277.2,
+          "cg_peak_anon_mib": 48.27,
+          "cg_peak_file_mib": 213.99,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 99,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.894403 seconds\n",
+          "html": {
+            "sha256": "4e0e2fde5c104ac951aee35a8084cb70514083919735fc55133d3a2d9b688741",
+            "files": 1751,
+            "bytes": 206271274
+          }
+        },
+        {
+          "label": "r3-r1-niftonly-agent-r2",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/agent-r1",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.8966,
+          "log": "/root/out/r3/r3-r1-niftonly-agent-r2.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 32005384,
+            "Cached": 8375264,
+            "Dirty": 153268,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 32008184,
+            "Cached": 8593932,
+            "Dirty": 372124,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-r1-niftonly-agent-r2-73a5cdb7",
+          "user_s": 38.04,
+          "system_s": 0.5,
+          "max_rss_kib": 59452,
+          "minor_faults": 21839,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 438216,
+          "voluntary_ctx": 408,
+          "involuntary_ctx": 1612,
+          "swaps": 0,
+          "cg_peak_current_mib": 278.36,
+          "cg_peak_anon_mib": 50.36,
+          "cg_peak_file_mib": 213.98,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 98,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.881706 seconds\n",
+          "html": {
+            "sha256": "4e0e2fde5c104ac951aee35a8084cb70514083919735fc55133d3a2d9b688741",
+            "files": 1751,
+            "bytes": 206271274
+          }
+        },
+        {
+          "label": "r3-r1-niftonly-agent-r3",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/agent-r1",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.8987,
+          "log": "/root/out/r3/r3-r1-niftonly-agent-r3.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 32010644,
+            "Cached": 8375276,
+            "Dirty": 153484,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 32039500,
+            "Cached": 8594388,
+            "Dirty": 264856,
+            "Writeback": 1180,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-r1-niftonly-agent-r3-dcbc4849",
+          "user_s": 37.91,
+          "system_s": 0.51,
+          "max_rss_kib": 59772,
+          "minor_faults": 20621,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 438216,
+          "voluntary_ctx": 381,
+          "involuntary_ctx": 1659,
+          "swaps": 0,
+          "cg_peak_current_mib": 277.89,
+          "cg_peak_anon_mib": 49.38,
+          "cg_peak_file_mib": 213.98,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 98,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.867325 seconds\n",
+          "html": {
+            "sha256": "4e0e2fde5c104ac951aee35a8084cb70514083919735fc55133d3a2d9b688741",
+            "files": 1751,
+            "bytes": 206271274
+          }
+        },
+        {
+          "label": "r3-r1-niftonly-agent-r4",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/agent-r1",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.8969,
+          "log": "/root/out/r3/r3-r1-niftonly-agent-r4.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 32034156,
+            "Cached": 8375288,
+            "Dirty": 8344,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31970484,
+            "Cached": 8594276,
+            "Dirty": 221184,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-r1-niftonly-agent-r4-c8d6fa82",
+          "user_s": 38.03,
+          "system_s": 0.47,
+          "max_rss_kib": 57544,
+          "minor_faults": 21539,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 438216,
+          "voluntary_ctx": 389,
+          "involuntary_ctx": 1581,
+          "swaps": 0,
+          "cg_peak_current_mib": 276.87,
+          "cg_peak_anon_mib": 48.54,
+          "cg_peak_file_mib": 213.98,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 98,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.869801 seconds\n",
+          "html": {
+            "sha256": "4e0e2fde5c104ac951aee35a8084cb70514083919735fc55133d3a2d9b688741",
+            "files": 1751,
+            "bytes": 206271274
+          }
+        },
+        {
+          "label": "r3-r1-niftonly-agent-r5",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/agent-r1",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.9487,
+          "log": "/root/out/r3/r3-r1-niftonly-agent-r5.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31978388,
+            "Cached": 8375300,
+            "Dirty": 2880,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31979180,
+            "Cached": 8594320,
+            "Dirty": 222088,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-r1-niftonly-agent-r5-c206f2ca",
+          "user_s": 38.38,
+          "system_s": 0.49,
+          "max_rss_kib": 60024,
+          "minor_faults": 20782,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 438216,
+          "voluntary_ctx": 409,
+          "involuntary_ctx": 1741,
+          "swaps": 0,
+          "cg_peak_current_mib": 278.61,
+          "cg_peak_anon_mib": 50.17,
+          "cg_peak_file_mib": 213.98,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 99,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.921543 seconds\n",
+          "html": {
+            "sha256": "4e0e2fde5c104ac951aee35a8084cb70514083919735fc55133d3a2d9b688741",
+            "files": 1751,
+            "bytes": 206271274
+          }
+        }
+      ],
+      "final_html": {
+        "sha256": "4e0e2fde5c104ac951aee35a8084cb70514083919735fc55133d3a2d9b688741",
+        "files": 1751,
+        "bytes": 206271274
+      }
+    }
+  },
+  "eager_nav": {
+    "faithful": {
+      "runs": [
+        {
+          "label": "r3-eager-nav-faithful-r1",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/faithful",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.9471,
+          "log": "/root/out/r3/r3-eager-nav-faithful-r1.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 32023700,
+            "Cached": 8466376,
+            "Dirty": 5936,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31992848,
+            "Cached": 8697872,
+            "Dirty": 237220,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-eager-nav-faithful-r1-4ea604f0",
+          "user_s": 38.35,
+          "system_s": 0.5,
+          "max_rss_kib": 59356,
+          "minor_faults": 20618,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 462984,
+          "voluntary_ctx": 380,
+          "involuntary_ctx": 1641,
+          "swaps": 0,
+          "cg_peak_current_mib": 290.76,
+          "cg_peak_anon_mib": 49.81,
+          "cg_peak_file_mib": 226.07,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 99,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.917187 seconds\n",
+          "html": {
+            "sha256": "8486f8695f49d297de75ccf3afadfc371945b66e80d244311092fb8b72cafba6",
+            "files": 1751,
+            "bytes": 219080991
+          }
+        },
+        {
+          "label": "r3-eager-nav-faithful-r2",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/faithful",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.946,
+          "log": "/root/out/r3/r3-eager-nav-faithful-r2.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 32008088,
+            "Cached": 8466388,
+            "Dirty": 5720,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31968824,
+            "Cached": 8697884,
+            "Dirty": 237212,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-eager-nav-faithful-r2-449fdbd4",
+          "user_s": 38.26,
+          "system_s": 0.49,
+          "max_rss_kib": 59196,
+          "minor_faults": 21705,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 462984,
+          "voluntary_ctx": 382,
+          "involuntary_ctx": 1582,
+          "swaps": 0,
+          "cg_peak_current_mib": 290.7,
+          "cg_peak_anon_mib": 49.99,
+          "cg_peak_file_mib": 226.07,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 99,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.899626 seconds\n",
+          "html": {
+            "sha256": "8486f8695f49d297de75ccf3afadfc371945b66e80d244311092fb8b72cafba6",
+            "files": 1751,
+            "bytes": 219080991
+          }
+        },
+        {
+          "label": "r3-eager-nav-faithful-r3",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/faithful",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.947,
+          "log": "/root/out/r3/r3-eager-nav-faithful-r3.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31972588,
+            "Cached": 8466400,
+            "Dirty": 5752,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31984168,
+            "Cached": 8697896,
+            "Dirty": 231688,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-eager-nav-faithful-r3-cbbfc6ed",
+          "user_s": 38.26,
+          "system_s": 0.51,
+          "max_rss_kib": 60416,
+          "minor_faults": 22099,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 462984,
+          "voluntary_ctx": 412,
+          "involuntary_ctx": 1672,
+          "swaps": 0,
+          "cg_peak_current_mib": 292.05,
+          "cg_peak_anon_mib": 51.09,
+          "cg_peak_file_mib": 226.07,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 99,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.909255 seconds\n",
+          "html": {
+            "sha256": "8486f8695f49d297de75ccf3afadfc371945b66e80d244311092fb8b72cafba6",
+            "files": 1751,
+            "bytes": 219080991
+          }
+        },
+        {
+          "label": "r3-eager-nav-faithful-r4",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/faithful",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.9465,
+          "log": "/root/out/r3/r3-eager-nav-faithful-r4.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31992304,
+            "Cached": 8466412,
+            "Dirty": 2664,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31992256,
+            "Cached": 8697908,
+            "Dirty": 234128,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-eager-nav-faithful-r4-96063fe4",
+          "user_s": 38.22,
+          "system_s": 0.51,
+          "max_rss_kib": 60176,
+          "minor_faults": 20895,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 462984,
+          "voluntary_ctx": 453,
+          "involuntary_ctx": 1592,
+          "swaps": 0,
+          "cg_peak_current_mib": 291.52,
+          "cg_peak_anon_mib": 50.59,
+          "cg_peak_file_mib": 226.07,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 99,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.901355 seconds\n",
+          "html": {
+            "sha256": "8486f8695f49d297de75ccf3afadfc371945b66e80d244311092fb8b72cafba6",
+            "files": 1751,
+            "bytes": 219080991
+          }
+        },
+        {
+          "label": "r3-eager-nav-faithful-r5",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/faithful",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.948,
+          "log": "/root/out/r3/r3-eager-nav-faithful-r5.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 32024104,
+            "Cached": 8466424,
+            "Dirty": 2736,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31983860,
+            "Cached": 8697920,
+            "Dirty": 234220,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-eager-nav-faithful-r5-84f44a6d",
+          "user_s": 38.24,
+          "system_s": 0.46,
+          "max_rss_kib": 60236,
+          "minor_faults": 22123,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 462984,
+          "voluntary_ctx": 403,
+          "involuntary_ctx": 1708,
+          "swaps": 0,
+          "cg_peak_current_mib": 291.98,
+          "cg_peak_anon_mib": 51.13,
+          "cg_peak_file_mib": 226.07,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 99,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.906538 seconds\n",
+          "html": {
+            "sha256": "8486f8695f49d297de75ccf3afadfc371945b66e80d244311092fb8b72cafba6",
+            "files": 1751,
+            "bytes": 219080991
+          }
+        }
+      ],
+      "html": {
+        "sha256": "8486f8695f49d297de75ccf3afadfc371945b66e80d244311092fb8b72cafba6",
+        "files": 1751,
+        "bytes": 219080991
+      },
+      "template": {
+        "bytes": 6515,
+        "lines": 79,
+        "has_nav_inject": true,
+        "has_nav_loop": true,
+        "has_nav_url": false
+      }
+    },
+    "agent": {
+      "runs": [
+        {
+          "label": "r3-eager-nav-agent-r1",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/agent",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.8974,
+          "log": "/root/out/r3/r3-eager-nav-agent-r1.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31991772,
+            "Cached": 8469588,
+            "Dirty": 2632,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31976472,
+            "Cached": 8688592,
+            "Dirty": 221780,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-eager-nav-agent-r1-f5f4ed8c",
+          "user_s": 37.97,
+          "system_s": 0.54,
+          "max_rss_kib": 58716,
+          "minor_faults": 20427,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 438416,
+          "voluntary_ctx": 396,
+          "involuntary_ctx": 1677,
+          "swaps": 0,
+          "cg_peak_current_mib": 277.48,
+          "cg_peak_anon_mib": 49.67,
+          "cg_peak_file_mib": 214.07,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 98,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.88086 seconds\n",
+          "html": {
+            "sha256": "ac38ad3868eefaf526c108bc7bef19f300179a7976b09a9fb886d51f03c6cd0a",
+            "files": 1751,
+            "bytes": 206368802
+          }
+        },
+        {
+          "label": "r3-eager-nav-agent-r2",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/agent",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.8968,
+          "log": "/root/out/r3/r3-eager-nav-agent-r2.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31985012,
+            "Cached": 8469600,
+            "Dirty": 2656,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31983916,
+            "Cached": 8688808,
+            "Dirty": 219208,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-eager-nav-agent-r2-00a2954b",
+          "user_s": 38.03,
+          "system_s": 0.45,
+          "max_rss_kib": 58040,
+          "minor_faults": 21327,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 438416,
+          "voluntary_ctx": 367,
+          "involuntary_ctx": 1711,
+          "swaps": 0,
+          "cg_peak_current_mib": 276.84,
+          "cg_peak_anon_mib": 48.89,
+          "cg_peak_file_mib": 214.07,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 98,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.87654 seconds\n",
+          "html": {
+            "sha256": "ac38ad3868eefaf526c108bc7bef19f300179a7976b09a9fb886d51f03c6cd0a",
+            "files": 1751,
+            "bytes": 206368802
+          }
+        },
+        {
+          "label": "r3-eager-nav-agent-r3",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/agent",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.8988,
+          "log": "/root/out/r3/r3-eager-nav-agent-r3.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31978960,
+            "Cached": 8469612,
+            "Dirty": 2464,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31982436,
+            "Cached": 8688748,
+            "Dirty": 221820,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-eager-nav-agent-r3-6755274f",
+          "user_s": 38.04,
+          "system_s": 0.48,
+          "max_rss_kib": 59396,
+          "minor_faults": 20673,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 438416,
+          "voluntary_ctx": 395,
+          "involuntary_ctx": 1651,
+          "swaps": 0,
+          "cg_peak_current_mib": 278.34,
+          "cg_peak_anon_mib": 50.3,
+          "cg_peak_file_mib": 214.07,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 98,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.880733 seconds\n",
+          "html": {
+            "sha256": "ac38ad3868eefaf526c108bc7bef19f300179a7976b09a9fb886d51f03c6cd0a",
+            "files": 1751,
+            "bytes": 206368802
+          }
+        },
+        {
+          "label": "r3-eager-nav-agent-r4",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/agent",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.8964,
+          "log": "/root/out/r3/r3-eager-nav-agent-r4.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31991992,
+            "Cached": 8469624,
+            "Dirty": 2696,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31991308,
+            "Cached": 8688616,
+            "Dirty": 221744,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-eager-nav-agent-r4-81aa243e",
+          "user_s": 38.0,
+          "system_s": 0.5,
+          "max_rss_kib": 60536,
+          "minor_faults": 20941,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 438416,
+          "voluntary_ctx": 398,
+          "involuntary_ctx": 1639,
+          "swaps": 0,
+          "cg_peak_current_mib": 279.04,
+          "cg_peak_anon_mib": 51.06,
+          "cg_peak_file_mib": 214.07,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 98,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.875124 seconds\n",
+          "html": {
+            "sha256": "ac38ad3868eefaf526c108bc7bef19f300179a7976b09a9fb886d51f03c6cd0a",
+            "files": 1751,
+            "bytes": 206368802
+          }
+        },
+        {
+          "label": "r3-eager-nav-agent-r5",
+          "cmd": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/root/projects/agent",
+          "env": [
+            "HF_SRC_ROOT=/root/src",
+            "HF_ENV_ROOT=/root/env",
+            "NIFT_SKIP_PREPARE=1"
+          ],
+          "rc": 0,
+          "wall_s": 4.8957,
+          "log": "/root/out/r3/r3-eager-nav-agent-r5.log",
+          "meminfo_before": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31999588,
+            "Cached": 8469640,
+            "Dirty": 2676,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "meminfo_after": {
+            "MemTotal": 32865080,
+            "MemAvailable": 31978900,
+            "Cached": 8688552,
+            "Dirty": 221560,
+            "Writeback": 0,
+            "SwapTotal": 507900,
+            "SwapFree": 507900
+          },
+          "cgroup": "/sys/fs/cgroup/nhm-v424-r3-eager-nav-agent-r5-9f0365a4",
+          "user_s": 38.02,
+          "system_s": 0.48,
+          "max_rss_kib": 58452,
+          "minor_faults": 20279,
+          "major_faults": 0,
+          "fs_inputs": 0,
+          "fs_outputs": 438416,
+          "voluntary_ctx": 430,
+          "involuntary_ctx": 1708,
+          "swaps": 0,
+          "cg_peak_current_mib": 276.86,
+          "cg_peak_anon_mib": 49.1,
+          "cg_peak_file_mib": 214.07,
+          "cg_peak_swap_mib": 0.0,
+          "cg_samples": 98,
+          "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.880595 seconds\n",
+          "html": {
+            "sha256": "ac38ad3868eefaf526c108bc7bef19f300179a7976b09a9fb886d51f03c6cd0a",
+            "files": 1751,
+            "bytes": 206368802
+          }
+        }
+      ],
+      "html": {
+        "sha256": "ac38ad3868eefaf526c108bc7bef19f300179a7976b09a9fb886d51f03c6cd0a",
+        "files": 1751,
+        "bytes": 206368802
+      },
+      "template": {
+        "bytes": 5549,
+        "lines": 66,
+        "has_nav_inject": true,
+        "has_nav_loop": true,
+        "has_nav_url": false
+      }
+    }
+  },
+  "template_engine": {
+    "faithful": {
+      "pairs": [
+        {
+          "pair": 1,
+          "legacy": {
+            "label": "r3-engine-legacy-faithful-r1",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/faithful",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1"
+            ],
+            "rc": 0,
+            "wall_s": 0.5073,
+            "log": "/root/out/r3/r3-engine-legacy-faithful-r1.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31975084,
+              "Cached": 8466820,
+              "Dirty": 127944,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31968880,
+              "Cached": 8594896,
+              "Dirty": 257788,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-legacy-faithfu-0c26b6a8",
+            "user_s": 3.05,
+            "system_s": 0.33,
+            "max_rss_kib": 40688,
+            "minor_faults": 14954,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 256144,
+            "voluntary_ctx": 414,
+            "involuntary_ctx": 162,
+            "swaps": 0,
+            "cg_peak_current_mib": 162.39,
+            "cg_peak_anon_mib": 28.89,
+            "cg_peak_file_mib": 125.07,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 11,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.470259 seconds\n",
+            "html": {
+              "sha256": "57f35b8c6a228c44ef5155963fb7a853a9a64c824a3ac9c45b1c46fff9e7cf0e",
+              "files": 1751,
+              "bytes": 113136076
+            }
+          },
+          "vm": {
+            "label": "r3-engine-vm-faithful-r1",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/faithful",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1",
+              "NIFT_VM_TEMPLATES=1",
+              "NIFT_TEMPLATE_STATS=/root/out/r3/vm-stats-faithful-r1.jsonl"
+            ],
+            "rc": 0,
+            "wall_s": 0.3549,
+            "log": "/root/out/r3/r3-engine-vm-faithful-r1.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31975036,
+              "Cached": 8466832,
+              "Dirty": 129744,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31978244,
+              "Cached": 8595304,
+              "Dirty": 258216,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-vm-faithful-r1-61a44b4c",
+            "user_s": 1.77,
+            "system_s": 0.33,
+            "max_rss_kib": 39684,
+            "minor_faults": 10609,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 256936,
+            "voluntary_ctx": 674,
+            "involuntary_ctx": 85,
+            "swaps": 0,
+            "cg_peak_current_mib": 156.09,
+            "cg_peak_anon_mib": 21.99,
+            "cg_peak_file_mib": 125.46,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 8,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.305414 seconds\n",
+            "html": {
+              "sha256": "57f35b8c6a228c44ef5155963fb7a853a9a64c824a3ac9c45b1c46fff9e7cf0e",
+              "files": 1751,
+              "bytes": 113136076
+            }
+          },
+          "equal": true,
+          "vm_stats_records": 1751,
+          "vm_fallbacks": 0,
+          "vm_errors": 0
+        },
+        {
+          "pair": 2,
+          "legacy": {
+            "label": "r3-engine-legacy-faithful-r2",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/faithful",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1"
+            ],
+            "rc": 0,
+            "wall_s": 0.5062,
+            "log": "/root/out/r3/r3-engine-legacy-faithful-r2.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31992192,
+              "Cached": 8467240,
+              "Dirty": 129916,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31963128,
+              "Cached": 8595056,
+              "Dirty": 257728,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-legacy-faithfu-a2ff0872",
+            "user_s": 3.02,
+            "system_s": 0.37,
+            "max_rss_kib": 36092,
+            "minor_faults": 14991,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 256144,
+            "voluntary_ctx": 432,
+            "involuntary_ctx": 166,
+            "swaps": 0,
+            "cg_peak_current_mib": 151.21,
+            "cg_peak_anon_mib": 25.41,
+            "cg_peak_file_mib": 125.07,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 11,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.483787 seconds\n",
+            "html": {
+              "sha256": "57f35b8c6a228c44ef5155963fb7a853a9a64c824a3ac9c45b1c46fff9e7cf0e",
+              "files": 1751,
+              "bytes": 113136076
+            }
+          },
+          "vm": {
+            "label": "r3-engine-vm-faithful-r2",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/faithful",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1",
+              "NIFT_VM_TEMPLATES=1",
+              "NIFT_TEMPLATE_STATS=/root/out/r3/vm-stats-faithful-r2.jsonl"
+            ],
+            "rc": 0,
+            "wall_s": 0.3549,
+            "log": "/root/out/r3/r3-engine-vm-faithful-r2.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31976280,
+              "Cached": 8467252,
+              "Dirty": 129928,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31974248,
+              "Cached": 8595724,
+              "Dirty": 258396,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-vm-faithful-r2-cf20b403",
+            "user_s": 1.72,
+            "system_s": 0.38,
+            "max_rss_kib": 39936,
+            "minor_faults": 10566,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 256936,
+            "voluntary_ctx": 674,
+            "involuntary_ctx": 96,
+            "swaps": 0,
+            "cg_peak_current_mib": 148.63,
+            "cg_peak_anon_mib": 27.98,
+            "cg_peak_file_mib": 125.46,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 8,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.318396 seconds\n",
+            "html": {
+              "sha256": "57f35b8c6a228c44ef5155963fb7a853a9a64c824a3ac9c45b1c46fff9e7cf0e",
+              "files": 1751,
+              "bytes": 113136076
+            }
+          },
+          "equal": true,
+          "vm_stats_records": 1751,
+          "vm_fallbacks": 0,
+          "vm_errors": 0
+        },
+        {
+          "pair": 3,
+          "legacy": {
+            "label": "r3-engine-legacy-faithful-r3",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/faithful",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1"
+            ],
+            "rc": 0,
+            "wall_s": 0.5056,
+            "log": "/root/out/r3/r3-engine-legacy-faithful-r3.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31979384,
+              "Cached": 8467660,
+              "Dirty": 130336,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31960416,
+              "Cached": 8595468,
+              "Dirty": 258140,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-legacy-faithfu-d86ad8b8",
+            "user_s": 3.02,
+            "system_s": 0.37,
+            "max_rss_kib": 36288,
+            "minor_faults": 14426,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 256144,
+            "voluntary_ctx": 405,
+            "involuntary_ctx": 180,
+            "swaps": 0,
+            "cg_peak_current_mib": 151.89,
+            "cg_peak_anon_mib": 25.26,
+            "cg_peak_file_mib": 125.07,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 11,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.483418 seconds\n",
+            "html": {
+              "sha256": "57f35b8c6a228c44ef5155963fb7a853a9a64c824a3ac9c45b1c46fff9e7cf0e",
+              "files": 1751,
+              "bytes": 113136076
+            }
+          },
+          "vm": {
+            "label": "r3-engine-vm-faithful-r3",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/faithful",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1",
+              "NIFT_VM_TEMPLATES=1",
+              "NIFT_TEMPLATE_STATS=/root/out/r3/vm-stats-faithful-r3.jsonl"
+            ],
+            "rc": 0,
+            "wall_s": 0.3554,
+            "log": "/root/out/r3/r3-engine-vm-faithful-r3.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31976776,
+              "Cached": 8467672,
+              "Dirty": 130348,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31970008,
+              "Cached": 8596144,
+              "Dirty": 258816,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-vm-faithful-r3-4c34a72d",
+            "user_s": 1.73,
+            "system_s": 0.37,
+            "max_rss_kib": 38620,
+            "minor_faults": 10162,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 256936,
+            "voluntary_ctx": 592,
+            "involuntary_ctx": 94,
+            "swaps": 0,
+            "cg_peak_current_mib": 152.2,
+            "cg_peak_anon_mib": 19.95,
+            "cg_peak_file_mib": 125.46,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 8,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.310555 seconds\n",
+            "html": {
+              "sha256": "57f35b8c6a228c44ef5155963fb7a853a9a64c824a3ac9c45b1c46fff9e7cf0e",
+              "files": 1751,
+              "bytes": 113136076
+            }
+          },
+          "equal": true,
+          "vm_stats_records": 1751,
+          "vm_fallbacks": 0,
+          "vm_errors": 0
+        },
+        {
+          "pair": 4,
+          "legacy": {
+            "label": "r3-engine-legacy-faithful-r4",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/faithful",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1"
+            ],
+            "rc": 0,
+            "wall_s": 0.5055,
+            "log": "/root/out/r3/r3-engine-legacy-faithful-r4.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31983224,
+              "Cached": 8468080,
+              "Dirty": 5512,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31955896,
+              "Cached": 8596156,
+              "Dirty": 129632,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-legacy-faithfu-630ad698",
+            "user_s": 3.03,
+            "system_s": 0.37,
+            "max_rss_kib": 36540,
+            "minor_faults": 15393,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 256144,
+            "voluntary_ctx": 415,
+            "involuntary_ctx": 176,
+            "swaps": 0,
+            "cg_peak_current_mib": 155.66,
+            "cg_peak_anon_mib": 25.58,
+            "cg_peak_file_mib": 125.07,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 11,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.474482 seconds\n",
+            "html": {
+              "sha256": "57f35b8c6a228c44ef5155963fb7a853a9a64c824a3ac9c45b1c46fff9e7cf0e",
+              "files": 1751,
+              "bytes": 113136076
+            }
+          },
+          "vm": {
+            "label": "r3-engine-vm-faithful-r4",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/faithful",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1",
+              "NIFT_VM_TEMPLATES=1",
+              "NIFT_TEMPLATE_STATS=/root/out/r3/vm-stats-faithful-r4.jsonl"
+            ],
+            "rc": 0,
+            "wall_s": 0.3558,
+            "log": "/root/out/r3/r3-engine-vm-faithful-r4.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31967504,
+              "Cached": 8468092,
+              "Dirty": 1564,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31955292,
+              "Cached": 8596564,
+              "Dirty": 131760,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-vm-faithful-r4-d8bdc9ff",
+            "user_s": 1.75,
+            "system_s": 0.35,
+            "max_rss_kib": 39488,
+            "minor_faults": 10538,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 256936,
+            "voluntary_ctx": 596,
+            "involuntary_ctx": 112,
+            "swaps": 0,
+            "cg_peak_current_mib": 151.16,
+            "cg_peak_anon_mib": 29.03,
+            "cg_peak_file_mib": 125.46,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 8,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.314578 seconds\n",
+            "html": {
+              "sha256": "57f35b8c6a228c44ef5155963fb7a853a9a64c824a3ac9c45b1c46fff9e7cf0e",
+              "files": 1751,
+              "bytes": 113136076
+            }
+          },
+          "equal": true,
+          "vm_stats_records": 1751,
+          "vm_fallbacks": 0,
+          "vm_errors": 0
+        },
+        {
+          "pair": 5,
+          "legacy": {
+            "label": "r3-engine-legacy-faithful-r5",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/faithful",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1"
+            ],
+            "rc": 0,
+            "wall_s": 0.5075,
+            "log": "/root/out/r3/r3-engine-legacy-faithful-r5.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31969328,
+              "Cached": 8468500,
+              "Dirty": 3736,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31967216,
+              "Cached": 8596364,
+              "Dirty": 131204,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-legacy-faithfu-3106b101",
+            "user_s": 3.03,
+            "system_s": 0.36,
+            "max_rss_kib": 36392,
+            "minor_faults": 15017,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 256144,
+            "voluntary_ctx": 397,
+            "involuntary_ctx": 177,
+            "swaps": 0,
+            "cg_peak_current_mib": 152.16,
+            "cg_peak_anon_mib": 24.96,
+            "cg_peak_file_mib": 125.07,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 11,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.485172 seconds\n",
+            "html": {
+              "sha256": "57f35b8c6a228c44ef5155963fb7a853a9a64c824a3ac9c45b1c46fff9e7cf0e",
+              "files": 1751,
+              "bytes": 113136076
+            }
+          },
+          "vm": {
+            "label": "r3-engine-vm-faithful-r5",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/faithful",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1",
+              "NIFT_VM_TEMPLATES=1",
+              "NIFT_TEMPLATE_STATS=/root/out/r3/vm-stats-faithful-r5.jsonl"
+            ],
+            "rc": 0,
+            "wall_s": 0.3565,
+            "log": "/root/out/r3/r3-engine-vm-faithful-r5.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31969340,
+              "Cached": 8468512,
+              "Dirty": 3348,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31976408,
+              "Cached": 8596984,
+              "Dirty": 131848,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-vm-faithful-r5-c4e64275",
+            "user_s": 1.76,
+            "system_s": 0.35,
+            "max_rss_kib": 39508,
+            "minor_faults": 10478,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 256936,
+            "voluntary_ctx": 759,
+            "involuntary_ctx": 98,
+            "swaps": 0,
+            "cg_peak_current_mib": 152.97,
+            "cg_peak_anon_mib": 20.72,
+            "cg_peak_file_mib": 125.46,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 8,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.31201 seconds\n",
+            "html": {
+              "sha256": "57f35b8c6a228c44ef5155963fb7a853a9a64c824a3ac9c45b1c46fff9e7cf0e",
+              "files": 1751,
+              "bytes": 113136076
+            }
+          },
+          "equal": true,
+          "vm_stats_records": 1751,
+          "vm_fallbacks": 0,
+          "vm_errors": 0
+        }
+      ],
+      "all_equal": true
+    },
+    "agent": {
+      "pairs": [
+        {
+          "pair": 1,
+          "legacy": {
+            "label": "r3-engine-legacy-agent-r1",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/agent",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1"
+            ],
+            "rc": 0,
+            "wall_s": 0.5072,
+            "log": "/root/out/r3/r3-engine-legacy-agent-r1.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 32006584,
+              "Cached": 8471784,
+              "Dirty": 131832,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31986512,
+              "Cached": 8597016,
+              "Dirty": 259016,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-legacy-agent-r-efe06831",
+            "user_s": 2.95,
+            "system_s": 0.35,
+            "max_rss_kib": 37748,
+            "minor_faults": 14155,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 250456,
+            "voluntary_ctx": 398,
+            "involuntary_ctx": 165,
+            "swaps": 0,
+            "cg_peak_current_mib": 158.3,
+            "cg_peak_anon_mib": 26.15,
+            "cg_peak_file_mib": 122.3,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 11,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.457932 seconds\n",
+            "html": {
+              "sha256": "9d4eb4d2eaa4e3ebf3b03a35093fe91eba948946cd3fa0e1832360f0fc0adae7",
+              "files": 1751,
+              "bytes": 110358896
+            }
+          },
+          "vm": {
+            "label": "r3-engine-vm-agent-r1",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/agent",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1",
+              "NIFT_VM_TEMPLATES=1",
+              "NIFT_TEMPLATE_STATS=/root/out/r3/vm-stats-agent-r1.jsonl"
+            ],
+            "rc": 0,
+            "wall_s": 0.3562,
+            "log": "/root/out/r3/r3-engine-vm-agent-r1.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31999072,
+              "Cached": 8471796,
+              "Dirty": 133792,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31982012,
+              "Cached": 8597424,
+              "Dirty": 259452,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-vm-agent-r1-85ab666a",
+            "user_s": 1.71,
+            "system_s": 0.37,
+            "max_rss_kib": 39084,
+            "minor_faults": 10466,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 251248,
+            "voluntary_ctx": 700,
+            "involuntary_ctx": 110,
+            "swaps": 0,
+            "cg_peak_current_mib": 150.55,
+            "cg_peak_anon_mib": 20.53,
+            "cg_peak_file_mib": 122.68,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 8,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.308401 seconds\n",
+            "html": {
+              "sha256": "9d4eb4d2eaa4e3ebf3b03a35093fe91eba948946cd3fa0e1832360f0fc0adae7",
+              "files": 1751,
+              "bytes": 110358896
+            }
+          },
+          "equal": true,
+          "vm_stats_records": 1751,
+          "vm_fallbacks": 0,
+          "vm_errors": 0
+        },
+        {
+          "pair": 2,
+          "legacy": {
+            "label": "r3-engine-legacy-agent-r2",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/agent",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1"
+            ],
+            "rc": 0,
+            "wall_s": 0.5061,
+            "log": "/root/out/r3/r3-engine-legacy-agent-r2.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31996360,
+              "Cached": 8472208,
+              "Dirty": 134272,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31972360,
+              "Cached": 8597440,
+              "Dirty": 259104,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-legacy-agent-r-2f7ecc79",
+            "user_s": 2.95,
+            "system_s": 0.35,
+            "max_rss_kib": 40932,
+            "minor_faults": 14909,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 250456,
+            "voluntary_ctx": 404,
+            "involuntary_ctx": 171,
+            "swaps": 0,
+            "cg_peak_current_mib": 160.21,
+            "cg_peak_anon_mib": 28.48,
+            "cg_peak_file_mib": 122.3,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 11,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.461521 seconds\n",
+            "html": {
+              "sha256": "9d4eb4d2eaa4e3ebf3b03a35093fe91eba948946cd3fa0e1832360f0fc0adae7",
+              "files": 1751,
+              "bytes": 110358896
+            }
+          },
+          "vm": {
+            "label": "r3-engine-vm-agent-r2",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/agent",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1",
+              "NIFT_VM_TEMPLATES=1",
+              "NIFT_TEMPLATE_STATS=/root/out/r3/vm-stats-agent-r2.jsonl"
+            ],
+            "rc": 0,
+            "wall_s": 0.3539,
+            "log": "/root/out/r3/r3-engine-vm-agent-r2.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31981372,
+              "Cached": 8472220,
+              "Dirty": 133604,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31966176,
+              "Cached": 8597848,
+              "Dirty": 259224,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-vm-agent-r2-c16d2168",
+            "user_s": 1.74,
+            "system_s": 0.35,
+            "max_rss_kib": 39692,
+            "minor_faults": 10620,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 251248,
+            "voluntary_ctx": 804,
+            "involuntary_ctx": 95,
+            "swaps": 0,
+            "cg_peak_current_mib": 151.1,
+            "cg_peak_anon_mib": 28.21,
+            "cg_peak_file_mib": 122.68,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 8,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.308045 seconds\n",
+            "html": {
+              "sha256": "9d4eb4d2eaa4e3ebf3b03a35093fe91eba948946cd3fa0e1832360f0fc0adae7",
+              "files": 1751,
+              "bytes": 110358896
+            }
+          },
+          "equal": true,
+          "vm_stats_records": 1751,
+          "vm_fallbacks": 0,
+          "vm_errors": 0
+        },
+        {
+          "pair": 3,
+          "legacy": {
+            "label": "r3-engine-legacy-agent-r3",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/agent",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1"
+            ],
+            "rc": 0,
+            "wall_s": 0.5055,
+            "log": "/root/out/r3/r3-engine-legacy-agent-r3.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31980852,
+              "Cached": 8472628,
+              "Dirty": 133824,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31982344,
+              "Cached": 8597860,
+              "Dirty": 258856,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-legacy-agent-r-80ff8bf3",
+            "user_s": 2.95,
+            "system_s": 0.34,
+            "max_rss_kib": 33772,
+            "minor_faults": 13017,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 250456,
+            "voluntary_ctx": 431,
+            "involuntary_ctx": 165,
+            "swaps": 0,
+            "cg_peak_current_mib": 153.9,
+            "cg_peak_anon_mib": 22.25,
+            "cg_peak_file_mib": 122.3,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 11,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.459962 seconds\n",
+            "html": {
+              "sha256": "9d4eb4d2eaa4e3ebf3b03a35093fe91eba948946cd3fa0e1832360f0fc0adae7",
+              "files": 1751,
+              "bytes": 110358896
+            }
+          },
+          "vm": {
+            "label": "r3-engine-vm-agent-r3",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/agent",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1",
+              "NIFT_VM_TEMPLATES=1",
+              "NIFT_TEMPLATE_STATS=/root/out/r3/vm-stats-agent-r3.jsonl"
+            ],
+            "rc": 0,
+            "wall_s": 0.3556,
+            "log": "/root/out/r3/r3-engine-vm-agent-r3.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31990652,
+              "Cached": 8472640,
+              "Dirty": 133632,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31980192,
+              "Cached": 8598268,
+              "Dirty": 259256,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-vm-agent-r3-73065a78",
+            "user_s": 1.73,
+            "system_s": 0.34,
+            "max_rss_kib": 39372,
+            "minor_faults": 10579,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 251248,
+            "voluntary_ctx": 620,
+            "involuntary_ctx": 100,
+            "swaps": 0,
+            "cg_peak_current_mib": 152.01,
+            "cg_peak_anon_mib": 21.05,
+            "cg_peak_file_mib": 122.68,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 8,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.307618 seconds\n",
+            "html": {
+              "sha256": "9d4eb4d2eaa4e3ebf3b03a35093fe91eba948946cd3fa0e1832360f0fc0adae7",
+              "files": 1751,
+              "bytes": 110358896
+            }
+          },
+          "equal": true,
+          "vm_stats_records": 1751,
+          "vm_fallbacks": 0,
+          "vm_errors": 0
+        },
+        {
+          "pair": 4,
+          "legacy": {
+            "label": "r3-engine-legacy-agent-r4",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/agent",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1"
+            ],
+            "rc": 0,
+            "wall_s": 0.5055,
+            "log": "/root/out/r3/r3-engine-legacy-agent-r4.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31981964,
+              "Cached": 8473048,
+              "Dirty": 134040,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31972796,
+              "Cached": 8598176,
+              "Dirty": 130696,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-legacy-agent-r-dbc39f78",
+            "user_s": 2.95,
+            "system_s": 0.36,
+            "max_rss_kib": 36672,
+            "minor_faults": 13095,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 250456,
+            "voluntary_ctx": 439,
+            "involuntary_ctx": 194,
+            "swaps": 0,
+            "cg_peak_current_mib": 151.1,
+            "cg_peak_anon_mib": 25.77,
+            "cg_peak_file_mib": 122.3,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 11,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.481645 seconds\n",
+            "html": {
+              "sha256": "9d4eb4d2eaa4e3ebf3b03a35093fe91eba948946cd3fa0e1832360f0fc0adae7",
+              "files": 1751,
+              "bytes": 110358896
+            }
+          },
+          "vm": {
+            "label": "r3-engine-vm-agent-r4",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/agent",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1",
+              "NIFT_VM_TEMPLATES=1",
+              "NIFT_TEMPLATE_STATS=/root/out/r3/vm-stats-agent-r4.jsonl"
+            ],
+            "rc": 0,
+            "wall_s": 0.3538,
+            "log": "/root/out/r3/r3-engine-vm-agent-r4.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31977668,
+              "Cached": 8473060,
+              "Dirty": 5576,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31975248,
+              "Cached": 8598688,
+              "Dirty": 131176,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-vm-agent-r4-e046a31d",
+            "user_s": 1.74,
+            "system_s": 0.34,
+            "max_rss_kib": 40904,
+            "minor_faults": 10728,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 251248,
+            "voluntary_ctx": 684,
+            "involuntary_ctx": 98,
+            "swaps": 0,
+            "cg_peak_current_mib": 145.36,
+            "cg_peak_anon_mib": 27.64,
+            "cg_peak_file_mib": 122.68,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 8,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.320205 seconds\n",
+            "html": {
+              "sha256": "9d4eb4d2eaa4e3ebf3b03a35093fe91eba948946cd3fa0e1832360f0fc0adae7",
+              "files": 1751,
+              "bytes": 110358896
+            }
+          },
+          "equal": true,
+          "vm_stats_records": 1751,
+          "vm_fallbacks": 0,
+          "vm_errors": 0
+        },
+        {
+          "pair": 5,
+          "legacy": {
+            "label": "r3-engine-legacy-agent-r5",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/agent",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1"
+            ],
+            "rc": 0,
+            "wall_s": 0.5052,
+            "log": "/root/out/r3/r3-engine-legacy-agent-r5.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31988800,
+              "Cached": 8473468,
+              "Dirty": 5964,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31967380,
+              "Cached": 8598700,
+              "Dirty": 130788,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-legacy-agent-r-84c05c5d",
+            "user_s": 2.94,
+            "system_s": 0.35,
+            "max_rss_kib": 36368,
+            "minor_faults": 14857,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 250456,
+            "voluntary_ctx": 402,
+            "involuntary_ctx": 163,
+            "swaps": 0,
+            "cg_peak_current_mib": 152.79,
+            "cg_peak_anon_mib": 24.77,
+            "cg_peak_file_mib": 122.3,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 11,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.47125 seconds\n",
+            "html": {
+              "sha256": "9d4eb4d2eaa4e3ebf3b03a35093fe91eba948946cd3fa0e1832360f0fc0adae7",
+              "files": 1751,
+              "bytes": 110358896
+            }
+          },
+          "vm": {
+            "label": "r3-engine-vm-agent-r5",
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "cwd": "/root/projects/agent",
+            "env": [
+              "HF_SRC_ROOT=/root/src",
+              "HF_ENV_ROOT=/root/env",
+              "NIFT_SKIP_PREPARE=1",
+              "NIFT_VM_TEMPLATES=1",
+              "NIFT_TEMPLATE_STATS=/root/out/r3/vm-stats-agent-r5.jsonl"
+            ],
+            "rc": 0,
+            "wall_s": 0.3539,
+            "log": "/root/out/r3/r3-engine-vm-agent-r5.log",
+            "meminfo_before": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31982732,
+              "Cached": 8473480,
+              "Dirty": 5564,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "meminfo_after": {
+              "MemTotal": 32865080,
+              "MemAvailable": 31960912,
+              "Cached": 8599108,
+              "Dirty": 131188,
+              "Writeback": 0,
+              "SwapTotal": 507900,
+              "SwapFree": 507900
+            },
+            "cgroup": "/sys/fs/cgroup/nhm-v424-r3-engine-vm-agent-r5-ebb7ce15",
+            "user_s": 1.73,
+            "system_s": 0.35,
+            "max_rss_kib": 38620,
+            "minor_faults": 10414,
+            "major_faults": 0,
+            "fs_inputs": 0,
+            "fs_outputs": 251248,
+            "voluntary_ctx": 705,
+            "involuntary_ctx": 88,
+            "swaps": 0,
+            "cg_peak_current_mib": 148.29,
+            "cg_peak_anon_mib": 27.79,
+            "cg_peak_file_mib": 122.68,
+            "cg_peak_swap_mib": 0.0,
+            "cg_samples": 8,
+            "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 0.313488 seconds\n",
+            "html": {
+              "sha256": "9d4eb4d2eaa4e3ebf3b03a35093fe91eba948946cd3fa0e1832360f0fc0adae7",
+              "files": 1751,
+              "bytes": 110358896
+            }
+          },
+          "equal": true,
+          "vm_stats_records": 1751,
+          "vm_fallbacks": 0,
+          "vm_errors": 0
+        }
+      ],
+      "all_equal": true
+    }
+  },
+  "sizes": {
+    "faithful": {
+      "contexts": {
+        "route_dir": "/root/projects/faithful/generated/data/routes",
+        "route_files": 1751,
+        "route_total_bytes": 112186918,
+        "route_avg_bytes": 64070.2,
+        "route_median_bytes": 35693,
+        "route_max_bytes": 1993317,
+        "route_min_bytes": 2769,
+        "nav_files": 9,
+        "nav_total_bytes": 445978,
+        "body_files": 1750,
+        "body_total_bytes": 102272564,
+        "public_html": {
+          "sha256": "57f35b8c6a228c44ef5155963fb7a853a9a64c824a3ac9c45b1c46fff9e7cf0e",
+          "files": 1751,
+          "bytes": 113136076
+        }
+      },
+      "template": {
+        "bytes": 6367,
+        "lines": 79,
+        "has_nav_inject": false,
+        "has_nav_loop": false,
+        "has_nav_url": true
+      }
+    }
+  }
+}

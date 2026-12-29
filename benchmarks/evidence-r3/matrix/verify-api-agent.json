@@ -1,0 +1,153 @@
+{
+  "variant": "agent",
+  "groups": {
+    "transformers-en": {
+      "pages": 616,
+      "symbol_count": 7886,
+      "index_symbols": 4317,
+      "api_pages": 616,
+      "checked_symbols": 7886,
+      "params": 54770,
+      "returns": 2810,
+      "raises": 4,
+      "sources": 7847,
+      "anchor_ok": 7886,
+      "anchor_missing": 0,
+      "duplicate_symbol_names": 3569,
+      "manifest_pages": 820
+    },
+    "hub-en": {
+      "pages": 0,
+      "symbol_count": 0,
+      "index_symbols": 0,
+      "api_pages": 0,
+      "checked_symbols": 0,
+      "params": 0,
+      "returns": 0,
+      "raises": 0,
+      "sources": 0,
+      "anchor_ok": 0,
+      "anchor_missing": 0,
+      "manifest_pages": 286
+    },
+    "huggingface_hub-en": {
+      "pages": 23,
+      "symbol_count": 684,
+      "index_symbols": 634,
+      "api_pages": 23,
+      "checked_symbols": 684,
+      "params": 2781,
+      "returns": 218,
+      "raises": 129,
+      "sources": 683,
+      "anchor_ok": 684,
+      "anchor_missing": 0,
+      "duplicate_symbol_names": 50,
+      "manifest_pages": 53
+    },
+    "diffusers-en": {
+      "pages": 303,
+      "symbol_count": 2448,
+      "index_symbols": 1087,
+      "api_pages": 303,
+      "checked_symbols": 2448,
+      "params": 16599,
+      "returns": 641,
+      "raises": 16,
+      "sources": 2443,
+      "anchor_ok": 2448,
+      "anchor_missing": 0,
+      "duplicate_symbol_names": 1361,
+      "manifest_pages": 411
+    },
+    "diffusers-ja": {
+      "pages": 0,
+      "symbol_count": 0,
+      "index_symbols": 0,
+      "api_pages": 0,
+      "checked_symbols": 0,
+      "params": 0,
+      "returns": 0,
+      "raises": 0,
+      "sources": 0,
+      "anchor_ok": 0,
+      "anchor_missing": 0,
+      "manifest_pages": 6
+    },
+    "diffusers-ko": {
+      "pages": 1,
+      "symbol_count": 12,
+      "index_symbols": 6,
+      "api_pages": 1,
+      "checked_symbols": 12,
+      "params": 199,
+      "returns": 6,
+      "raises": 0,
+      "sources": 12,
+      "anchor_ok": 12,
+      "anchor_missing": 0,
+      "duplicate_symbol_names": 6,
+      "manifest_pages": 52
+    },
+    "diffusers-pt": {
+      "pages": 0,
+      "symbol_count": 0,
+      "index_symbols": 0,
+      "api_pages": 0,
+      "checked_symbols": 0,
+      "params": 0,
+      "returns": 0,
+      "raises": 0,
+      "sources": 0,
+      "anchor_ok": 0,
+      "anchor_missing": 0,
+      "manifest_pages": 4
+    },
+    "diffusers-zh": {
+      "pages": 1,
+      "symbol_count": 2,
+      "index_symbols": 2,
+      "api_pages": 1,
+      "checked_symbols": 2,
+      "params": 18,
+      "returns": 0,
+      "raises": 0,
+      "sources": 2,
+      "anchor_ok": 2,
+      "anchor_missing": 0,
+      "manifest_pages": 55
+    },
+    "datasets-en": {
+      "pages": 5,
+      "symbol_count": 478,
+      "index_symbols": 251,
+      "api_pages": 5,
+      "checked_symbols": 478,
+      "params": 1618,
+      "returns": 109,
+      "raises": 7,
+      "sources": 478,
+      "anchor_ok": 478,
+      "anchor_missing": 0,
+      "duplicate_symbol_names": 227,
+      "manifest_pages": 63
+    }
+  },
+  "spot_checks": {
+    "transformers-en": {
+      "AutoTokenizer": true,
+      "BertModel": true
+    },
+    "huggingface_hub-en": {
+      "HfApi": true
+    },
+    "diffusers-en": {
+      "DiffusionPipeline": true
+    },
+    "datasets-en": {
+      "Dataset": true
+    }
+  },
+  "issue_count": 0,
+  "issues": []
+}

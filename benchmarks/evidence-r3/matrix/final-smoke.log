@@ -1,0 +1,4 @@
+patched /root/projects/faithful
+faithful 99.4151 {'sha256': 'ccb290209d1ddcd0499d9b4598d154c1bcacf9b84c63c7eb5d5017b9ed656646', 'files': 4686, 'bytes': 284709068, 'html': 1751} {'issues': ['broken internal links: 81', 'missing fragments: 137'], 'seconds': 119.393}
+patched /root/projects/agent
+agent 99.3979 {'sha256': '7cb18a83673393739e34b23f2297869283c87a30a2f58f6560804c7193f11e5d', 'files': 4686, 'bytes': 281922084, 'html': 1751} {'issues': ['broken internal links: 81', 'missing fragments: 137'], 'seconds': 110.156}

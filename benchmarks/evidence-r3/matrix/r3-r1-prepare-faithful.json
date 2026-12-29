@@ -1,0 +1,55 @@
+{
+  "label": "r3-r1-prepare-faithful",
+  "cmd": [
+    "/root/projects/faithful/.venv/bin/python",
+    "scripts/build.py",
+    "--cold",
+    "--skip-search",
+    "--skip-exports",
+    "--profile"
+  ],
+  "cwd": "/root/projects/faithful-r1",
+  "env": [
+    "HF_SRC_ROOT=/root/src",
+    "HF_ENV_ROOT=/root/env",
+    "NIFT_BIN=/root/bin/nift-4.24.0"
+  ],
+  "rc": 0,
+  "wall_s": 220.45,
+  "log": "/root/out/r3/r3-r1-prepare-faithful.log",
+  "meminfo_before": {
+    "MemTotal": 32865080,
+    "MemAvailable": 31972020,
+    "Cached": 7268420,
+    "Dirty": 196,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865080,
+    "MemAvailable": 31917696,
+    "Cached": 7938044,
+    "Dirty": 399828,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-r3-r1-prepare-faithful-f5ef909c",
+  "user_s": 1349.05,
+  "system_s": 3.69,
+  "max_rss_kib": 375088,
+  "minor_faults": 830750,
+  "major_faults": 2,
+  "fs_inputs": 616,
+  "fs_outputs": 1344464,
+  "voluntary_ctx": 4081,
+  "involuntary_ctx": 26306,
+  "swaps": 0,
+  "cg_peak_current_mib": 825.73,
+  "cg_peak_anon_mib": 533.68,
+  "cg_peak_file_mib": 655.09,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 4368,
+  "stdout_tail": "{\n  \"pipeline\": \"faithful\",\n  \"project\": \"huggingface-docs\",\n  \"nift\": \"4.24.0\",\n  \"clean\": 0.001,\n  \"assets\": {\n    \"seconds\": 0.012,\n    \"copied\": 4,\n    \"bytes\": 245710\n  },\n  \"prepare\": {\n    \"seconds\": 215.258,\n    \"pages_converted\": 1750,\n    \"extraction_seconds\": 34.491,\n    \"conversion_seconds\": 178.003,\n    \"nav_seconds\": 0.262,\n    \"context_seconds\": 2.124,\n    \"total_seconds\": 215.079,\n    \"pages_total\": 1750\n  },\n  \"nift_build_seconds\": 4.924,\n  \"prune\": {\n    \"seconds\": 0.085,\n    \"removed\": 0\n  },\n  \"total_seconds\": 220.28,\n  \"output_files\": 1781,\n  \"output_bytes\": 222670235,\n  \"html_pages\": 1751\n}\n"
+}

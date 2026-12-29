@@ -1,0 +1,13 @@
+{
+  "instance": "hug8r3",
+  "id": 115170912,
+  "label": "nift-hug-v424-hug8r3-12291217",
+  "type": "g8-dedicated-32-8",
+  "region": "us-sea",
+  "created": "2026-12-29T12:17:11.472380+00:00",
+  "deleted": "2026-12-29T14:33:20.367746+00:00",
+  "elapsed_hours": 2.269,
+  "hourly_rate_usd": 0.42,
+  "estimated_cost_usd": 0.95,
+  "note": "Final verification round (includes 3 upstream cold runs, 5 Nift cold runs per architecture, Nift-only legacy/VM paired runs, attribution and Round One control). Estimated at $0.42/h; instance deleted at campaign close."
+}

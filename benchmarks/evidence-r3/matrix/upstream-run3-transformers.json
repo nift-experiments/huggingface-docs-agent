@@ -1,0 +1,56 @@
+{
+  "label": "r3-upstream-run3-transformers",
+  "cmd": [
+    "/root/env/transformers/bin/doc-builder",
+    "build",
+    "transformers",
+    "docs/source/en",
+    "--build_dir",
+    "/root/bench/r3/bench/transformers-run3",
+    "--version",
+    "main",
+    "--html"
+  ],
+  "cwd": ".",
+  "env": [
+    "NODE_OPTIONS=--max-old-space-size=16384"
+  ],
+  "rc": 0,
+  "wall_s": 333.308,
+  "log": "/root/out/r3/upstream-run3-transformers.log",
+  "meminfo_before": {
+    "MemTotal": 32865080,
+    "MemAvailable": 31513228,
+    "Cached": 6616200,
+    "Dirty": 499908,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865080,
+    "MemAvailable": 31428356,
+    "Cached": 6953480,
+    "Dirty": 329984,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-r3-upstream-run3-transfo-fe189fab",
+  "user_s": 416.46,
+  "system_s": 15.69,
+  "max_rss_kib": 10917352,
+  "minor_faults": 5114692,
+  "major_faults": 0,
+  "fs_inputs": 8,
+  "fs_outputs": 3404712,
+  "voluntary_ctx": 461954,
+  "involuntary_ctx": 3561,
+  "swaps": 0,
+  "cg_peak_current_mib": 12519.93,
+  "cg_peak_anon_mib": 11189.27,
+  "cg_peak_file_mib": 1241.29,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 6610,
+  "stdout_tail": "de>training_args</code>, the training checkpoints are pushed to the\n681: Hugging Face Hub. Upon training completion, push the final model to the Hub as well by calling the <a\nBrowserslist: browsers data (caniuse-lite) is 6 months old. Please run:\n  npx update-browserslist-db@latest\n  Why you should do it regularly: https://github.com/browserslist/update-db#readme\nFound 2 warnings while optimizing generated CSS:\n\nIssue #1:\n\u001b[2m\u2502   .container {\u001b[22m\n\u001b[2m\u2502     width: 100%;\u001b[22m\n\u001b[2m\u2502\u001b[22m     @media (width >= (hover: hover)) {\n\u001b[2m\u2506\u001b[22m                     \u001b[33m\u001b[2m^--\u001b[22m Unexpected token ParenthesisBlock\u001b[39m\n\u001b[2m\u2506\u001b[22m\n\u001b[2m\u2502       max-width: (hover: hover);\u001b[22m\n\u001b[2m\u2502     }\u001b[22m\n\nIssue #2:\n\u001b[2m\u2502       max-width: (hover: hover);\u001b[22m\n\u001b[2m\u2502     }\u001b[22m\n\u001b[2m\u2502\u001b[22m     @media (width >= (hover: none)) {\n\u001b[2m\u2506\u001b[22m                     \u001b[33m\u001b[2m^--\u001b[22m Unexpected token ParenthesisBlock\u001b[39m\n\u001b[2m\u2506\u001b[22m\n\u001b[2m\u2502       max-width: (hover: none);\u001b[22m\n\u001b[2m\u2502     }\u001b[22m\n\n1:27:59 PM [vite-plugin-svelte] /tmp/tmpp6zqmbhp/kit/src/routes/tasks/object_detection/+page.svelte:679:8 This element is implicitly closed by the following `<p>`, which can cause an unexpected DOM structure. Add an explicit `</p>` to avoid surprises.\nhttps://svelte.dev/e/element_implicitly_closed\n677:     </tr>\n678:   </tbody>\n679: </table><p>\n                ^\n680: <p>If you have set <code>push_to_hub</code> to <code>True</code> in the <code>training_args</code>, the training checkpoints are pushed to the\n681: Hugging Face Hub. Upon training completion, push the final model to the Hub as well by calling the <a\n\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\nInstalling node dependencies\nBuilding HTML files. This will take a while :-)\n"
+}

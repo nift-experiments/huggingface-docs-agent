@@ -1,0 +1,52 @@
+{
+  "label": "r3-r1-niftonly-agent-r1",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build",
+    "--all"
+  ],
+  "cwd": "/root/projects/agent-r1",
+  "env": [
+    "HF_SRC_ROOT=/root/src",
+    "HF_ENV_ROOT=/root/env",
+    "NIFT_SKIP_PREPARE=1"
+  ],
+  "rc": 0,
+  "wall_s": 4.9474,
+  "log": "/root/out/r3/r3-r1-niftonly-agent-r1.log",
+  "meminfo_before": {
+    "MemTotal": 32865080,
+    "MemAvailable": 31909820,
+    "Cached": 8375252,
+    "Dirty": 167056,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865080,
+    "MemAvailable": 31981068,
+    "Cached": 8594364,
+    "Dirty": 374764,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-r3-r1-niftonly-agent-r1-543ae8ca",
+  "user_s": 38.13,
+  "system_s": 0.5,
+  "max_rss_kib": 57240,
+  "minor_faults": 20166,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 438216,
+  "voluntary_ctx": 364,
+  "involuntary_ctx": 1677,
+  "swaps": 0,
+  "cg_peak_current_mib": 277.2,
+  "cg_peak_anon_mib": 48.27,
+  "cg_peak_file_mib": 213.99,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 99,
+  "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.894403 seconds\n"
+}

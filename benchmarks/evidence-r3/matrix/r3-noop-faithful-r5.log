@@ -1,0 +1,50 @@
+{
+  "pipeline": "faithful",
+  "project": "huggingface-docs",
+  "nift": "4.24.0",
+  "assets": {
+    "seconds": 0.011,
+    "copied": 0,
+    "bytes": 247146
+  },
+  "prepare": {
+    "seconds": 0.175,
+    "pages_converted": 0,
+    "extraction_seconds": 0.0,
+    "conversion_seconds": 0.0,
+    "nav_seconds": 0.0,
+    "context_seconds": 0.0,
+    "total_seconds": 0.0,
+    "pages_total": 1750,
+    "tracked_changed": false
+  },
+  "nift_build_seconds": 0.043,
+  "prune": {
+    "seconds": 0.0,
+    "removed": 0,
+    "skipped": true
+  },
+  "search": {
+    "seconds": 0.035,
+    "counts": {
+      "transformers-en": 820,
+      "hub-en": 286,
+      "huggingface_hub-en": 53,
+      "diffusers-en": 411,
+      "diffusers-ja": 6,
+      "diffusers-ko": 52,
+      "diffusers-pt": 4,
+      "diffusers-zh": 55,
+      "datasets-en": 63
+    },
+    "bytes": 34619302,
+    "gzip_bytes": 6323442,
+    "changed_files": 0,
+    "skipped": true
+  },
+  "exports": {
+    "seconds": 0.079,
+    "skipped": true
+  },
+  "total_seconds": 0.345
+}

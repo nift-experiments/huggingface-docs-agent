@@ -1,0 +1,30 @@
+{
+  "pipeline": "agent",
+  "project": "huggingface-docs-agent",
+  "nift": "4.24.0",
+  "clean": 0.001,
+  "assets": {
+    "seconds": 0.012,
+    "copied": 4,
+    "bytes": 245710
+  },
+  "prepare": {
+    "seconds": 214.391,
+    "pages_converted": 1750,
+    "extraction_seconds": 33.73,
+    "conversion_seconds": 177.701,
+    "nav_seconds": 0.263,
+    "context_seconds": 2.329,
+    "total_seconds": 214.214,
+    "pages_total": 1750
+  },
+  "nift_build_seconds": 4.887,
+  "prune": {
+    "seconds": 0.086,
+    "removed": 0
+  },
+  "total_seconds": 219.377,
+  "output_files": 1781,
+  "output_bytes": 209850480,
+  "html_pages": 1751
+}

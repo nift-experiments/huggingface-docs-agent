@@ -1,0 +1,41 @@
+[mock-deps] mocking imports for: bitsandbytes, gguf, optimum, torch, torchao
+Building docs for diffusers docs/source/pt /root/bench/r3/bench/diffusers-pt-run3/diffusers/main/pt
+Building the MDX files:   0%|          | 0/5 [00:00<?, ?it/s]Building the MDX files: 100%|██████████| 5/5 [00:00<00:00, 590.66it/s]
+Resolving internal links:   0%|          | 0/4 [00:00<?, ?it/s]Resolving internal links:  25%|██▌       | 1/4 [00:00<00:02,  1.05it/s]Resolving internal links: 100%|██████████| 4/4 [00:00<00:00,  4.18it/s]
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+▲ [WARNING] Cannot find base config file "./.svelte-kit/tsconfig.json" [tsconfig.json]
+
+    tsconfig.json:2:12:
+      2 │   "extends": "./.svelte-kit/tsconfig.json",
+        ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Found 2 warnings while optimizing generated CSS:
+
+Issue #1:
+[2m│   .container {[22m
+[2m│     width: 100%;[22m
+[2m│[22m     @media (width >= (hover: hover)) {
+[2m┆[22m                     [33m[2m^--[22m Unexpected token ParenthesisBlock[39m
+[2m┆[22m
+[2m│       max-width: (hover: hover);[22m
+[2m│     }[22m
+
+Issue #2:
+[2m│       max-width: (hover: hover);[22m
+[2m│     }[22m
+[2m│[22m     @media (width >= (hover: none)) {
+[2m┆[22m                     [33m[2m^--[22m Unexpected token ParenthesisBlock[39m
+[2m┆[22m
+[2m│       max-width: (hover: none);[22m
+[2m│     }[22m
+
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+Installing node dependencies
+Building HTML files. This will take a while :-)

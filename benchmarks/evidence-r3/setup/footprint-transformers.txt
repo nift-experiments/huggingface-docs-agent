@@ -1,0 +1,2 @@
+252M	/root/env/transformers
+46M	/root/.cache/uv

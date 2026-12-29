@@ -423,17 +423,270 @@
       "redirected_links": 0
     },
     "upstream_reference": {
-      "collections": {},
-      "routes_upstream": 0,
+      "collections": {
+        "transformers": {
+          "upstream_pages": 820,
+          "nift_pages": 820,
+          "route_coverage_pct": 100.0,
+          "missing": [],
+          "missing_count": 0,
+          "extra": [],
+          "extra_count": 0,
+          "ids_total": 69080,
+          "ids_matched": 68771,
+          "id_coverage_pct": 99.55,
+          "id_missing_samples": [
+            {
+              "page": "/docs/transformers/main/en/model_doc/mixtral",
+              "missing": [
+                "transformers.MistralCommonBackend.encode.*kwargs",
+                "transformers.MistralCommonBackend.prepare_for_model.*kwargs",
+                "transformers.MistralCommonBackend.tokenize.*kwargs"
+              ]
+            },
+            {
+              "page": "/docs/transformers/main/en/model_doc/sapiens2",
+              "missing": [
+                "transformers.Sapiens2ForSemanticSegmentation.forward.labels",
+                "transformers.Sapiens2ForSemanticSegmentation.forward.pixel_values"
+              ]
+            },
+            {
+              "page": "/docs/transformers/main/en/model_doc/fun_asr_nano",
+              "missing": [
+                "transformers.FunAsrNanoProcessor.apply_transcription_request.*kwargs"
+              ]
+            },
+            {
+              "page": "/docs/transformers/main/en/model_doc/visual_bert",
+              "missing": [
+                "transformers.VisualBertForQuestionAnswering.forward.attention_mask",
+                "transformers.VisualBertForQuestionAnswering.forward.image_text_alignment",
+                "transformers.VisualBertForQuestionAnswering.forward.input_ids",
+                "transformers.VisualBertForQuestionAnswering.forward.inputs_embeds",
+                "transformers.VisualBertForQuestionAnswering.forward.labels"
+              ]
+            },
+            {
+              "page": "/docs/transformers/main/en/model_doc/kimi_k25",
+              "missing": [
+                "transformers.Kimi_K25Processor.post_process_image_text_to_text.*kwargs"
+              ]
+            },
+            {
+              "page": "/docs/transformers/main/en/model_doc/cohere",
+              "missing": [
+                "transformers.CohereTokenizer.apply_grounded_generation_template.*tokenizer_kwargs",
+                "transformers.CohereTokenizer.apply_tool_use_template.*tokenizer_kwargs"
+              ]
+            },
+            {
+              "page": "/docs/transformers/main/en/model_doc/vits",
+              "missing": [
+                "transformers.VitsTokenizer.__call__.*kwargs"
+              ]
+            },
+            {
+              "page": "/docs/transformers/main/en/model_doc/tipsv2_dpt",
+              "missing": [
+                "transformers.Tipsv2DptForSemanticSegmentation.forward.labels",
+                "transformers.Tipsv2DptForSemanticSegmentation.forward.pixel_values"
+              ]
+            }
+          ]
+        },
+        "hub": {
+          "upstream_pages": 286,
+          "nift_pages": 286,
+          "route_coverage_pct": 100.0,
+          "missing": [],
+          "missing_count": 0,
+          "extra": [],
+          "extra_count": 0,
+          "ids_total": 2127,
+          "ids_matched": 2124,
+          "id_coverage_pct": 99.86,
+          "id_missing_samples": [
+            {
+              "page": "/docs/hub/main/en/models-widgets-examples",
+              "missing": [
+                "sentence-similarity"
+              ]
+            },
+            {
+              "page": "/docs/hub/main/en/spaces-changelog",
+              "missing": [
+                "2023-07-28---upstream-streamlit-frontend-for-gt1230"
+              ]
+            },
+            {
+              "page": "/docs/hub/main/en/xet/using-xet-storage",
+              "missing": [
+                "uninstall-on-windows"
+              ]
+            }
+          ]
+        },
+        "huggingface_hub": {
+          "upstream_pages": 53,
+          "nift_pages": 53,
+          "route_coverage_pct": 100.0,
+          "missing": [],
+          "missing_count": 0,
+          "extra": [],
+          "extra_count": 0,
+          "ids_total": 4444,
+          "ids_matched": 4441,
+          "id_coverage_pct": 99.93,
+          "id_missing_samples": [
+            {
+              "page": "/docs/huggingface_hub/main/en/package_reference/mcp",
+              "missing": [
+                "huggingface_hub.MCPClient.add_mcp_server.*params"
+              ]
+            },
+            {
+              "page": "/docs/huggingface_hub/main/en/package_reference/dataclasses",
+              "missing": [
+                "huggingface_hub.dataclasses.validated_field.*kwargs"
+              ]
+            },
+            {
+              "page": "/docs/huggingface_hub/main/en/package_reference/hf_api",
+              "missing": [
+                "huggingface_hub.HfApi.run_as_future.*args,"
+              ]
+            }
+          ]
+        },
+        "diffusers": {
+          "upstream_pages": 411,
+          "nift_pages": 411,
+          "route_coverage_pct": 100.0,
+          "missing": [],
+          "missing_count": 0,
+          "extra": [],
+          "extra_count": 0,
+          "ids_total": 18455,
+          "ids_matched": 18440,
+          "id_coverage_pct": 99.92,
+          "id_missing_samples": [
+            {
+              "page": "/docs/diffusers/main/en/api/models/overview",
+              "missing": [
+                "diffusers.ModelMixin.from_pretrained.flashpack_kwargs(`dict[str,"
+              ]
+            },
+            {
+              "page": "/docs/diffusers/main/en/api/modular_diffusers/pipeline",
+              "missing": [
+                "diffusers.ModularPipeline.load_components.*kwargs",
+                "diffusers.ModularPipeline.register_components.*kwargs",
+                "diffusers.ModularPipeline.save_pretrained.*kwargs",
+                "diffusers.ModularPipeline.update_components.*kwargs"
+              ]
+            },
+            {
+              "page": "/docs/diffusers/main/en/api/modular_diffusers/pipeline_blocks",
+              "missing": [
+                "diffusers.ConditionalPipelineBlocks.get_execution_blocks.*kwargs",
+                "diffusers.ConditionalPipelineBlocks.select_block.*kwargs",
+                "diffusers.ModularPipelineBlocks.get_execution_blocks.*kwargs",
+                "diffusers.SequentialPipelineBlocks.get_execution_blocks.*kwargs"
+              ]
+            },
+            {
+              "page": "/docs/diffusers/main/en/api/modular_diffusers/guiders",
+              "missing": [
+                "diffusers.BaseGuidance.new.*kwargs"
+              ]
+            },
+            {
+              "page": "/docs/diffusers/main/en/api/pipelines/bria_3_2",
+              "missing": [
+                "negativeprompt--str-or-liststr--optional-"
+              ]
+            },
+            {
+              "page": "/docs/diffusers/main/en/api/pipelines/flux",
+              "missing": [
+                "inpainting-with-text-only"
+              ]
+            },
+            {
+              "page": "/docs/diffusers/main/en/api/pipelines/hunyuan_video15",
+              "missing": [
+                "memory",
+                "usage"
+              ]
+            },
+            {
+              "page": "/docs/diffusers/main/en/api/pipelines/framepack",
+              "missing": [
+                "image-to-video"
+              ]
+            }
+          ]
+        },
+        "datasets": {
+          "upstream_pages": 63,
+          "nift_pages": 63,
+          "route_coverage_pct": 100.0,
+          "missing": [],
+          "missing_count": 0,
+          "extra": [],
+          "extra_count": 0,
+          "ids_total": 2277,
+          "ids_matched": 2239,
+          "id_coverage_pct": 98.33,
+          "id_missing_samples": [
+            {
+              "page": "/docs/datasets/main/en/nifti_dataset",
+              "missing": [
+                "for-further-reading-we-refer-to-the-nibabel-documentation-and-especially-this-nibabel-tutorial"
+              ]
+            },
+            {
+              "page": "/docs/datasets/main/en/package_reference/main_classes",
+              "missing": [
+                "datasets.Dataset.formatted_as.*format_kwargs",
+                "datasets.Dataset.from_csv.*kwargs",
+                "datasets.Dataset.from_generator.*kwargs",
+                "datasets.Dataset.from_json.*kwargs",
+                "datasets.Dataset.from_parquet.*kwargs"
+              ]
+            },
+            {
+              "page": "/docs/datasets/main/en/package_reference/loading_methods",
+              "missing": [
+                "datasets.get_dataset_config_names.*download_kwargs",
+                "datasets.get_dataset_infos.*config_kwargs",
+                "datasets.get_dataset_split_names.*config_kwargs",
+                "datasets.load_dataset.*config_kwargs",
+                "datasets.load_dataset_builder.*config_kwargs"
+              ]
+            },
+            {
+              "page": "/docs/datasets/main/en/package_reference/builder_classes",
+              "missing": [
+                "datasets.DatasetBuilder.*config_kwargs",
+                "datasets.DatasetBuilder.download_and_prepare.*download_and_prepare_kwargs",
+                "datasets.SplitGenerator.*gen_kwargs"
+              ]
+            }
+          ]
+        }
+      },
+      "routes_upstream": 1633,
       "routes_missing_in_nift": 0,
       "routes_extra_in_nift": 0,
-      "ids_upstream_total": 0,
-      "ids_matched": 0
+      "ids_upstream_total": 96383,
+      "ids_matched": 96015
     }
   },
   "issues": [
     "broken internal links: 81",
     "missing fragments: 137"
   ],
-  "seconds": 107.356
+  "seconds": 110.156
 }

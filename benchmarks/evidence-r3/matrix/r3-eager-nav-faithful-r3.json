@@ -1,0 +1,52 @@
+{
+  "label": "r3-eager-nav-faithful-r3",
+  "cmd": [
+    "/root/bin/nift-4.24.0",
+    "build",
+    "--all"
+  ],
+  "cwd": "/root/projects/faithful",
+  "env": [
+    "HF_SRC_ROOT=/root/src",
+    "HF_ENV_ROOT=/root/env",
+    "NIFT_SKIP_PREPARE=1"
+  ],
+  "rc": 0,
+  "wall_s": 4.947,
+  "log": "/root/out/r3/r3-eager-nav-faithful-r3.log",
+  "meminfo_before": {
+    "MemTotal": 32865080,
+    "MemAvailable": 31972588,
+    "Cached": 8466400,
+    "Dirty": 5752,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "meminfo_after": {
+    "MemTotal": 32865080,
+    "MemAvailable": 31984168,
+    "Cached": 8697896,
+    "Dirty": 231688,
+    "Writeback": 0,
+    "SwapTotal": 507900,
+    "SwapFree": 507900
+  },
+  "cgroup": "/sys/fs/cgroup/nhm-v424-r3-eager-nav-faithful-r3-cbbfc6ed",
+  "user_s": 38.26,
+  "system_s": 0.51,
+  "max_rss_kib": 60416,
+  "minor_faults": 22099,
+  "major_faults": 0,
+  "fs_inputs": 0,
+  "fs_outputs": 462984,
+  "voluntary_ctx": 412,
+  "involuntary_ctx": 1672,
+  "swaps": 0,
+  "cg_peak_current_mib": 292.05,
+  "cg_peak_anon_mib": 51.09,
+  "cg_peak_file_mib": 226.07,
+  "cg_peak_swap_mib": 0.0,
+  "cg_samples": 99,
+  "stdout_tail": "Documentation preparation already completed.\n\ud83d\udce6 1751 files built successfully\ntime taken: 4.909255 seconds\n"
+}
