@@ -1,13 +1,12 @@
 {
-  "instance_id": 115114395,
-  "label": "nift-hug-v424-hug8-12282113",
+  "instance": "hug8r2",
+  "id": 115151961,
   "type": "g8-dedicated-32-8",
   "region": "us-sea",
-  "hourly_usd": 0.42,
-  "created_epoch": 1798492391.427317,
-  "deleted_epoch": 1798524411.8527672,
-  "created_utc": "2026-12-28T21:13:11Z",
-  "deleted_utc": "2026-12-29T06:06:51Z",
-  "elapsed_hours": 8.895,
-  "estimated_cost_usd": 3.74
+  "created": "2026-12-29T07:13:29.100754+00:00",
+  "deleted": "2026-12-29T11:31:57.955228+00:00",
+  "elapsed_hours": 4.308,
+  "hourly_rate_usd": 0.42,
+  "estimated_cost_usd": 1.81,
+  "note": "Estimated at $0.42/h (same G8 32 GiB rate as Round One). Instance deleted at campaign close."
 }

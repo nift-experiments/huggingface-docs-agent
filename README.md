@@ -101,4 +101,4 @@ Upstream content and libraries are Apache-2.0 by Hugging Face; see `NOTICE.md`, 
 
 ## Infrastructure
 
-One temporary Linode `g8-dedicated-32-8` (8 dedicated vCPU, 32 GiB RAM, 320 GB SSD) in Seattle (`us-sea`), instance `115114395`, created 2026-12-28T21:13:11Z and deleted 2026-12-29T06:06:51Z (8.895 h); estimated cost **$3.74** at $0.42/h (`benchmarks/results/linode-expenditure.json`). No other instances were touched; unrelated active campaign instances were left running. All evidence was collected before deletion.
+Round Two used one temporary Linode `g8-dedicated-32-8` (8 dedicated vCPU, 32 GiB RAM) in Seattle (`us-sea`), instance `hug8r2` / `115151961`, created 2026-12-29T07:13:29Z and deleted 2026-12-29T11:31:58Z (4.308 h); estimated cost **$1.81** at $0.42/h (`benchmarks/results/linode-expenditure.json`). Round One used instance `115114395` (8.895 h, **$3.74**); combined campaign infrastructure estimate **$5.55**. No other instances were touched; unrelated active campaign instances were left running. All evidence was collected before deletion.
